@@ -156,11 +156,29 @@
     .grad-green  { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
     .grad-rose   { background: linear-gradient(135deg, #e11d48 0%, #f97316 100%); }
     .grad-teal   { background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%); }
+    .grad-indigo { background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); }
 
     .bar-orange { background: linear-gradient(90deg, #ea580c 0%, #f97316 55%, #fb923c 100%); }
     .bar-purple { background: linear-gradient(90deg, #7c3aed 0%, #a855f7 100%); }
     .bar-green  { background: linear-gradient(90deg, #059669 0%, #10b981 100%); }
     .bar-rose   { background: linear-gradient(90deg, #e11d48 0%, #f97316 100%); }
+
+    /* Video Marker Pin Overlay */
+    @keyframes pinPop {
+      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.4; }
+      70% { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+    .video-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      animation: pinPop 0.25s ease-out;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+    .video-pin-active {
+      box-shadow: 0 0 0 4px #ffffff, 0 0 0 8px rgba(249, 115, 22, 0.55), 0 6px 18px rgba(0, 0, 0, 0.55);
+      z-index: 25;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0 transition-colors duration-200">
@@ -382,6 +400,9 @@
 
         <div class="flex items-center gap-2 flex-wrap">
           <input id="searchInput" type="search" placeholder="Search client, order #, revision..." class="text-xs bg-[var(--content)] text-[var(--foreground)] placeholder-[var(--placeholder)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 w-44 sm:w-56" />
+          <button id="openStudioUpdateBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-indigo text-white hover:opacity-90 cursor-pointer shadow-sm">
+            📤 Send Work Update
+          </button>
           <button id="openAddModal" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer">
             + New Order
           </button>
@@ -456,7 +477,29 @@
       </div>
     </section>
 
-    <!-- 5. STUDIO CLIENT MEDIA INBOX (RECEIVED IMAGES, AUDIO & VIDEOS — SKY BLUE THEME) -->
+    <!-- 5. STUDIO SENT WORK UPDATES & CLIENT VIDEO MARKERS PANEL (INDIGO THEME) -->
+    <section class="bg-[var(--card)] border-2 border-indigo-500/40 rounded-2xl p-4 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-indigo text-white">🎬 PROJECT UPDATES &amp; VIDEO MARKERS</span>
+          <h2 class="text-sm font-bold">Sent Work Videos &amp; Client Timestamp Markers</h2>
+          <span id="studioMarkersCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/35">0 markers</span>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <select id="studioUpdatesFilterOrder" class="text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-2.5 py-1">
+            <option value="all">All Orders</option>
+          </select>
+          <button id="openStudioUpdateBtn2" type="button" class="text-xs font-bold px-3 py-1 rounded-lg grad-indigo text-white hover:opacity-90 cursor-pointer">
+            📤 Send Update to Order
+          </button>
+        </div>
+      </div>
+
+      <div id="studioSentUpdatesContainer" class="space-y-3">
+      </div>
+    </section>
+
+    <!-- 6. STUDIO CLIENT MEDIA INBOX (RECEIVED IMAGES, AUDIO & VIDEOS — SKY BLUE THEME) -->
     <section class="bg-[var(--card)] border-2 border-sky-500/40 rounded-2xl p-4 space-y-3 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 flex-wrap">
@@ -478,7 +521,7 @@
       </div>
     </section>
 
-    <!-- 6. CLIENT REVISIONS TRACKER PANEL (PURPLE THEME) -->
+    <!-- 7. CLIENT REVISIONS TRACKER PANEL (PURPLE THEME) -->
     <section class="bg-[var(--card)] border-2 border-purple-500/35 rounded-2xl p-4 space-y-3 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
@@ -491,7 +534,7 @@
       </div>
     </section>
 
-    <!-- 7. NOTION CRM SYNC & EXPORT PANEL (TEAL THEME) -->
+    <!-- 8. NOTION CRM SYNC & EXPORT PANEL (TEAL THEME) -->
     <section class="bg-[var(--card)] border-2 border-teal-500/35 rounded-2xl p-4 space-y-3 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 flex-wrap">
@@ -515,7 +558,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span id="toastMsg" class="font-semibold text-teal-600 dark:text-teal-400">Ready — media sent from any Client Share Page appears in your Client Media Inbox above!</span>
+        <span id="toastMsg" class="font-semibold text-teal-600 dark:text-teal-400">Ready — click "📤 Send Work Update" to send progress videos to a client's Project Window!</span>
         <button id="resetDemoBtn" type="button" class="underline text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Reset Default Orders</button>
       </div>
 
@@ -534,6 +577,65 @@
         </div>
       </div>
       <img id="lightboxImg" src="" alt="Full preview" class="max-h-[82vh] max-w-full rounded-xl object-contain border border-white/20" />
+    </div>
+  </div>
+
+  <!-- SEND WORK PROGRESS UPDATE TO CLIENT MODAL (INDIGO THEME) -->
+  <div id="studioUpdateModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.65);">
+    <div class="bg-[var(--card)] border-2 border-indigo-500/50 rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">Studio → Client Project Window</span>
+          <h3 class="text-base font-bold">Send Work Progress &amp; Review Video</h3>
+        </div>
+        <button id="closeStudioUpdateModalBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Close</button>
+      </div>
+
+      <form id="studioUpdateForm" class="space-y-3">
+        <label class="block space-y-1">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)]">Select Order ID *</span>
+          <select id="suOrderSelect" required class="w-full text-xs font-bold bg-[var(--content)] border border-indigo-500/40 rounded-xl px-3 py-2">
+          </select>
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block space-y-1">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Update Stage / Title *</span>
+            <input id="suTitle" type="text" required placeholder="e.g. Rough Cut v1 — Check Intro" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Media Progress %</span>
+            <input id="suPct" type="number" min="0" max="100" value="50" class="w-full text-xs font-bold tabular-nums bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+          </label>
+        </div>
+
+        <label class="block space-y-1">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)]">How is the work going so far? (Client Note)</span>
+          <textarea id="suNote" rows="2" placeholder="e.g. Color grading & music sync done! Please watch and click on the video to pin any revision markers..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2"></textarea>
+        </label>
+
+        <!-- Attach Work Video / Image / Audio -->
+        <div class="space-y-2 bg-[var(--content)] border border-indigo-500/30 rounded-xl p-3">
+          <div class="text-xs font-bold text-indigo-500">Attach Work-In-Progress Media (Client can pin timestamp markers on Videos!)</div>
+          <input id="suVideoInput" type="file" accept="video/*" class="hidden" />
+          <input id="suImageInput" type="file" accept="image/*" multiple class="hidden" />
+          <input id="suAudioInput" type="file" accept="audio/*" class="hidden" />
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="suBtnVideo" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer">🎬 Upload Work Video</button>
+            <button id="suBtnImage" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-sky-500/45 bg-sky-500/10 text-sky-600 dark:text-sky-400 cursor-pointer">🖼️ Preview Images</button>
+            <button id="suBtnAudio" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 cursor-pointer">🎵 Audio Draft</button>
+          </div>
+          <input id="suVideoUrl" type="url" placeholder="Or paste direct MP4 video URL (optional)..." class="w-full text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
+          <div id="suPreviewList" class="space-y-2"></div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border)]">
+          <button id="cancelStudioUpdateModalBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Cancel</button>
+          <button type="submit" class="text-xs font-bold px-4 py-2 rounded-xl grad-indigo text-white hover:opacity-90 cursor-pointer shadow-sm">
+            📤 Send Update to Client Page
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -809,7 +911,9 @@
       let activeShareOrderId = null;
       let activeClientPortalOrder = null;
       let isPreviewingClientFromStudio = false;
-      let receivedMediaEntries = []; // Loaded from IndexedDB + live session
+      let receivedMediaEntries = []; // Client -> Studio Media Inbox
+      let studioUpdatesEntries = []; // Studio -> Client Work Progress Updates & Videos
+      let videoMarkerEntries = [];   // Client -> Studio Timestamped Video Pin Markers
 
       function formatMoney(amount, cur) {
         return (cur || state.currency || '৳') + Math.round(Number(amount) || 0).toLocaleString('en-IN');
@@ -822,9 +926,19 @@
         return `${(b / (1024 * 1024)).toFixed(1)} MB`;
       }
 
-      // ==================== INDEXEDDB PERSISTENT MEDIA STORE (IMAGES, AUDIO, VIDEOS) ====================
+      function formatVideoTime(sec) {
+        const s = Math.max(0, Number(sec) || 0);
+        const mins = Math.floor(s / 60);
+        const rem = (s % 60).toFixed(1).padStart(4, '0');
+        return `${String(mins).padStart(2, '0')}:${rem}`;
+      }
+
+      // ==================== INDEXEDDB PERSISTENT MEDIA, UPDATES & VIDEO MARKERS ====================
       const MEDIA_DB_NAME = 'SPINE_CRM_MEDIA_DB';
       const MEDIA_STORE_NAME = 'client_media_v1';
+      const UPDATES_STORE_NAME = 'studio_updates_v1';
+      const MARKERS_STORE_NAME = 'video_markers_v1';
+
       let mediaChannel = null;
       try {
         if (typeof BroadcastChannel !== 'undefined') {
@@ -835,11 +949,17 @@
       function openMediaDB() {
         return new Promise((resolve, reject) => {
           if (typeof indexedDB === 'undefined') return reject(new Error('No IndexedDB'));
-          const req = indexedDB.open(MEDIA_DB_NAME, 1);
+          const req = indexedDB.open(MEDIA_DB_NAME, 2);
           req.onupgradeneeded = (e) => {
             const db = e.target.result;
             if (!db.objectStoreNames.contains(MEDIA_STORE_NAME)) {
               db.createObjectStore(MEDIA_STORE_NAME, { keyPath: 'id' });
+            }
+            if (!db.objectStoreNames.contains(UPDATES_STORE_NAME)) {
+              db.createObjectStore(UPDATES_STORE_NAME, { keyPath: 'id' });
+            }
+            if (!db.objectStoreNames.contains(MARKERS_STORE_NAME)) {
+              db.createObjectStore(MARKERS_STORE_NAME, { keyPath: 'id' });
             }
           };
           req.onsuccess = () => resolve(req.result);
@@ -848,7 +968,6 @@
       }
 
       async function saveMediaEntryToDB(entry) {
-        // Hydrate object URLs for immediate display
         const hydrated = {
           ...entry,
           files: (entry.files || []).map(f => ({
@@ -861,8 +980,7 @@
         try {
           const db = await openMediaDB();
           const tx = db.transaction(MEDIA_STORE_NAME, 'readwrite');
-          const store = tx.objectStore(MEDIA_STORE_NAME);
-          const dbRecord = {
+          tx.objectStore(MEDIA_STORE_NAME).put({
             id: entry.id,
             orderNo: entry.orderNo,
             client: entry.client,
@@ -872,38 +990,115 @@
             time: entry.time,
             createdAt: entry.createdAt,
             files: (entry.files || []).map(f => ({
-              kind: f.kind,
-              name: f.name,
-              size: f.size,
-              type: f.type || '',
-              blob: f.blob || null
+              kind: f.kind, name: f.name, size: f.size, type: f.type || '', blob: f.blob || null
             }))
-          };
-          store.put(dbRecord);
+          });
           await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
-        } catch (e) { /* keep in memory if IndexedDB blocked */ }
+        } catch (e) { /* memory fallback */ }
 
         if (mediaChannel) {
-          try { mediaChannel.postMessage({ type: 'NEW_MEDIA', orderNo: entry.orderNo }); } catch (e) {}
+          try { mediaChannel.postMessage({ type: 'SYNC_ALL', orderNo: entry.orderNo }); } catch (e) {}
         }
         return hydrated;
+      }
+
+      async function saveStudioUpdateToDB(update) {
+        const hydrated = {
+          ...update,
+          files: (update.files || []).map(f => ({
+            ...f,
+            url: f.url || (f.blob ? URL.createObjectURL(f.blob) : '')
+          }))
+        };
+        studioUpdatesEntries = [hydrated, ...studioUpdatesEntries.filter(u => u.id !== hydrated.id)];
+
+        try {
+          const db = await openMediaDB();
+          const tx = db.transaction(UPDATES_STORE_NAME, 'readwrite');
+          tx.objectStore(UPDATES_STORE_NAME).put({
+            id: update.id,
+            orderNo: update.orderNo,
+            client: update.client,
+            projectTitle: update.projectTitle,
+            stageTitle: update.stageTitle,
+            progressPct: update.progressPct,
+            note: update.note,
+            videoUrl: update.videoUrl || '',
+            time: update.time,
+            createdAt: update.createdAt,
+            files: (update.files || []).map(f => ({
+              kind: f.kind, name: f.name, size: f.size, type: f.type || '', blob: f.blob || null
+            }))
+          });
+          await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+        } catch (e) { /* memory fallback */ }
+
+        if (mediaChannel) {
+          try { mediaChannel.postMessage({ type: 'SYNC_ALL', orderNo: update.orderNo }); } catch (e) {}
+        }
+        return hydrated;
+      }
+
+      async function deleteStudioUpdateFromDB(updateId) {
+        studioUpdatesEntries = studioUpdatesEntries.filter(u => u.id !== updateId);
+        try {
+          const db = await openMediaDB();
+          const tx = db.transaction(UPDATES_STORE_NAME, 'readwrite');
+          tx.objectStore(UPDATES_STORE_NAME).delete(updateId);
+          await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+        } catch (e) {}
+        if (mediaChannel) {
+          try { mediaChannel.postMessage({ type: 'SYNC_ALL' }); } catch (e) {}
+        }
+      }
+
+      async function saveVideoMarkerToDB(marker) {
+        videoMarkerEntries = [...videoMarkerEntries.filter(m => m.id !== marker.id), marker]
+          .sort((a, b) => (a.timeSec || 0) - (b.timeSec || 0));
+        try {
+          const db = await openMediaDB();
+          const tx = db.transaction(MARKERS_STORE_NAME, 'readwrite');
+          tx.objectStore(MARKERS_STORE_NAME).put(marker);
+          await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+        } catch (e) {}
+        if (mediaChannel) {
+          try { mediaChannel.postMessage({ type: 'SYNC_ALL', orderNo: marker.orderNo }); } catch (e) {}
+        }
+        return marker;
+      }
+
+      async function deleteVideoMarkerFromDB(markerId) {
+        videoMarkerEntries = videoMarkerEntries.filter(m => m.id !== markerId);
+        try {
+          const db = await openMediaDB();
+          const tx = db.transaction(MARKERS_STORE_NAME, 'readwrite');
+          tx.objectStore(MARKERS_STORE_NAME).delete(markerId);
+          await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+        } catch (e) {}
+        if (mediaChannel) {
+          try { mediaChannel.postMessage({ type: 'SYNC_ALL' }); } catch (e) {}
+        }
       }
 
       async function loadAllMediaFromDB() {
         try {
           const db = await openMediaDB();
-          const tx = db.transaction(MEDIA_STORE_NAME, 'readonly');
-          const store = tx.objectStore(MEDIA_STORE_NAME);
-          const records = await new Promise((res, rej) => {
-            const req = store.getAll();
+          const tx = db.transaction([MEDIA_STORE_NAME, UPDATES_STORE_NAME, MARKERS_STORE_NAME], 'readonly');
+          const getAll = (name) => new Promise((res, rej) => {
+            const req = tx.objectStore(name).getAll();
             req.onsuccess = () => res(req.result || []);
             req.onerror = () => rej(req.error);
           });
-          records.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          // Merge with any in-memory entries not yet in DB
-          const existingMap = new Map(receivedMediaEntries.map(e => [e.id, e]));
-          receivedMediaEntries = records.map(rec => {
-            const prev = existingMap.get(rec.id);
+          const [mediaRecs, updateRecs, markerRecs] = await Promise.all([
+            getAll(MEDIA_STORE_NAME),
+            getAll(UPDATES_STORE_NAME),
+            getAll(MARKERS_STORE_NAME)
+          ]);
+
+          mediaRecs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          const prevMedia = new Map(receivedMediaEntries.map(e => [e.id, e]));
+          receivedMediaEntries = mediaRecs.map(rec => {
+            const prev = prevMedia.get(rec.id);
             return {
               ...rec,
               files: (rec.files || []).map((f, idx) => ({
@@ -912,8 +1107,23 @@
               }))
             };
           });
-        } catch (e) { /* fallback to in-memory receivedMediaEntries */ }
-        return receivedMediaEntries;
+
+          updateRecs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          const prevUpdates = new Map(studioUpdatesEntries.map(u => [u.id, u]));
+          studioUpdatesEntries = updateRecs.map(rec => {
+            const prev = prevUpdates.get(rec.id);
+            return {
+              ...rec,
+              files: (rec.files || []).map((f, idx) => ({
+                ...f,
+                url: (prev && prev.files && prev.files[idx] && prev.files[idx].url) || (f.blob ? URL.createObjectURL(f.blob) : '')
+              }))
+            };
+          });
+
+          videoMarkerEntries = markerRecs.sort((a, b) => (a.timeSec || 0) - (b.timeSec || 0));
+        } catch (e) { /* fallback to in-memory */ }
+        return { receivedMediaEntries, studioUpdatesEntries, videoMarkerEntries };
       }
 
       async function deleteMediaEntryFromDB(entryId) {
@@ -923,10 +1133,290 @@
           const tx = db.transaction(MEDIA_STORE_NAME, 'readwrite');
           tx.objectStore(MEDIA_STORE_NAME).delete(entryId);
           await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
-        } catch (e) { /* ignore */ }
+        } catch (e) {}
         if (mediaChannel) {
-          try { mediaChannel.postMessage({ type: 'DEL_MEDIA' }); } catch (e) {}
+          try { mediaChannel.postMessage({ type: 'SYNC_ALL' }); } catch (e) {}
         }
+      }
+
+      // ==================== INTERACTIVE FRAME.IO-STYLE VIDEO MARKER REVIEWER ====================
+      const MARKER_TAG_META = {
+        fix:   { label: 'Fix / Cut',     bg: '#ef4444', badge: 'bg-rose-500 text-white' },
+        color: { label: 'Color / Light', bg: '#f97316', badge: 'bg-orange-500 text-white' },
+        audio: { label: 'Text / Audio',  bg: '#8b5cf6', badge: 'bg-purple-500 text-white' },
+        good:  { label: 'Looks Great',   bg: '#10b981', badge: 'bg-emerald-500 text-white' }
+      };
+
+      function mountInteractiveVideoReviewer(hostEl, updateEntry, videoSrc, isClientMode, onMarkerChanged) {
+        if (!hostEl) return;
+        const uid = updateEntry.id;
+        let pendingPin = null; // { xPct, yPct, timeSec }
+        let highlightedMarkerId = null;
+
+        function getMarkers() {
+          return videoMarkerEntries.filter(m => m.updateId === uid).sort((a, b) => (a.timeSec || 0) - (b.timeSec || 0));
+        }
+
+        hostEl.innerHTML = `
+          <div class="space-y-2.5">
+            <!-- Video Frame + Clickable Pin Overlay -->
+            <div class="relative rounded-xl overflow-hidden bg-black border-2 border-indigo-500/40 select-none">
+              <video id="revVid-${uid}" src="${escapeHtml(videoSrc)}" controls playsinline class="w-full max-h-[380px] block bg-black"></video>
+              <!-- Transparent Click-to-Pin Overlay (leaves bottom 42px free for native video controls!) -->
+              <div id="revOverlay-${uid}" class="absolute inset-x-0 top-0 bottom-11 ${isClientMode ? 'cursor-crosshair' : 'pointer-events-none'}" title="${isClientMode ? 'Click anywhere on the video frame to place a revision marker pin!' : 'Client marker pins appear here'}">
+              </div>
+              <!-- Floating Timestamp & Hint Pill -->
+              <div class="absolute top-2.5 left-2.5 pointer-events-none flex items-center gap-1.5 flex-wrap">
+                <span id="revTimePill-${uid}" class="text-xs font-mono font-bold px-2 py-0.5 rounded-lg bg-black/75 text-orange-400 border border-orange-500/40 tabular-nums">00:00.0 (0.0s)</span>
+                ${isClientMode ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-black/70 text-white">🎯 Click video frame to pin a marker</span>` : `<span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-black/70 text-indigo-300">Editor Review Mode</span>`}
+              </div>
+            </div>
+
+            <!-- Timeline Marker Scrubber Bar -->
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-[var(--muted-foreground)]">Video Marker Timeline (Click any dot to jump)</span>
+                <span id="revCountText-${uid}" class="font-bold text-indigo-500">0 markers</span>
+              </div>
+              <div id="revTimeline-${uid}" class="relative h-6 rounded-lg bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+              </div>
+            </div>
+
+            ${isClientMode ? `
+              <!-- Client Marker Composer Bar -->
+              <form id="revMarkerForm-${uid}" class="bg-[var(--card)] border-2 border-orange-500/40 rounded-xl p-3 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-bold text-orange-500">📍 Pin Revision Marker</span>
+                    <span id="revPinInfo-${uid}" class="font-mono px-2 py-0.5 rounded bg-orange-500/15 text-orange-600 dark:text-orange-400 font-bold">@ 00:00.0 (Click video or button)</span>
+                  </div>
+                  <button id="revCaptureSecBtn-${uid}" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg border border-orange-500/45 bg-orange-500/10 text-orange-600 dark:text-orange-400 hover:bg-orange-500/20 cursor-pointer">
+                    ⏱ Mark Current Sec
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <select id="revTag-${uid}" class="sm:col-span-3 text-xs font-bold bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-2">
+                    <option value="fix">🔴 Fix / Cut</option>
+                    <option value="color">🟠 Color / Light</option>
+                    <option value="audio">🟣 Text / Audio</option>
+                    <option value="good">🟢 Looks Great</option>
+                  </select>
+                  <input id="revNoteInput-${uid}" type="text" required placeholder="What needs to change at this exact second? (e.g. cut 2s here, brighten face...)" class="sm:col-span-6 text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2" />
+                  <button type="submit" class="sm:col-span-3 text-xs font-bold px-3 py-2 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer">
+                    Pin &amp; Send Note
+                  </button>
+                </div>
+              </form>
+            ` : ''}
+
+            <!-- Markers List -->
+            <div id="revMarkerList-${uid}" class="space-y-1.5"></div>
+          </div>
+        `;
+
+        const vid = document.getElementById(`revVid-${uid}`);
+        const overlay = document.getElementById(`revOverlay-${uid}`);
+        const timePill = document.getElementById(`revTimePill-${uid}`);
+        const timeline = document.getElementById(`revTimeline-${uid}`);
+        const listBox = document.getElementById(`revMarkerList-${uid}`);
+        const countText = document.getElementById(`revCountText-${uid}`);
+
+        function renderPinsOnOverlay() {
+          const nowSec = vid.currentTime || 0;
+          const markers = getMarkers();
+          let html = '';
+
+          markers.forEach((m, idx) => {
+            const isNear = Math.abs(nowSec - m.timeSec) <= 1.8 || highlightedMarkerId === m.id;
+            if (!isNear) return;
+            const meta = MARKER_TAG_META[m.tag] || MARKER_TAG_META.fix;
+            const activeCls = highlightedMarkerId === m.id ? 'video-pin-active' : '';
+            html += `
+              <div class="video-pin ${activeCls} w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold text-white pointer-events-none"
+                   style="left:${m.xPct}%; top:${m.yPct}%; background:${meta.bg};">
+                ${idx + 1}
+              </div>
+              <div class="absolute pointer-events-none px-2 py-1 rounded-lg text-xs font-bold text-white bg-black/85 border border-white/25 max-w-[200px] truncate"
+                   style="left:${Math.min(m.xPct, 72)}%; top:${Math.min(m.yPct + 11, 84)}%; transform:translateX(-50%); z-index:26;">
+                #${idx + 1} (${formatVideoTime(m.timeSec)}): ${escapeHtml(m.note)}
+              </div>
+            `;
+          });
+
+          if (pendingPin && isClientMode) {
+            html += `
+              <div class="video-pin video-pin-active w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold text-white bg-orange-500 pointer-events-none"
+                   style="left:${pendingPin.xPct}%; top:${pendingPin.yPct}%;">
+                +
+              </div>
+            `;
+          }
+          overlay.innerHTML = html;
+        }
+
+        function renderTimelineAndList() {
+          const markers = getMarkers();
+          const dur = (vid.duration && isFinite(vid.duration) && vid.duration > 0) ? vid.duration : Math.max(30, ...markers.map(m => (m.timeSec || 0) + 5));
+          countText.textContent = `${markers.length} marker${markers.length === 1 ? '' : 's'}`;
+
+          // Timeline pins
+          if (markers.length === 0) {
+            timeline.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-[var(--muted-foreground)]">${isClientMode ? 'Click anywhere on the video frame to drop your first marker pin' : 'No client markers pinned on this video yet'}</div>`;
+          } else {
+            timeline.innerHTML = markers.map((m, idx) => {
+              const leftPct = Math.min(96, Math.max(3, (m.timeSec / dur) * 100));
+              const meta = MARKER_TAG_META[m.tag] || MARKER_TAG_META.fix;
+              return `
+                <button type="button" data-jump-marker="${escapeHtml(m.id)}"
+                        title="#${idx + 1} @ ${formatVideoTime(m.timeSec)} — ${escapeHtml(m.note)}"
+                        class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full text-xs font-extrabold text-white flex items-center justify-center cursor-pointer hover:scale-125 transition-transform"
+                        style="left:${leftPct}%; background:${meta.bg}; opacity:${m.resolved ? '0.45' : '1'};">
+                  ${idx + 1}
+                </button>
+              `;
+            }).join('');
+          }
+
+          // Marker Notes List
+          if (markers.length === 0) {
+            listBox.innerHTML = '';
+          } else {
+            listBox.innerHTML = markers.map((m, idx) => {
+              const meta = MARKER_TAG_META[m.tag] || MARKER_TAG_META.fix;
+              return `
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border ${highlightedMarkerId === m.id ? 'border-orange-500' : 'border-[var(--border)]'} rounded-xl px-3 py-2 text-xs">
+                  <button type="button" data-jump-marker="${escapeHtml(m.id)}" class="flex items-center gap-2 text-left min-w-0 flex-1 cursor-pointer">
+                    <span class="w-5 h-5 rounded-full text-white font-extrabold flex items-center justify-center shrink-0" style="background:${meta.bg};">${idx + 1}</span>
+                    <span class="font-mono font-bold px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-600 dark:text-orange-400 shrink-0 tabular-nums">@ ${formatVideoTime(m.timeSec)} (${m.timeSec.toFixed(1)}s)</span>
+                    <span class="px-1.5 py-0.5 rounded font-bold shrink-0 ${meta.badge}">${meta.label}</span>
+                    <span class="${m.resolved ? 'line-through text-[var(--muted-foreground)]' : 'font-semibold'} break-words">${escapeHtml(m.note)}</span>
+                  </button>
+                  <div class="flex items-center gap-2 shrink-0">
+                    ${!isClientMode ? `
+                      <label class="flex items-center gap-1 cursor-pointer font-bold text-emerald-600 dark:text-emerald-400">
+                        <input type="checkbox" data-resolve-marker="${escapeHtml(m.id)}" ${m.resolved ? 'checked' : ''} class="accent-emerald-500 cursor-pointer" />
+                        <span>Fixed</span>
+                      </label>
+                    ` : (m.resolved ? `<span class="font-bold text-emerald-500">✓ Fixed</span>` : `<span class="text-orange-500 font-semibold">Pending</span>`)}
+                    <button type="button" data-del-marker="${escapeHtml(m.id)}" class="text-rose-500 font-bold hover:underline cursor-pointer">✕</button>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+          renderPinsOnOverlay();
+        }
+
+        function jumpToMarker(markerId) {
+          const m = getMarkers().find(x => x.id === markerId);
+          if (!m) return;
+          highlightedMarkerId = m.id;
+          vid.currentTime = m.timeSec;
+          vid.pause();
+          timePill.textContent = `${formatVideoTime(m.timeSec)} (${m.timeSec.toFixed(1)}s)`;
+          renderTimelineAndList();
+        }
+
+        vid.addEventListener('timeupdate', () => {
+          const t = vid.currentTime || 0;
+          timePill.textContent = `${formatVideoTime(t)} (${t.toFixed(1)}s)`;
+          renderPinsOnOverlay();
+        });
+        vid.addEventListener('loadedmetadata', renderTimelineAndList);
+
+        if (isClientMode) {
+          overlay.addEventListener('click', (e) => {
+            const rect = overlay.getBoundingClientRect();
+            const xPct = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+            const yPct = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+            vid.pause();
+            const t = Number((vid.currentTime || 0).toFixed(1));
+            pendingPin = { xPct: Math.max(5, Math.min(95, xPct)), yPct: Math.max(8, Math.min(92, yPct)), timeSec: t };
+            document.getElementById(`revPinInfo-${uid}`).textContent = `@ ${formatVideoTime(t)} (${t}s) · Pin ${pendingPin.xPct}%, ${pendingPin.yPct}%`;
+            document.getElementById(`revNoteInput-${uid}`).focus();
+            renderPinsOnOverlay();
+          });
+
+          document.getElementById(`revCaptureSecBtn-${uid}`).addEventListener('click', () => {
+            vid.pause();
+            const t = Number((vid.currentTime || 0).toFixed(1));
+            pendingPin = { xPct: 50, yPct: 45, timeSec: t };
+            document.getElementById(`revPinInfo-${uid}`).textContent = `@ ${formatVideoTime(t)} (${t}s) · Center Pin`;
+            document.getElementById(`revNoteInput-${uid}`).focus();
+            renderPinsOnOverlay();
+          });
+
+          document.getElementById(`revMarkerForm-${uid}`).addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const noteInput = document.getElementById(`revNoteInput-${uid}`);
+            const note = noteInput.value.trim();
+            if (!note) return;
+            const tag = document.getElementById(`revTag-${uid}`).value;
+            const t = pendingPin ? pendingPin.timeSec : Number((vid.currentTime || 0).toFixed(1));
+            const xPct = pendingPin ? pendingPin.xPct : 50;
+            const yPct = pendingPin ? pendingPin.yPct : 45;
+
+            const marker = {
+              id: 'mk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+              updateId: uid,
+              orderNo: updateEntry.orderNo,
+              client: updateEntry.client,
+              timeSec: t,
+              xPct,
+              yPct,
+              tag,
+              note,
+              resolved: false,
+              createdAt: Date.now()
+            };
+            await saveVideoMarkerToDB(marker);
+
+            // Also log into Studio CRM order revisions!
+            const realOrder = state.orders.find(o => o.orderNo === updateEntry.orderNo);
+            if (realOrder) {
+              realOrder.revisions.push({
+                text: `🎬 Video Marker @ ${formatVideoTime(t)} (${t}s) [${(MARKER_TAG_META[tag] || MARKER_TAG_META.fix).label}]: ${note}`,
+                date: new Date().toLocaleDateString(),
+                resolved: false
+              });
+              if (tag !== 'good') realOrder.status = 'In Revision';
+              saveState();
+            }
+
+            highlightedMarkerId = marker.id;
+            pendingPin = null;
+            noteInput.value = '';
+            document.getElementById(`revPinInfo-${uid}`).textContent = `Pinned @ ${formatVideoTime(t)}! Click video to pin another.`;
+            renderTimelineAndList();
+            if (onMarkerChanged) onMarkerChanged();
+          });
+        }
+
+        hostEl.addEventListener('click', async (e) => {
+          const jmp = e.target.closest('[data-jump-marker]');
+          if (jmp) { jumpToMarker(jmp.dataset.jumpMarker); return; }
+          const del = e.target.closest('[data-del-marker]');
+          if (del) {
+            await deleteVideoMarkerFromDB(del.dataset.delMarker);
+            renderTimelineAndList();
+            if (onMarkerChanged) onMarkerChanged();
+          }
+        });
+
+        hostEl.addEventListener('change', async (e) => {
+          const chk = e.target.closest('[data-resolve-marker]');
+          if (!chk) return;
+          const m = videoMarkerEntries.find(x => x.id === chk.dataset.resolveMarker);
+          if (m) {
+            m.resolved = chk.checked;
+            await saveVideoMarkerToDB(m);
+            renderTimelineAndList();
+            if (onMarkerChanged) onMarkerChanged();
+          }
+        });
+
+        renderTimelineAndList();
       }
 
       function renderSharedMediaCard(item, opts) {
@@ -1271,6 +1761,19 @@
                 ${order.notes ? `<div class="text-xs bg-[var(--content)] border-l-4 border-orange-500 rounded-xl p-3 leading-relaxed">${escapeHtml(order.notes)}</div>` : ''}
               </div>
 
+              <!-- PROJECT WINDOW: STUDIO WORK PROGRESS & INTERACTIVE VIDEO REVIEW (CLIENT PAGE ONLY) -->
+              <div class="bg-[var(--card)] border-2 border-indigo-500/40 rounded-2xl p-5 space-y-4 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-indigo text-white">🎬 PROJECT WINDOW</span>
+                    <h3 class="text-sm sm:text-base font-extrabold mt-1">Work Progress &amp; Review Video (Pin Timestamp Markers)</h3>
+                  </div>
+                  <span id="clientUpdatesCountPill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/35">0 updates</span>
+                </div>
+                <div id="clientProjectWindow" class="space-y-4">
+                </div>
+              </div>
+
               <!-- Milestones Checklist -->
               <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3 shadow-sm">
                 <h3 class="text-sm font-bold text-orange-500 uppercase tracking-wider">Deliverables Progress</h3>
@@ -1490,7 +1993,78 @@
           renderStagedMedia();
         });
 
-        loadAllMediaFromDB().then(() => renderMediaThread());
+        function renderClientProjectWindow() {
+          const box = document.getElementById('clientProjectWindow');
+          const countPill = document.getElementById('clientUpdatesCountPill');
+          if (!box) return;
+          const updates = studioUpdatesEntries.filter(u => u.orderNo === threadKey);
+          if (countPill) countPill.textContent = `${updates.length} update${updates.length === 1 ? '' : 's'}`;
+
+          if (updates.length === 0) {
+            box.innerHTML = `
+              <div class="bg-[var(--content)] border border-dashed border-indigo-500/35 rounded-xl p-5 text-center space-y-1.5">
+                <div class="text-xs font-bold text-indigo-500">Waiting for Studio Work-In-Progress Preview</div>
+                <p class="text-xs text-[var(--muted-foreground)]">When SPINE Creative Studio sends a work-in-progress video or preview for <strong>#${escapeHtml(threadKey)}</strong>, it will appear right here so you can watch and pin timestamped revision markers directly over the video.</p>
+              </div>
+            `;
+            return;
+          }
+
+          box.innerHTML = updates.map(u => {
+            const pct = Math.max(0, Math.min(100, Number(u.progressPct) || 0));
+            const videoFile = (u.files || []).find(f => f.kind === 'video' && f.url);
+            const hasVideo = !!(videoFile || u.videoUrl);
+            const otherFiles = (u.files || []).filter(f => f.kind !== 'video');
+            return `
+              <div class="bg-[var(--content)] border border-indigo-500/30 rounded-xl p-3.5 space-y-3">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="space-y-0.5">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-xs font-bold px-2 py-0.5 rounded-full grad-indigo text-white">Studio Update</span>
+                      <span class="text-sm font-extrabold">${escapeHtml(u.stageTitle || 'Work Progress')}</span>
+                    </div>
+                    <div class="text-xs text-[var(--muted-foreground)]">Sent ${escapeHtml(u.time || '')} · Order #${escapeHtml(u.orderNo)}</div>
+                  </div>
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-orange-500/15 text-orange-600 dark:text-orange-400 border border-orange-500/30 tabular-nums">${pct}% Media Progress</span>
+                </div>
+
+                <!-- Shining Media Progress Bar -->
+                <div class="w-full h-2.5 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+                  <div class="h-full rounded-full bar-orange progress-fill-shine transition-all duration-500" style="width: ${Math.max(pct, 6)}%;"></div>
+                </div>
+
+                ${u.note ? `<p class="text-xs bg-[var(--card)] border-l-4 border-indigo-500 rounded-lg px-3 py-2 leading-relaxed">${escapeHtml(u.note)}</p>` : ''}
+
+                <!-- Interactive Video Marker Review Container -->
+                ${hasVideo ? `<div id="clientVidReviewer-${escapeHtml(u.id)}"></div>` : ''}
+
+                <!-- Preview Images / Audio -->
+                ${otherFiles.length > 0 ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${otherFiles.map(f => renderSharedMediaCard(f, { removableIdx: null, showDownload: true })).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('');
+
+          // Mount interactive Frame.io-style video pin reviewer on every video update
+          updates.forEach(u => {
+            const videoFile = (u.files || []).find(f => f.kind === 'video' && f.url);
+            const vidSrc = (videoFile && videoFile.url) || u.videoUrl || '';
+            if (vidSrc) {
+              const host = document.getElementById(`clientVidReviewer-${u.id}`);
+              mountInteractiveVideoReviewer(host, u, vidSrc, true, () => {
+                if (isPreviewingClientFromStudio) renderAll();
+              });
+            }
+          });
+        }
+
+        loadAllMediaFromDB().then(() => {
+          renderClientProjectWindow();
+          renderMediaThread();
+        });
 
         const exitBtn = document.getElementById('exitClientPreviewBtn');
         if (exitBtn) {
@@ -1837,10 +2411,13 @@
                   </div>
                 </div>
 
-                <!-- Col 5: Client Portal Share Link + Payment Badge + Actions -->
+                <!-- Col 5: Client Portal Share Link + Send Work Update + Actions -->
                 <div class="lg:col-span-2 flex flex-wrap lg:flex-col lg:items-end justify-between gap-1.5">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     ${paymentPill}
+                    <button type="button" data-action="send-update" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2 py-1 rounded-lg grad-indigo text-white hover:opacity-90 cursor-pointer shadow-sm" title="Send work progress & video to this client">
+                      📤 Update
+                    </button>
                     <button type="button" data-action="share-client" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2.5 py-1 rounded-lg grad-blue text-white hover:opacity-90 cursor-pointer shadow-sm">
                       Share Client
                     </button>
@@ -1888,6 +2465,87 @@
             </div>
           `;
         }).join('');
+      }
+
+      function renderStudioSentUpdates() {
+        const container = document.getElementById('studioSentUpdatesContainer');
+        const badge = document.getElementById('studioMarkersCountBadge');
+        const filterSel = document.getElementById('studioUpdatesFilterOrder');
+        if (!container || !filterSel) return;
+
+        const currentFilter = filterSel.value || 'all';
+        filterSel.innerHTML = `<option value="all">All Orders</option>` + state.orders.map(o =>
+          `<option value="${escapeHtml(o.orderNo)}" ${currentFilter === o.orderNo ? 'selected' : ''}>#${escapeHtml(o.orderNo)} · ${escapeHtml(o.client)}</option>`
+        ).join('');
+
+        const openMarkersCount = videoMarkerEntries.filter(m => !m.resolved).length;
+        if (badge) badge.textContent = `${openMarkersCount} open marker${openMarkersCount === 1 ? '' : 's'} · ${studioUpdatesEntries.length} sent`;
+
+        const filtered = currentFilter === 'all'
+          ? studioUpdatesEntries
+          : studioUpdatesEntries.filter(u => u.orderNo === currentFilter);
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="bg-[var(--content)] border border-dashed border-indigo-500/35 rounded-xl p-5 text-center space-y-1">
+              <div class="text-xs font-bold text-indigo-500">No work progress updates sent yet</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Click <strong>📤 Update</strong> on any order (or <strong>📤 Send Work Update</strong> above) to send a work-in-progress video or preview to your client's Project Window. When they pin timestamp markers on the video, they'll appear right here!</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered.map(u => {
+          const pct = Math.max(0, Math.min(100, Number(u.progressPct) || 0));
+          const videoFile = (u.files || []).find(f => f.kind === 'video' && f.url);
+          const hasVideo = !!(videoFile || u.videoUrl);
+          const otherFiles = (u.files || []).filter(f => f.kind !== 'video');
+          const mCount = videoMarkerEntries.filter(m => m.updateId === u.id).length;
+
+          return `
+            <div class="bg-[var(--content)] border border-indigo-500/30 rounded-xl p-3.5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-mono font-bold px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">#${escapeHtml(u.orderNo)}</span>
+                  <span class="font-bold text-orange-500">${escapeHtml(u.client)}</span>
+                  <span class="font-extrabold">${escapeHtml(u.stageTitle || 'Work Progress')}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-400 font-bold tabular-nums">${pct}%</span>
+                  ${mCount > 0 ? `<span class="px-2 py-0.5 rounded-full grad-rose text-white font-bold">📍 ${mCount} Video Marker${mCount === 1 ? '' : 's'}</span>` : ''}
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[var(--muted-foreground)]">${escapeHtml(u.time || '')}</span>
+                  <button type="button" data-delete-update="${escapeHtml(u.id)}" class="font-bold text-rose-500 hover:underline cursor-pointer">Delete</button>
+                </div>
+              </div>
+
+              <div class="w-full h-2 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+                <div class="h-full rounded-full bar-orange progress-fill-shine" style="width: ${Math.max(pct, 6)}%;"></div>
+              </div>
+
+              ${u.note ? `<p class="text-xs bg-[var(--card)] border-l-4 border-indigo-500 rounded-lg px-3 py-2">${escapeHtml(u.note)}</p>` : ''}
+
+              ${hasVideo ? `<div id="studioVidReviewer-${escapeHtml(u.id)}"></div>` : ''}
+
+              ${otherFiles.length > 0 ? `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  ${otherFiles.map(f => renderSharedMediaCard(f, { removableIdx: null, showDownload: true })).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        filtered.forEach(u => {
+          const videoFile = (u.files || []).find(f => f.kind === 'video' && f.url);
+          const vidSrc = (videoFile && videoFile.url) || u.videoUrl || '';
+          if (vidSrc) {
+            const host = document.getElementById(`studioVidReviewer-${u.id}`);
+            mountInteractiveVideoReviewer(host, u, vidSrc, false, () => {
+              const openM = videoMarkerEntries.filter(m => !m.resolved).length;
+              if (badge) badge.textContent = `${openM} open marker${openM === 1 ? '' : 's'} · ${studioUpdatesEntries.length} sent`;
+            });
+          }
+        });
       }
 
       function renderStudioMediaInbox() {
@@ -2010,6 +2668,7 @@
       function renderAll() {
         renderKPIsAndTabs();
         renderOrdersList();
+        renderStudioSentUpdates();
         renderStudioMediaInbox();
         renderRevisionsFeed();
         document.getElementById('notionMarkdownPreview').textContent = generateNotionMarkdown();
@@ -2263,6 +2922,8 @@
           renderOrdersList();
         } else if (action === 'open-rev') {
           openRevisionModal(order);
+        } else if (action === 'send-update') {
+          openStudioUpdateModal(order.orderNo);
         } else if (action === 'share-client') {
           openShareModal(order);
         } else if (action === 'edit-order') {
@@ -2289,7 +2950,119 @@
         }
       });
 
-      // Notion Export & Download index.html
+      // ==================== SEND WORK PROGRESS UPDATE MODAL LOGIC ====================
+      let suStagedFiles = [];
+
+      function renderSuPreviews() {
+        const box = document.getElementById('suPreviewList');
+        if (!box) return;
+        if (suStagedFiles.length === 0) {
+          box.innerHTML = '';
+          return;
+        }
+        box.innerHTML = suStagedFiles.map((f, idx) => renderSharedMediaCard(f, { removableIdx: idx, showDownload: false })).join('');
+      }
+
+      function openStudioUpdateModal(preselectOrderNo) {
+        const sel = document.getElementById('suOrderSelect');
+        sel.innerHTML = state.orders.map(o =>
+          `<option value="${escapeHtml(o.orderNo)}" ${o.orderNo === preselectOrderNo ? 'selected' : ''}>#${escapeHtml(o.orderNo)} · ${escapeHtml(o.client)} — ${escapeHtml(o.title)}</option>`
+        ).join('');
+        suStagedFiles = [];
+        document.getElementById('studioUpdateForm').reset();
+        if (preselectOrderNo) sel.value = preselectOrderNo;
+        document.getElementById('suPct').value = 50;
+        renderSuPreviews();
+        const m = document.getElementById('studioUpdateModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      function closeStudioUpdateModal() {
+        const m = document.getElementById('studioUpdateModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      document.getElementById('openStudioUpdateBtn').addEventListener('click', () => openStudioUpdateModal(null));
+      document.getElementById('openStudioUpdateBtn2').addEventListener('click', () => openStudioUpdateModal(null));
+      document.getElementById('closeStudioUpdateModalBtn').addEventListener('click', closeStudioUpdateModal);
+      document.getElementById('cancelStudioUpdateModalBtn').addEventListener('click', closeStudioUpdateModal);
+
+      document.getElementById('suBtnVideo').addEventListener('click', () => document.getElementById('suVideoInput').click());
+      document.getElementById('suBtnImage').addEventListener('click', () => document.getElementById('suImageInput').click());
+      document.getElementById('suBtnAudio').addEventListener('click', () => document.getElementById('suAudioInput').click());
+
+      function stageSuFiles(fileList, kind) {
+        Array.from(fileList || []).forEach(file => {
+          suStagedFiles.push({
+            kind,
+            name: file.name,
+            size: file.size,
+            type: file.type,
+            blob: file,
+            url: URL.createObjectURL(file)
+          });
+        });
+        renderSuPreviews();
+      }
+
+      document.getElementById('suVideoInput').addEventListener('change', e => { stageSuFiles(e.target.files, 'video'); e.target.value = ''; });
+      document.getElementById('suImageInput').addEventListener('change', e => { stageSuFiles(e.target.files, 'image'); e.target.value = ''; });
+      document.getElementById('suAudioInput').addEventListener('change', e => { stageSuFiles(e.target.files, 'audio'); e.target.value = ''; });
+
+      document.getElementById('suPreviewList').addEventListener('click', e => {
+        const rm = e.target.closest('[data-remove-staged]');
+        if (!rm) return;
+        suStagedFiles.splice(Number(rm.dataset.removeStaged), 1);
+        renderSuPreviews();
+      });
+
+      document.getElementById('studioUpdateForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const orderNo = document.getElementById('suOrderSelect').value;
+        const order = state.orders.find(o => o.orderNo === orderNo);
+        if (!order) return;
+
+        const stageTitle = document.getElementById('suTitle').value.trim();
+        const progressPct = Math.max(0, Math.min(100, Number(document.getElementById('suPct').value) || 0));
+        const note = document.getElementById('suNote').value.trim();
+        const videoUrl = document.getElementById('suVideoUrl').value.trim();
+
+        const updateEntry = {
+          id: 'upd-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          orderNo: order.orderNo,
+          client: order.client,
+          projectTitle: order.title,
+          stageTitle,
+          progressPct,
+          note,
+          videoUrl,
+          files: [...suStagedFiles],
+          time: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+          createdAt: Date.now()
+        };
+
+        await saveStudioUpdateToDB(updateEntry);
+        suStagedFiles = [];
+        closeStudioUpdateModal();
+        renderAll();
+        showToast(`Sent work progress update "${stageTitle}" to #${order.orderNo} (${order.client}) Client Page!`);
+      });
+
+      document.getElementById('studioUpdatesFilterOrder').addEventListener('change', () => {
+        renderStudioSentUpdates();
+      });
+
+      document.getElementById('studioSentUpdatesContainer').addEventListener('click', async (e) => {
+        const del = e.target.closest('[data-delete-update]');
+        if (!del) return;
+        await deleteStudioUpdateFromDB(del.dataset.deleteUpdate);
+        renderAll();
+        showToast('Removed sent work update.');
+      });
+
+      // Notion Export
       document.getElementById('copyNotionBtn').addEventListener('click', async () => {
         const md = generateNotionMarkdown();
         try {
@@ -2343,7 +3116,7 @@
       document.getElementById('refreshMediaInboxBtn').addEventListener('click', async () => {
         await loadAllMediaFromDB();
         renderAll();
-        showToast('Refreshed Client Media Inbox.');
+        showToast('Refreshed Client Media Inbox & Video Markers.');
       });
 
       document.getElementById('studioMediaInboxGrid').addEventListener('click', async (e) => {
@@ -2370,9 +3143,11 @@
       if (mediaChannel) {
         mediaChannel.onmessage = async () => {
           await loadAllMediaFromDB();
-          if (!activeClientPortalOrder) {
+          if (activeClientPortalOrder) {
+            openClientPortalView(activeClientPortalOrder, isPreviewingClientFromStudio);
+          } else {
             renderAll();
-            showToast('New client media received in Client Media Inbox!');
+            showToast('Live update received (New media or video marker)!');
           }
         };
       }
