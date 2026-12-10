@@ -179,6 +179,121 @@
       box-shadow: 0 0 0 4px #ffffff, 0 0 0 8px rgba(249, 115, 22, 0.55), 0 6px 18px rgba(0, 0, 0, 0.55);
       z-index: 25;
     }
+
+    /* Drag & Drop Media Zones */
+    .dropzone-box {
+      border: 2px dashed rgba(249, 115, 22, 0.45);
+      transition: all 0.2s ease;
+    }
+    .dropzone-box:hover {
+      border-color: rgba(249, 115, 22, 0.85);
+      background-color: rgba(249, 115, 22, 0.06);
+    }
+    .dropzone-active {
+      border-color: #f97316 !important;
+      background-color: rgba(249, 115, 22, 0.14) !important;
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.22);
+      transform: scale(1.01);
+    }
+
+    /* Calm Gramophone Animations */
+    @keyframes vinylSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes noteFloat {
+      0% { transform: translate(0, 0) scale(0.75); opacity: 0; }
+      25% { opacity: 0.95; }
+      100% { transform: translate(22px, -38px) scale(1.15) rotate(12deg); opacity: 0; }
+    }
+    @keyframes warmGlow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.35)); }
+      50% { filter: drop-shadow(0 0 22px rgba(249, 115, 22, 0.65)); }
+    }
+    .gramo-vinyl {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: vinylSpin 4.2s linear infinite;
+      animation-play-state: paused;
+    }
+    .gramo-playing .gramo-vinyl {
+      animation-play-state: running;
+    }
+    .gramo-arm {
+      transform-box: fill-box;
+      transform-origin: 85% 15%;
+      transition: transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1);
+      transform: rotate(-22deg);
+    }
+    .gramo-playing .gramo-arm {
+      transform: rotate(3deg);
+    }
+    .gramo-note {
+      opacity: 0;
+    }
+    .gramo-playing .gramo-note-1 {
+      animation: noteFloat 2.6s ease-out infinite;
+    }
+    .gramo-playing .gramo-note-2 {
+      animation: noteFloat 2.6s ease-out infinite 0.85s;
+    }
+    .gramo-playing .gramo-note-3 {
+      animation: noteFloat 2.6s ease-out infinite 1.7s;
+    }
+    .gramo-playing .gramo-horn {
+      animation: warmGlow 2.4s ease-in-out infinite;
+    }
+
+    /* Meta 3D Media Buying Studio & 3D Cart */
+    .meta3d-stage {
+      perspective: 1100px;
+    }
+    .meta3d-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      cursor: grab;
+      user-select: none;
+    }
+    .meta3d-card:hover {
+      transform: translateY(-4px) rotateX(6deg) rotateY(-4deg) scale(1.02);
+      box-shadow: 0 14px 28px -8px rgba(234, 88, 12, 0.28), 0 0 0 1px rgba(249, 115, 22, 0.45);
+    }
+    .meta3d-card:active {
+      cursor: grabbing;
+      transform: scale(0.97);
+    }
+    .cart3d-stage {
+      perspective: 950px;
+    }
+    .cart3d-vessel {
+      transform-style: preserve-3d;
+      transform: rotateX(7deg) rotateY(-4deg);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      box-shadow: 0 18px 36px -12px rgba(234, 88, 12, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .cart3d-vessel:hover {
+      transform: rotateX(2deg) rotateY(0deg) translateY(-2px);
+    }
+    .cart3d-over {
+      transform: rotateX(0deg) rotateY(0deg) scale(1.03) !important;
+      border-color: #f97316 !important;
+      box-shadow: 0 0 0 5px rgba(249, 115, 22, 0.3), 0 22px 44px -10px rgba(249, 115, 22, 0.48) !important;
+    }
+    @keyframes cartBounce {
+      0% { transform: rotateX(7deg) rotateY(-4deg) scale(1); }
+      40% { transform: rotateX(2deg) rotateY(0deg) scale(1.05); }
+      100% { transform: rotateX(7deg) rotateY(-4deg) scale(1); }
+    }
+    .cart3d-pop {
+      animation: cartBounce 0.4s ease;
+    }
+    @keyframes float3D {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .cart3d-icon-float {
+      animation: float3D 3.2s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0 transition-colors duration-200">
@@ -236,6 +351,37 @@
         </button>
       </div>
     </header>
+
+    <!-- STUDIO PAGE NAVIGATION BAR (CRM · CALM GRAMOPHONE · SERVICES & 3D ORDER STUDIO) -->
+    <nav id="studioPageNav" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button id="navPageCrm" data-page="crm" type="button" class="page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl grad-orange text-white cursor-pointer flex items-center gap-1.5 shadow-sm">
+          <span>📋 Studio CRM</span>
+          <span id="navQuotesBadge" class="hidden px-1.5 py-0.2 rounded-full bg-white text-orange-600 text-[10px] font-extrabold">0</span>
+        </button>
+        <button id="navPageMusic" data-page="music" type="button" class="page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 cursor-pointer flex items-center gap-1.5">
+          <span>🎵 Calm Gramophone</span>
+        </button>
+        <button id="navPageServices" data-page="services" type="button" class="page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 cursor-pointer flex items-center gap-1.5">
+          <span>🎬 Services &amp; 3D Order Studio</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Mini Now-Playing Pill (visible whenever Calm Gramophone music is playing) -->
+        <button id="miniMusicPill" type="button" class="hidden text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/45 text-amber-700 dark:text-amber-300 cursor-pointer items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-500 pulse-dot"></span>
+          <span id="miniMusicLabel">Playing Calm Vinyl</span>
+          <span class="underline ml-1">Pause</span>
+        </button>
+        <button id="copyServicesLinkBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl border border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 cursor-pointer whitespace-nowrap">
+          🔗 Copy New Client Services Link
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==================== PAGE 1: STUDIO CRM DASHBOARD ==================== -->
+    <div id="crmDashboardPage" class="space-y-4">
 
     <!-- 2. WORK IN PROGRESS TOP SHOWCASE: 2 ANIMATED PC EDITORS + SHINING PROGRESS BAR (ORANGE ZONE) -->
     <section class="bg-[var(--card)] border-2 border-orange-500/40 rounded-2xl p-4 space-y-3.5 shadow-sm">
@@ -465,12 +611,12 @@
 
     <!-- 4. FIVERR-STYLE ORDER MANAGEMENT LIST VIEW (FULL WIDTH — NO ADD-ON ON HOME PAGE) -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm">
-      <div class="hidden lg:grid lg:grid-cols-12 gap-3 px-4 py-2.5 bg-[var(--content)] border-b border-[var(--border)] text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-        <div class="col-span-3">Order &amp; Client</div>
-        <div class="col-span-2">Progress Bar</div>
-        <div class="col-span-3">Project Clock Timer &amp; Deadline</div>
-        <div class="col-span-2">Status &amp; Revisions</div>
-        <div class="col-span-2 text-right">Client Portal &amp; Actions</div>
+      <div class="hidden lg:grid lg:grid-cols-[minmax(200px,2.4fr)_minmax(115px,1.3fr)_minmax(200px,2.2fr)_minmax(145px,1.5fr)_minmax(215px,2.1fr)] gap-3 px-4 py-2.5 bg-[var(--content)] border-b border-[var(--border)] text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+        <div>Order &amp; Client</div>
+        <div>Progress Bar</div>
+        <div>Project Clock Timer &amp; Deadline</div>
+        <div>Status &amp; Revisions</div>
+        <div class="text-right">Client Portal &amp; Actions</div>
       </div>
 
       <div id="ordersListContainer" class="divide-y divide-[var(--border)]">
@@ -534,6 +680,21 @@
       </div>
     </section>
 
+    <!-- 7B. NEW CLIENT QUOTATIONS & BOOKING REQUESTS INBOX (AMBER/ORANGE THEME) -->
+    <section id="crmQuotationsSection" class="bg-[var(--card)] border-2 border-amber-500/40 rounded-2xl p-4 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-orange text-white">📩 NEW CLIENT QUOTATIONS</span>
+          <h2 class="text-sm font-bold">Incoming Video &amp; Service Booking Requests</h2>
+          <span id="crmQuotesCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35">0 pending</span>
+        </div>
+        <button id="openServicesFromInboxBtn" type="button" class="text-xs font-bold px-3 py-1 rounded-lg border border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 cursor-pointer">
+          🎬 Open Services &amp; 3D Cart Page
+        </button>
+      </div>
+      <div id="crmQuotationsList" class="space-y-3"></div>
+    </section>
+
     <!-- 8. NOTION CRM SYNC & EXPORT PANEL (TEAL THEME) -->
     <section class="bg-[var(--card)] border-2 border-teal-500/35 rounded-2xl p-4 space-y-3 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -564,7 +725,402 @@
 
       <pre id="notionMarkdownPreview" class="hidden text-xs font-mono bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 overflow-x-auto whitespace-pre text-[var(--code-foreground)]"></pre>
     </section>
-  </div>
+
+    </div><!-- /#crmDashboardPage -->
+
+    <!-- ==================== PAGE 2: CALM WORK-PROGRESS GRAMOPHONE MUSIC PLAYER ==================== -->
+    <div id="gramophonePage" class="hidden space-y-4">
+      <section class="bg-[var(--card)] border-2 border-amber-500/45 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-orange text-white">🎵 RELAXATION LOUNGE</span>
+              <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">Work Progress Calm Music · Vintage Gramophone</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-1">SPINE Studio Calm Gramophone Player</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Keep calm lo-fi vinyl &amp; ambient studio chords playing softly in the background even when you switch back to Studio CRM.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="gramoStatusPill" class="text-xs font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">⏸ Paused</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left: Animated Vintage Brass Gramophone SVG -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center bg-[var(--content)] border-2 border-amber-500/35 rounded-2xl p-5 space-y-3">
+            <div id="gramoVisual" class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+              <svg viewBox="0 0 260 260" class="w-full h-full" aria-label="Animated vintage gramophone playing calm music">
+                <defs>
+                  <linearGradient id="brassHorn" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fde68a" />
+                    <stop offset="45%" stop-color="#f59e0b" />
+                    <stop offset="100%" stop-color="#b45309" />
+                  </linearGradient>
+                  <linearGradient id="woodBase" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#9a3412" />
+                    <stop offset="100%" stop-color="#431407" />
+                  </linearGradient>
+                  <radialGradient id="vinylGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#292524" />
+                    <stop offset="68%" stop-color="#0c0a09" />
+                    <stop offset="100%" stop-color="#1c1917" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Floating Music Notes (animated when playing) -->
+                <text x="165" y="54" fill="#f97316" font-size="18" font-weight="bold" class="gramo-note gramo-note-1">♪</text>
+                <text x="192" y="76" fill="#f59e0b" font-size="22" font-weight="bold" class="gramo-note gramo-note-2">♫</text>
+                <text x="148" y="38" fill="#fb923c" font-size="16" font-weight="bold" class="gramo-note gramo-note-3">♩</text>
+
+                <!-- Brass Gramophone Horn -->
+                <g class="gramo-horn">
+                  <path d="M168 145 C182 126 186 105 162 84 C144 68 122 54 114 34 L196 98 C176 112 172 130 168 145 Z" fill="url(#brassHorn)" stroke="#92400e" stroke-width="2" />
+                  <ellipse cx="155" cy="66" rx="46" ry="20" transform="rotate(38 155 66)" fill="#78350f" stroke="#fbbf24" stroke-width="3" />
+                  <ellipse cx="155" cy="66" rx="34" ry="12" transform="rotate(38 155 66)" fill="#451a03" opacity="0.85" />
+                  <path d="M160 154 C174 148 180 138 176 122" fill="none" stroke="#d97706" stroke-width="7" stroke-linecap="round" />
+                </g>
+
+                <!-- Mahogany Wooden Cabinet Base -->
+                <rect x="34" y="168" width="192" height="58" rx="12" fill="url(#woodBase)" stroke="#f59e0b" stroke-width="2" />
+                <rect x="44" y="176" width="172" height="42" rx="8" fill="#7c2d12" opacity="0.55" />
+                <!-- Brass Crank Handle -->
+                <path d="M226 196 L242 196 L242 212" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="242" cy="214" r="5" fill="#fbbf24" />
+                <!-- SPINE Brass Plaque -->
+                <rect x="96" y="189" width="68" height="18" rx="4" fill="#fbbf24" opacity="0.92" />
+                <text x="130" y="201" text-anchor="middle" fill="#451a03" font-size="9" font-weight="bold" letter-spacing="1.5">SPINE FM</text>
+
+                <!-- Spinning Vinyl Platter (Tilted 3D Illusion) -->
+                <g transform="translate(116, 152) scale(1, 0.42)">
+                  <circle cx="0" cy="0" r="76" fill="#78716c" />
+                  <g class="gramo-vinyl">
+                    <circle cx="0" cy="0" r="71" fill="url(#vinylGrad)" stroke="#44403c" stroke-width="2" />
+                    <circle cx="0" cy="0" r="58" fill="none" stroke="#57534e" stroke-width="1" stroke-dasharray="14 8" opacity="0.6" />
+                    <circle cx="0" cy="0" r="45" fill="none" stroke="#57534e" stroke-width="1" stroke-dasharray="10 6" opacity="0.6" />
+                    <circle cx="0" cy="0" r="33" fill="none" stroke="#57534e" stroke-width="1" opacity="0.55" />
+                    <!-- Orange Studio Vinyl Label -->
+                    <circle cx="0" cy="0" r="22" fill="#ea580c" />
+                    <circle cx="0" cy="0" r="14" fill="#fb923c" />
+                    <circle cx="0" cy="0" r="4.5" fill="#fef3c7" />
+                    <!-- Shine notch so rotation is super clear -->
+                    <line x1="25" y1="0" x2="66" y2="0" stroke="#fbbf24" stroke-width="2.5" opacity="0.55" stroke-linecap="round" />
+                  </g>
+                </g>
+
+                <!-- Tonearm (pivots onto vinyl when playing) -->
+                <g class="gramo-arm">
+                  <circle cx="192" cy="142" r="9" fill="#d97706" stroke="#fef3c7" stroke-width="2" />
+                  <line x1="192" y1="142" x2="140" y2="152" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" />
+                  <rect x="131" y="147" width="12" height="9" rx="2" fill="#f97316" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Play / Pause & Transport Controls -->
+            <div class="flex items-center justify-center gap-2.5 flex-wrap">
+              <button id="gramoPrevBtn" type="button" class="text-xs font-bold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-amber-500 cursor-pointer">⏮ Prev</button>
+              <button id="gramoPlayPauseBtn" type="button" class="text-sm font-extrabold px-6 py-2.5 rounded-xl grad-orange text-white hover:opacity-90 cursor-pointer shadow-md">▶ Play Calm Music</button>
+              <button id="gramoNextBtn" type="button" class="text-xs font-bold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-amber-500 cursor-pointer">Next ⏭</button>
+            </div>
+
+            <div class="text-center">
+              <div id="gramoNowTitle" class="text-sm font-extrabold text-orange-500">1. Late Night Edit — Warm Lo-Fi Vinyl</div>
+              <div id="gramoNowDesc" class="text-xs text-[var(--muted-foreground)]">Soft Rhodes chords + gentle warm studio pulse for deep editing flow</div>
+            </div>
+          </div>
+
+          <!-- Right: Track Selector, Soundscape Mixers & Custom Audio Drag-and-Drop -->
+          <div class="lg:col-span-7 space-y-4 min-w-0">
+            <!-- Calm Studio Tracks -->
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Select Work Progress Calm Mood</span>
+                <span class="text-xs text-[var(--muted-foreground)]">100% Built-in Studio Synth · No Ads</span>
+              </div>
+              <div id="gramoTrackList" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Volume & Ambience Mixer -->
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-orange-500">Gramophone Warmth &amp; Focus Mixer</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+                <label class="block space-y-1">
+                  <span class="text-xs font-semibold flex justify-between"><span>🔊 Master Volume</span><span id="gramoVolLabel" class="font-mono text-orange-500">55%</span></span>
+                  <input id="gramoVolume" type="range" min="0" max="100" value="55" class="w-full accent-orange-500 cursor-pointer" />
+                </label>
+                <label class="flex items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2.5 cursor-pointer">
+                  <span class="text-xs font-bold">📀 Vinyl Crackle</span>
+                  <input id="gramoCrackleToggle" type="checkbox" checked class="w-4 h-4 accent-amber-500 cursor-pointer" />
+                </label>
+                <label class="flex items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2.5 cursor-pointer">
+                  <span class="text-xs font-bold">🌧️ Soft Rain</span>
+                  <input id="gramoRainToggle" type="checkbox" class="w-4 h-4 accent-sky-500 cursor-pointer" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Drag & Drop Your Own MP3/Audio Track onto the Gramophone -->
+            <div id="gramoCustomDropzone" class="dropzone-box bg-[var(--content)] rounded-2xl p-4 text-center space-y-2 cursor-pointer">
+              <input id="gramoCustomFileInput" type="file" accept="audio/*" class="hidden" />
+              <div class="text-xs font-bold text-orange-500">💿 Drag &amp; Drop Your Own MP3 / Audio Track Here (or Click to Browse)</div>
+              <p id="gramoCustomFileLabel" class="text-xs text-[var(--muted-foreground)]">Spin any personal relaxing track directly on the SPINE Gramophone turntable.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div><!-- /#gramophonePage -->
+
+    <!-- ==================== PAGE 3: NEW CLIENT SERVICES & META 3D MEDIA BUYING WEBSITE ==================== -->
+    <div id="servicesStorePage" class="hidden space-y-5">
+      <!-- Standalone Client Mode Top Banner (shown when ?page=services is opened directly) -->
+      <div id="servicesStandaloneBar" class="hidden bg-[var(--card)] border-2 border-orange-500/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <div class="bg-white rounded-xl px-3 py-1.5 border border-orange-500/25 shadow-sm">
+            <img id="servicesLogoImg" alt="SPINE Creative Studio Logo" class="h-8 sm:h-9 w-auto object-contain" />
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-orange-500">SPINE Creative Studio · Meta 3D Media Buying</span>
+            <h1 class="text-base sm:text-lg font-extrabold leading-tight">Order a New Video, Shoot or Camera Rental</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <a href="https://wa.me/8801741955718?text=Hello%20Manon%20Khan%2C%20I%20would%20like%20to%20discuss%20a%20creative%20project%20with%20SPINE%20Creative%20Studio." target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3.5 py-2 rounded-xl grad-green text-white hover:opacity-90 shadow-sm">
+            💬 WhatsApp Manon Khan (+08801741955718)
+          </a>
+        </div>
+      </div>
+
+      <!-- Meta 3D Hero Strip -->
+      <section class="relative overflow-hidden rounded-2xl border-2 border-orange-500/45 bg-gradient-to-br from-stone-950 via-orange-950/90 to-indigo-950 text-white p-5 sm:p-6 shadow-md">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-8 space-y-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold grad-orange text-white">META 3D MEDIA BUYING STUDIO</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/10 border border-white/20 text-orange-200">Drag &amp; Drop into 3D Cart → Instant Invoice</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Build Your Custom Video &amp; Production Package</h2>
+            <p class="text-xs sm:text-sm text-orange-100/85 leading-relaxed max-w-2xl">
+              Drag any creative service button or studio showcase item below and drop it into the <strong>3D Cart</strong> on the right. Your itemized <strong>Invoice</strong> generates automatically — add your shooting date, time, event date, venue (Dhaka or Outside Dhaka), and submit for manual review confirmation.
+            </p>
+          </div>
+          <div class="lg:col-span-4 bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-3.5 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-orange-300">Creative Head · Direct Contact</div>
+            <div class="text-sm font-extrabold">Manon Khan — Creative Head</div>
+            <div class="text-xs text-orange-100 font-mono">WhatsApp: +08801741955718</div>
+            <div class="flex items-center gap-2 flex-wrap pt-1">
+              <a href="https://wa.me/8801741955718?text=Hello%20Manon%20Khan%2C%20I%20am%20interested%20in%20SPINE%20Creative%20Studio%20services." target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3 py-1.5 rounded-xl grad-green text-white hover:opacity-90 shadow-sm">
+                💬 Chat on WhatsApp
+              </a>
+              <button id="servicesCopyLinkBtn2" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 cursor-pointer">
+                🔗 Share Page Link
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main 12-Col Meta 3D Storefront + Persistent 3D Cart & Invoice -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- LEFT 7 COLS: BUTTON-SIZE DRAGGABLE CREATIVE SERVICES + MEDIA SHOWCASE + BOOKING FORM -->
+        <div class="lg:col-span-7 space-y-5 min-w-0">
+
+          <!-- 1. Compact Button-Size Draggable Creative Services -->
+          <section class="bg-[var(--card)] border-2 border-orange-500/35 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-orange-500">Step 1 · Drag &amp; Drop Services</span>
+                <h3 class="text-base font-extrabold">All Creative Services (Drag to 3D Cart or Click +)</h3>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-400 border border-orange-500/30">Button-Size 3D Cards</span>
+            </div>
+
+            <div id="servicesButtonGrid" class="meta3d-stage grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+
+          <!-- 2. SPINE Creative Studio Media Showcase (Draggable Production Reels / Packages) -->
+          <section class="bg-[var(--card)] border-2 border-indigo-500/35 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">SPINE Media Showcase · Meta 3D</span>
+                <h3 class="text-base font-extrabold">Drag Directly From Our Studio Media Show to Cart</h3>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)]">Pick a production look &amp; drop in 3D Cart</span>
+            </div>
+
+            <div id="servicesMediaShowGrid" class="meta3d-stage grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+
+          <!-- 3. Clean & Clear Shooting / Event Details & Quotation Submission Form -->
+          <section class="bg-[var(--card)] border-2 border-emerald-500/35 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+            <div class="pb-2 border-b border-[var(--border)]">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Step 2 · Event &amp; Shooting Schedule</span>
+              <h3 class="text-base font-extrabold">Complete Project Details &amp; Submit Quotation</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Enter your shooting date, time, event date, venue, and Dhaka / Outside Dhaka selection. Manon Khan will confirm after manual review soon.</p>
+            </div>
+
+            <form id="quotationBookingForm" class="space-y-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="block space-y-1">
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">Your Name *</span>
+                  <input id="qClientName" type="text" required placeholder="e.g. Tariq Hasan" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+                </label>
+                <label class="block space-y-1">
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">Phone / WhatsApp *</span>
+                  <input id="qClientPhone" type="tel" required placeholder="+8801XXXXXXXXX" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+                </label>
+                <label class="block space-y-1">
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">Company / Brand</span>
+                  <input id="qClientCompany" type="text" placeholder="Optional" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="block space-y-1">
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">📅 Shooting Date *</span>
+                  <input id="qShootDate" type="date" required class="w-full text-xs bg-[var(--content)] border border-orange-500/35 rounded-xl px-3 py-2" />
+                </label>
+                <label class="block space-y-1">
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">⏰ Shooting Time *</span>
+                  <input id="qShootTime" type="time" required value="10:00" class="w-full text-xs bg-[var(--content)] border border-orange-500/35 rounded-xl px-3 py-2" />
+                </label>
+                <label class="block space-y-1">
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">🎉 Event Date</span>
+                  <input id="qEventDate" type="date" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                <label class="sm:col-span-7 block space-y-1">
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">📍 Venue / Shooting Address *</span>
+                  <input id="qVenue" type="text" required placeholder="e.g. Army Golf Club / Gulshan-2 / Bashundhara..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+                </label>
+                <div class="sm:col-span-5 space-y-1">
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)] block">🗺️ Location Zone *</span>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <label class="flex items-center justify-center gap-1.5 text-xs font-bold px-2.5 py-2 rounded-xl border border-orange-500/45 bg-orange-500/10 cursor-pointer">
+                      <input type="radio" name="qLocationZone" value="Dhaka" checked class="accent-orange-500 cursor-pointer" />
+                      <span>Dhaka</span>
+                    </label>
+                    <label class="flex items-center justify-center gap-1.5 text-xs font-bold px-2.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+                      <input type="radio" name="qLocationZone" value="Outside Dhaka" class="accent-orange-500 cursor-pointer" />
+                      <span>Outside Dhaka</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <label class="block space-y-1">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">Project Brief / Reference Notes</span>
+                <textarea id="qNotes" rows="2" placeholder="Tell us about your concept, duration, cameras needed, or special shots..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2"></textarea>
+              </label>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">
+                  Manual review by <strong class="text-[var(--foreground)]">Manon Khan</strong> · WhatsApp <strong class="text-emerald-600 dark:text-emerald-400">+08801741955718</strong>
+                </div>
+                <button type="submit" class="text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-xl grad-orange text-white hover:opacity-90 cursor-pointer shadow-md">
+                  🚀 Submit Quotation &amp; Generate Invoice
+                </button>
+              </div>
+            </form>
+
+            <!-- Confirmation Message Box (shown after submitting quotation) -->
+            <div id="quotationSuccessBox" class="hidden bg-emerald-500/10 border-2 border-emerald-500/45 rounded-2xl p-4 space-y-3">
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT 5 COLS: PERSISTENT 3D CART ON SCREEN + LIVE INVOICE -->
+        <aside class="lg:col-span-5 space-y-4 min-w-0 lg:sticky lg:top-4">
+          <div class="cart3d-stage">
+            <div id="cart3dDropzone" class="cart3d-vessel bg-[var(--card)] border-2 border-orange-500/55 rounded-2xl p-4 space-y-3.5">
+              <!-- 3D Cart Header + Floating 3D Basket Icon -->
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+                <div class="flex items-center gap-2.5">
+                  <div class="cart3d-icon-float w-11 h-11 rounded-2xl grad-orange text-white flex items-center justify-center shadow-lg">
+                    <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" aria-label="3D Studio Cart">
+                      <path d="M5 8H10L13.5 24H30.5L34 12H12" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M14 16H32.5M15 20H31" stroke="#fed7aa" stroke-width="1.5" stroke-linecap="round"/>
+                      <circle cx="15.5" cy="30" r="2.6" fill="white"/>
+                      <circle cx="28.5" cy="30" r="2.6" fill="white"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-orange-500">3D STUDIO CART</span>
+                      <span id="cart3dCountBadge" class="px-2 py-0.2 rounded-full text-xs font-extrabold grad-orange text-white tabular-nums">0</span>
+                    </div>
+                    <div class="text-xs text-[var(--muted-foreground)]">Drop services &amp; media shows right here</div>
+                  </div>
+                </div>
+                <button id="cart3dClearBtn" type="button" class="text-xs font-semibold text-rose-500 hover:underline cursor-pointer">Clear</button>
+              </div>
+
+              <!-- Visual 3D Drop Zone Prompt -->
+              <div id="cart3dEmptyPrompt" class="rounded-xl border-2 border-dashed border-orange-500/45 bg-orange-500/5 p-5 text-center space-y-1.5">
+                <div class="text-2xl">🛒✨</div>
+                <div class="text-xs font-extrabold text-orange-500">Drag &amp; Drop Services Here</div>
+                <p class="text-xs text-[var(--muted-foreground)]">Drag any button (Documentary, Video, Shooting, Camera Rental, Real Estate PR, Presentation, Testimonial) into this 3D cart to build your live invoice.</p>
+              </div>
+
+              <!-- Dropped Items List -->
+              <div id="cart3dItemsList" class="space-y-2 max-h-64 overflow-y-auto pr-0.5"></div>
+
+              <!-- Live Auto-Generated Invoice Card -->
+              <div class="bg-[var(--content)] border-2 border-orange-500/35 rounded-xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--border)]">
+                  <div>
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-orange-500">🧾 Live Quotation Invoice</div>
+                    <div id="cartInvoiceNo" class="text-[11px] font-mono text-[var(--muted-foreground)]">Draft #SPN-QT</div>
+                  </div>
+                  <button id="printInvoiceBtn" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg border border-orange-500/45 bg-orange-500/10 text-orange-600 dark:text-orange-400 hover:bg-orange-500/20 cursor-pointer">
+                    🖨️ Print Invoice
+                  </button>
+                </div>
+
+                <div class="space-y-1.5 text-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[var(--muted-foreground)]">Selected Services Subtotal</span>
+                    <span id="invSubtotal" class="font-bold tabular-nums">৳0</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span id="invZoneLabel" class="text-[var(--muted-foreground)]">Location: Inside Dhaka</span>
+                    <span id="invZoneCost" class="font-bold tabular-nums text-emerald-600 dark:text-emerald-400">Included</span>
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-[var(--border)]">
+                    <span class="font-extrabold text-sm">Estimated Invoice Total</span>
+                    <span id="invGrandTotal" class="text-base font-extrabold tabular-nums text-orange-500">৳0</span>
+                  </div>
+                </div>
+                <p class="text-[11px] text-[var(--muted-foreground)] leading-snug">
+                  * Estimated quotation. Final confirmation will be sent by <strong>Manon Khan (Creative Head)</strong> after manual review.
+                </p>
+              </div>
+
+              <!-- Direct Contact Card Inside 3D Cart Sidebar -->
+              <div class="bg-[var(--content)] border border-emerald-500/35 rounded-xl p-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold">Manon Khan · Creative Head</div>
+                  <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400">WhatsApp: +08801741955718</div>
+                </div>
+                <a id="cartWhatsappQuickBtn" href="https://wa.me/8801741955718" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-green text-white hover:opacity-90 shrink-0 whitespace-nowrap">
+                  💬 WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div><!-- /#servicesStorePage -->
+
+  </div><!-- /#studioCrmRoot -->
 
   <!-- FULL-SCREEN IMAGE LIGHTBOX MODAL -->
   <div id="imageLightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.85);">
@@ -614,12 +1170,19 @@
           <textarea id="suNote" rows="2" placeholder="e.g. Color grading & music sync done! Please watch and click on the video to pin any revision markers..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2"></textarea>
         </label>
 
-        <!-- Attach Work Video / Image / Audio -->
-        <div class="space-y-2 bg-[var(--content)] border border-indigo-500/30 rounded-xl p-3">
-          <div class="text-xs font-bold text-indigo-500">Attach Work-In-Progress Media (Client can pin timestamp markers on Videos!)</div>
+        <!-- Attach Work Video / Image / Audio with Drag & Drop -->
+        <div class="space-y-2.5 bg-[var(--content)] border border-indigo-500/30 rounded-xl p-3">
+          <div class="text-xs font-bold text-indigo-500">Attach Work-In-Progress Media (Drag &amp; Drop or Upload)</div>
           <input id="suVideoInput" type="file" accept="video/*" class="hidden" />
           <input id="suImageInput" type="file" accept="image/*" multiple class="hidden" />
           <input id="suAudioInput" type="file" accept="audio/*" class="hidden" />
+
+          <!-- CRM Drag & Drop Media Zone -->
+          <div id="suDropzone" class="dropzone-box rounded-xl bg-[var(--card)] px-3 py-4 text-center space-y-1 cursor-pointer">
+            <div class="text-xs font-bold text-orange-500">📂 Drag &amp; Drop Video, Images or Audio Here</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">Auto-detects MP4/MOV video, JPG/PNG images, or MP3/WAV audio · Or use buttons below</div>
+          </div>
+
           <div class="flex flex-wrap items-center gap-2">
             <button id="suBtnVideo" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer">🎬 Upload Work Video</button>
             <button id="suBtnImage" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-sky-500/45 bg-sky-500/10 text-sky-600 dark:text-sky-400 cursor-pointer">🖼️ Preview Images</button>
@@ -996,9 +1559,7 @@
           await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
         } catch (e) { /* memory fallback */ }
 
-        if (mediaChannel) {
-          try { mediaChannel.postMessage({ type: 'SYNC_ALL', orderNo: entry.orderNo }); } catch (e) {}
-        }
+        broadcastMediaSync(entry.orderNo);
         return hydrated;
       }
 
@@ -1033,9 +1594,7 @@
           await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
         } catch (e) { /* memory fallback */ }
 
-        if (mediaChannel) {
-          try { mediaChannel.postMessage({ type: 'SYNC_ALL', orderNo: update.orderNo }); } catch (e) {}
-        }
+        broadcastMediaSync(update.orderNo);
         return hydrated;
       }
 
@@ -1047,40 +1606,60 @@
           tx.objectStore(UPDATES_STORE_NAME).delete(updateId);
           await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
         } catch (e) {}
+        broadcastMediaSync('');
+      }
+
+      const MARKERS_LS_KEY = 'spine_crm_video_markers_v1';
+      const SYNC_PING_LS_KEY = 'spine_crm_sync_ping';
+
+      function saveMarkersBackupLS() {
+        try { localStorage.setItem(MARKERS_LS_KEY, JSON.stringify(videoMarkerEntries)); } catch (e) {}
+      }
+
+      function readMarkersBackupLS() {
+        try {
+          const raw = localStorage.getItem(MARKERS_LS_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) { return []; }
+      }
+
+      function broadcastMediaSync(orderNo) {
         if (mediaChannel) {
-          try { mediaChannel.postMessage({ type: 'SYNC_ALL' }); } catch (e) {}
+          try { mediaChannel.postMessage({ type: 'SYNC_ALL', orderNo: orderNo || '' }); } catch (e) {}
         }
+        try { localStorage.setItem(SYNC_PING_LS_KEY, String(Date.now()) + ':' + Math.random().toString(36).slice(2, 5)); } catch (e) {}
       }
 
       async function saveVideoMarkerToDB(marker) {
         videoMarkerEntries = [...videoMarkerEntries.filter(m => m.id !== marker.id), marker]
           .sort((a, b) => (a.timeSec || 0) - (b.timeSec || 0));
+        saveMarkersBackupLS();
         try {
           const db = await openMediaDB();
           const tx = db.transaction(MARKERS_STORE_NAME, 'readwrite');
           tx.objectStore(MARKERS_STORE_NAME).put(marker);
           await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
         } catch (e) {}
-        if (mediaChannel) {
-          try { mediaChannel.postMessage({ type: 'SYNC_ALL', orderNo: marker.orderNo }); } catch (e) {}
-        }
+        broadcastMediaSync(marker.orderNo);
         return marker;
       }
 
       async function deleteVideoMarkerFromDB(markerId) {
         videoMarkerEntries = videoMarkerEntries.filter(m => m.id !== markerId);
+        saveMarkersBackupLS();
         try {
           const db = await openMediaDB();
           const tx = db.transaction(MARKERS_STORE_NAME, 'readwrite');
           tx.objectStore(MARKERS_STORE_NAME).delete(markerId);
           await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
         } catch (e) {}
-        if (mediaChannel) {
-          try { mediaChannel.postMessage({ type: 'SYNC_ALL' }); } catch (e) {}
-        }
+        broadcastMediaSync('');
       }
 
       async function loadAllMediaFromDB() {
+        let idbMarkers = [];
         try {
           const db = await openMediaDB();
           const tx = db.transaction([MEDIA_STORE_NAME, UPDATES_STORE_NAME, MARKERS_STORE_NAME], 'readonly');
@@ -1121,8 +1700,16 @@
             };
           });
 
-          videoMarkerEntries = markerRecs.sort((a, b) => (a.timeSec || 0) - (b.timeSec || 0));
-        } catch (e) { /* fallback to in-memory */ }
+          idbMarkers = markerRecs || [];
+        } catch (e) { /* fallback to localStorage / in-memory */ }
+
+        // Merge IndexedDB markers with localStorage backup so markers never disappear
+        const mergedMap = new Map();
+        readMarkersBackupLS().forEach(m => { if (m && m.id) mergedMap.set(m.id, m); });
+        idbMarkers.forEach(m => { if (m && m.id) mergedMap.set(m.id, m); });
+        if (mergedMap.size > 0 || idbMarkers.length === 0) {
+          videoMarkerEntries = Array.from(mergedMap.values()).sort((a, b) => (a.timeSec || 0) - (b.timeSec || 0));
+        }
         return { receivedMediaEntries, studioUpdatesEntries, videoMarkerEntries };
       }
 
@@ -1134,9 +1721,7 @@
           tx.objectStore(MEDIA_STORE_NAME).delete(entryId);
           await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
         } catch (e) {}
-        if (mediaChannel) {
-          try { mediaChannel.postMessage({ type: 'SYNC_ALL' }); } catch (e) {}
-        }
+        broadcastMediaSync('');
       }
 
       // ==================== INTERACTIVE FRAME.IO-STYLE VIDEO MARKER REVIEWER ====================
@@ -1152,57 +1737,67 @@
         const uid = updateEntry.id;
         let pendingPin = null; // { xPct, yPct, timeSec }
         let highlightedMarkerId = null;
+        let showAllPins = true; // Show all client marker pins immediately over the video
 
         function getMarkers() {
-          return videoMarkerEntries.filter(m => m.updateId === uid).sort((a, b) => (a.timeSec || 0) - (b.timeSec || 0));
+          return videoMarkerEntries
+            .filter(m => m.updateId === uid)
+            .sort((a, b) => (a.timeSec || 0) - (b.timeSec || 0));
         }
 
         hostEl.innerHTML = `
-          <div class="space-y-2.5">
+          <div data-role="reviewerRoot" class="space-y-2.5">
             <!-- Video Frame + Clickable Pin Overlay -->
             <div class="relative rounded-xl overflow-hidden bg-black border-2 border-indigo-500/40 select-none">
-              <video id="revVid-${uid}" src="${escapeHtml(videoSrc)}" controls playsinline class="w-full max-h-[380px] block bg-black"></video>
-              <!-- Transparent Click-to-Pin Overlay (leaves bottom 42px free for native video controls!) -->
-              <div id="revOverlay-${uid}" class="absolute inset-x-0 top-0 bottom-11 ${isClientMode ? 'cursor-crosshair' : 'pointer-events-none'}" title="${isClientMode ? 'Click anywhere on the video frame to place a revision marker pin!' : 'Client marker pins appear here'}">
+              <video data-role="vid" src="${escapeHtml(videoSrc)}" controls playsinline preload="metadata" class="w-full max-h-[380px] block bg-black"></video>
+              <!-- Transparent Pin Overlay (leaves bottom 44px free for native video controls) -->
+              <div data-role="overlay" class="absolute inset-x-0 top-0 bottom-11 z-20 ${isClientMode ? 'cursor-crosshair' : 'pointer-events-none'}" title="${isClientMode ? 'Click anywhere on the video frame to place a revision marker pin!' : 'Click any numbered marker pin to jump to that timestamp'}">
               </div>
-              <!-- Floating Timestamp & Hint Pill -->
-              <div class="absolute top-2.5 left-2.5 pointer-events-none flex items-center gap-1.5 flex-wrap">
-                <span id="revTimePill-${uid}" class="text-xs font-mono font-bold px-2 py-0.5 rounded-lg bg-black/75 text-orange-400 border border-orange-500/40 tabular-nums">00:00.0 (0.0s)</span>
-                ${isClientMode ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-black/70 text-white">🎯 Click video frame to pin a marker</span>` : `<span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-black/70 text-indigo-300">Editor Review Mode</span>`}
+              <!-- Floating Timestamp & Mode Pills -->
+              <div class="absolute top-2.5 left-2.5 right-2.5 z-30 pointer-events-none flex items-center justify-between gap-1.5 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span data-role="timePill" class="text-xs font-mono font-bold px-2 py-0.5 rounded-lg bg-black/80 text-orange-400 border border-orange-500/45 tabular-nums">00:00.0 (0.0s)</span>
+                  ${isClientMode
+                    ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-black/75 text-white">🎯 Click video frame to pin a marker</span>`
+                    : `<span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-black/75 text-indigo-300">Editor Review · Click pins to jump</span>`}
+                </div>
+                <button type="button" data-role="toggleAllPins" class="pointer-events-auto text-xs font-bold px-2.5 py-0.5 rounded-lg bg-black/80 text-white border border-orange-400/60 hover:bg-orange-600 cursor-pointer">
+                  👁 All Pins: ON
+                </button>
               </div>
             </div>
 
             <!-- Timeline Marker Scrubber Bar -->
             <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 space-y-1.5">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-[var(--muted-foreground)]">Video Marker Timeline (Click any dot to jump)</span>
-                <span id="revCountText-${uid}" class="font-bold text-indigo-500">0 markers</span>
+                <span class="font-bold text-[var(--muted-foreground)]">Video Marker Timeline (Click any dot or pin on video to jump)</span>
+                <span data-role="countText" class="font-bold text-indigo-500">0 markers</span>
               </div>
-              <div id="revTimeline-${uid}" class="relative h-6 rounded-lg bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+              <div data-role="timeline" class="relative h-7 rounded-lg bg-[var(--content)] border border-[var(--border)] overflow-hidden">
               </div>
             </div>
 
             ${isClientMode ? `
               <!-- Client Marker Composer Bar -->
-              <form id="revMarkerForm-${uid}" class="bg-[var(--card)] border-2 border-orange-500/40 rounded-xl p-3 space-y-2.5">
+              <form data-role="markerForm" class="bg-[var(--card)] border-2 border-orange-500/40 rounded-xl p-3 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div class="flex items-center gap-2 flex-wrap">
                     <span class="font-bold text-orange-500">📍 Pin Revision Marker</span>
-                    <span id="revPinInfo-${uid}" class="font-mono px-2 py-0.5 rounded bg-orange-500/15 text-orange-600 dark:text-orange-400 font-bold">@ 00:00.0 (Click video or button)</span>
+                    <span data-role="pinInfo" class="font-mono px-2 py-0.5 rounded bg-orange-500/15 text-orange-600 dark:text-orange-400 font-bold">@ 00:00.0 (Click video or button)</span>
                   </div>
-                  <button id="revCaptureSecBtn-${uid}" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg border border-orange-500/45 bg-orange-500/10 text-orange-600 dark:text-orange-400 hover:bg-orange-500/20 cursor-pointer">
+                  <button data-role="captureSecBtn" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg border border-orange-500/45 bg-orange-500/10 text-orange-600 dark:text-orange-400 hover:bg-orange-500/20 cursor-pointer">
                     ⏱ Mark Current Sec
                   </button>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                  <select id="revTag-${uid}" class="sm:col-span-3 text-xs font-bold bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-2">
+                  <select data-role="tagSelect" class="sm:col-span-3 text-xs font-bold bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-2">
                     <option value="fix">🔴 Fix / Cut</option>
                     <option value="color">🟠 Color / Light</option>
                     <option value="audio">🟣 Text / Audio</option>
                     <option value="good">🟢 Looks Great</option>
                   </select>
-                  <input id="revNoteInput-${uid}" type="text" required placeholder="What needs to change at this exact second? (e.g. cut 2s here, brighten face...)" class="sm:col-span-6 text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2" />
+                  <input data-role="noteInput" type="text" required placeholder="What needs to change at this exact second? (e.g. cut 2s here, brighten face...)" class="sm:col-span-6 text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2" />
                   <button type="submit" class="sm:col-span-3 text-xs font-bold px-3 py-2 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer">
                     Pin &amp; Send Note
                   </button>
@@ -1211,16 +1806,19 @@
             ` : ''}
 
             <!-- Markers List -->
-            <div id="revMarkerList-${uid}" class="space-y-1.5"></div>
+            <div data-role="markerList" class="space-y-1.5"></div>
           </div>
         `;
 
-        const vid = document.getElementById(`revVid-${uid}`);
-        const overlay = document.getElementById(`revOverlay-${uid}`);
-        const timePill = document.getElementById(`revTimePill-${uid}`);
-        const timeline = document.getElementById(`revTimeline-${uid}`);
-        const listBox = document.getElementById(`revMarkerList-${uid}`);
-        const countText = document.getElementById(`revCountText-${uid}`);
+        // Scoped element lookups inside hostEl so Client Preview & Studio CRM can NEVER collide!
+        const rootBox = hostEl.querySelector('[data-role="reviewerRoot"]');
+        const vid = rootBox.querySelector('[data-role="vid"]');
+        const overlay = rootBox.querySelector('[data-role="overlay"]');
+        const timePill = rootBox.querySelector('[data-role="timePill"]');
+        const togglePinsBtn = rootBox.querySelector('[data-role="toggleAllPins"]');
+        const timeline = rootBox.querySelector('[data-role="timeline"]');
+        const listBox = rootBox.querySelector('[data-role="markerList"]');
+        const countText = rootBox.querySelector('[data-role="countText"]');
 
         function renderPinsOnOverlay() {
           const nowSec = vid.currentTime || 0;
@@ -1228,26 +1826,36 @@
           let html = '';
 
           markers.forEach((m, idx) => {
-            const isNear = Math.abs(nowSec - m.timeSec) <= 1.8 || highlightedMarkerId === m.id;
-            if (!isNear) return;
+            const isNear = Math.abs(nowSec - (m.timeSec || 0)) <= 1.8 || highlightedMarkerId === m.id;
+            if (!showAllPins && !isNear) return;
+
             const meta = MARKER_TAG_META[m.tag] || MARKER_TAG_META.fix;
-            const activeCls = highlightedMarkerId === m.id ? 'video-pin-active' : '';
+            const activeCls = isNear ? 'video-pin-active' : '';
+            const pinOpacity = m.resolved ? '0.6' : '1';
+            const xPct = Math.max(5, Math.min(95, Number(m.xPct) || 50));
+            const yPct = Math.max(12, Math.min(88, Number(m.yPct) || 50));
+            const labelLeft = Math.max(16, Math.min(82, xPct));
+            const labelTop = yPct > 72 ? Math.max(8, yPct - 16) : Math.min(86, yPct + 11);
+
             html += `
-              <div class="video-pin ${activeCls} w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold text-white pointer-events-none"
-                   style="left:${m.xPct}%; top:${m.yPct}%; background:${meta.bg};">
+              <button type="button" data-jump-marker="${escapeHtml(m.id)}"
+                      title="#${idx + 1} @ ${formatVideoTime(m.timeSec)} — ${escapeHtml(m.note)} (Click to jump)"
+                      class="video-pin ${activeCls} pointer-events-auto cursor-pointer w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold text-white border-0 hover:scale-110 transition-transform"
+                      style="left:${xPct}%; top:${yPct}%; background:${meta.bg}; opacity:${pinOpacity}; z-index:${isNear ? 28 : 22};">
                 ${idx + 1}
-              </div>
-              <div class="absolute pointer-events-none px-2 py-1 rounded-lg text-xs font-bold text-white bg-black/85 border border-white/25 max-w-[200px] truncate"
-                   style="left:${Math.min(m.xPct, 72)}%; top:${Math.min(m.yPct + 11, 84)}%; transform:translateX(-50%); z-index:26;">
+              </button>
+              <button type="button" data-jump-marker="${escapeHtml(m.id)}"
+                      class="absolute pointer-events-auto cursor-pointer px-2 py-0.5 rounded-lg text-xs font-bold text-white border shadow-md max-w-[210px] truncate transition-all"
+                      style="left:${labelLeft}%; top:${labelTop}%; transform:translateX(-50%); background:${isNear ? 'rgba(0,0,0,0.92)' : 'rgba(0,0,0,0.72)'}; border-color:${isNear ? meta.bg : 'rgba(255,255,255,0.28)'}; opacity:${pinOpacity}; z-index:${isNear ? 29 : 21};">
                 #${idx + 1} (${formatVideoTime(m.timeSec)}): ${escapeHtml(m.note)}
-              </div>
+              </button>
             `;
           });
 
           if (pendingPin && isClientMode) {
             html += `
               <div class="video-pin video-pin-active w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold text-white bg-orange-500 pointer-events-none"
-                   style="left:${pendingPin.xPct}%; top:${pendingPin.yPct}%;">
+                   style="left:${pendingPin.xPct}%; top:${pendingPin.yPct}%; z-index:30;">
                 +
               </div>
             `;
@@ -1257,7 +1865,9 @@
 
         function renderTimelineAndList() {
           const markers = getMarkers();
-          const dur = (vid.duration && isFinite(vid.duration) && vid.duration > 0) ? vid.duration : Math.max(30, ...markers.map(m => (m.timeSec || 0) + 5));
+          const dur = (vid.duration && isFinite(vid.duration) && vid.duration > 0)
+            ? vid.duration
+            : Math.max(30, ...markers.map(m => (m.timeSec || 0) + 5));
           countText.textContent = `${markers.length} marker${markers.length === 1 ? '' : 's'}`;
 
           // Timeline pins
@@ -1265,13 +1875,14 @@
             timeline.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-[var(--muted-foreground)]">${isClientMode ? 'Click anywhere on the video frame to drop your first marker pin' : 'No client markers pinned on this video yet'}</div>`;
           } else {
             timeline.innerHTML = markers.map((m, idx) => {
-              const leftPct = Math.min(96, Math.max(3, (m.timeSec / dur) * 100));
+              const leftPct = Math.min(96, Math.max(4, ((m.timeSec || 0) / dur) * 100));
               const meta = MARKER_TAG_META[m.tag] || MARKER_TAG_META.fix;
+              const isSelected = highlightedMarkerId === m.id;
               return `
                 <button type="button" data-jump-marker="${escapeHtml(m.id)}"
                         title="#${idx + 1} @ ${formatVideoTime(m.timeSec)} — ${escapeHtml(m.note)}"
-                        class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full text-xs font-extrabold text-white flex items-center justify-center cursor-pointer hover:scale-125 transition-transform"
-                        style="left:${leftPct}%; background:${meta.bg}; opacity:${m.resolved ? '0.45' : '1'};">
+                        class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full text-xs font-extrabold text-white flex items-center justify-center cursor-pointer hover:scale-125 transition-transform ${isSelected ? 'ring-2 ring-white scale-110' : ''}"
+                        style="left:${leftPct}%; background:${meta.bg}; opacity:${m.resolved ? '0.5' : '1'};">
                   ${idx + 1}
                 </button>
               `;
@@ -1284,11 +1895,12 @@
           } else {
             listBox.innerHTML = markers.map((m, idx) => {
               const meta = MARKER_TAG_META[m.tag] || MARKER_TAG_META.fix;
+              const secVal = Number(m.timeSec || 0);
               return `
-                <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border ${highlightedMarkerId === m.id ? 'border-orange-500' : 'border-[var(--border)]'} rounded-xl px-3 py-2 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border ${highlightedMarkerId === m.id ? 'border-orange-500 ring-1 ring-orange-500/40' : 'border-[var(--border)]'} rounded-xl px-3 py-2 text-xs">
                   <button type="button" data-jump-marker="${escapeHtml(m.id)}" class="flex items-center gap-2 text-left min-w-0 flex-1 cursor-pointer">
                     <span class="w-5 h-5 rounded-full text-white font-extrabold flex items-center justify-center shrink-0" style="background:${meta.bg};">${idx + 1}</span>
-                    <span class="font-mono font-bold px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-600 dark:text-orange-400 shrink-0 tabular-nums">@ ${formatVideoTime(m.timeSec)} (${m.timeSec.toFixed(1)}s)</span>
+                    <span class="font-mono font-bold px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-600 dark:text-orange-400 shrink-0 tabular-nums">@ ${formatVideoTime(secVal)} (${secVal.toFixed(1)}s)</span>
                     <span class="px-1.5 py-0.5 rounded font-bold shrink-0 ${meta.badge}">${meta.label}</span>
                     <span class="${m.resolved ? 'line-through text-[var(--muted-foreground)]' : 'font-semibold'} break-words">${escapeHtml(m.note)}</span>
                   </button>
@@ -1311,12 +1923,26 @@
         function jumpToMarker(markerId) {
           const m = getMarkers().find(x => x.id === markerId);
           if (!m) return;
+          const targetSec = Number(m.timeSec || 0);
           highlightedMarkerId = m.id;
-          vid.currentTime = m.timeSec;
+          if (vid.readyState >= 1) {
+            try { vid.currentTime = targetSec; } catch (e) {}
+          } else {
+            vid.addEventListener('loadedmetadata', () => {
+              try { vid.currentTime = targetSec; } catch (e) {}
+            }, { once: true });
+          }
           vid.pause();
-          timePill.textContent = `${formatVideoTime(m.timeSec)} (${m.timeSec.toFixed(1)}s)`;
+          timePill.textContent = `${formatVideoTime(targetSec)} (${targetSec.toFixed(1)}s)`;
           renderTimelineAndList();
         }
+
+        togglePinsBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showAllPins = !showAllPins;
+          togglePinsBtn.textContent = showAllPins ? '👁 All Pins: ON' : '⏱ Playhead Only';
+          renderPinsOnOverlay();
+        });
 
         vid.addEventListener('timeupdate', () => {
           const t = vid.currentTime || 0;
@@ -1326,85 +1952,101 @@
         vid.addEventListener('loadedmetadata', renderTimelineAndList);
 
         if (isClientMode) {
+          const pinInfo = rootBox.querySelector('[data-role="pinInfo"]');
+          const captureSecBtn = rootBox.querySelector('[data-role="captureSecBtn"]');
+          const markerForm = rootBox.querySelector('[data-role="markerForm"]');
+          const tagSelect = rootBox.querySelector('[data-role="tagSelect"]');
+          const noteInput = rootBox.querySelector('[data-role="noteInput"]');
+
           overlay.addEventListener('click', (e) => {
+            // If client clicked an existing pin, jump to that pin instead of placing a new one
+            if (e.target.closest('[data-jump-marker]')) return;
             const rect = overlay.getBoundingClientRect();
             const xPct = Math.round(((e.clientX - rect.left) / rect.width) * 100);
             const yPct = Math.round(((e.clientY - rect.top) / rect.height) * 100);
             vid.pause();
             const t = Number((vid.currentTime || 0).toFixed(1));
-            pendingPin = { xPct: Math.max(5, Math.min(95, xPct)), yPct: Math.max(8, Math.min(92, yPct)), timeSec: t };
-            document.getElementById(`revPinInfo-${uid}`).textContent = `@ ${formatVideoTime(t)} (${t}s) · Pin ${pendingPin.xPct}%, ${pendingPin.yPct}%`;
-            document.getElementById(`revNoteInput-${uid}`).focus();
+            pendingPin = { xPct: Math.max(5, Math.min(95, xPct)), yPct: Math.max(12, Math.min(88, yPct)), timeSec: t };
+            if (pinInfo) pinInfo.textContent = `@ ${formatVideoTime(t)} (${t}s) · Pin ${pendingPin.xPct}%, ${pendingPin.yPct}%`;
+            if (noteInput) noteInput.focus();
             renderPinsOnOverlay();
           });
 
-          document.getElementById(`revCaptureSecBtn-${uid}`).addEventListener('click', () => {
-            vid.pause();
-            const t = Number((vid.currentTime || 0).toFixed(1));
-            pendingPin = { xPct: 50, yPct: 45, timeSec: t };
-            document.getElementById(`revPinInfo-${uid}`).textContent = `@ ${formatVideoTime(t)} (${t}s) · Center Pin`;
-            document.getElementById(`revNoteInput-${uid}`).focus();
-            renderPinsOnOverlay();
-          });
+          if (captureSecBtn) {
+            captureSecBtn.addEventListener('click', () => {
+              vid.pause();
+              const t = Number((vid.currentTime || 0).toFixed(1));
+              pendingPin = { xPct: 50, yPct: 45, timeSec: t };
+              if (pinInfo) pinInfo.textContent = `@ ${formatVideoTime(t)} (${t}s) · Center Pin`;
+              if (noteInput) noteInput.focus();
+              renderPinsOnOverlay();
+            });
+          }
 
-          document.getElementById(`revMarkerForm-${uid}`).addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const noteInput = document.getElementById(`revNoteInput-${uid}`);
-            const note = noteInput.value.trim();
-            if (!note) return;
-            const tag = document.getElementById(`revTag-${uid}`).value;
-            const t = pendingPin ? pendingPin.timeSec : Number((vid.currentTime || 0).toFixed(1));
-            const xPct = pendingPin ? pendingPin.xPct : 50;
-            const yPct = pendingPin ? pendingPin.yPct : 45;
+          if (markerForm) {
+            markerForm.addEventListener('submit', async (e) => {
+              e.preventDefault();
+              const note = noteInput ? noteInput.value.trim() : '';
+              if (!note) return;
+              const tag = tagSelect ? tagSelect.value : 'fix';
+              const t = pendingPin ? pendingPin.timeSec : Number((vid.currentTime || 0).toFixed(1));
+              const xPct = pendingPin ? pendingPin.xPct : 50;
+              const yPct = pendingPin ? pendingPin.yPct : 45;
 
-            const marker = {
-              id: 'mk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
-              updateId: uid,
-              orderNo: updateEntry.orderNo,
-              client: updateEntry.client,
-              timeSec: t,
-              xPct,
-              yPct,
-              tag,
-              note,
-              resolved: false,
-              createdAt: Date.now()
-            };
-            await saveVideoMarkerToDB(marker);
+              const marker = {
+                id: 'mk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+                updateId: uid,
+                orderNo: updateEntry.orderNo,
+                client: updateEntry.client,
+                timeSec: t,
+                xPct,
+                yPct,
+                tag,
+                note,
+                resolved: false,
+                createdAt: Date.now()
+              };
+              await saveVideoMarkerToDB(marker);
 
-            // Also log into Studio CRM order revisions!
-            const realOrder = state.orders.find(o => o.orderNo === updateEntry.orderNo);
-            if (realOrder) {
-              realOrder.revisions.push({
-                text: `🎬 Video Marker @ ${formatVideoTime(t)} (${t}s) [${(MARKER_TAG_META[tag] || MARKER_TAG_META.fix).label}]: ${note}`,
-                date: new Date().toLocaleDateString(),
-                resolved: false
-              });
-              if (tag !== 'good') realOrder.status = 'In Revision';
-              saveState();
-            }
+              // Also log into Studio CRM order revisions!
+              const realOrder = state.orders.find(o => o.orderNo === updateEntry.orderNo);
+              if (realOrder) {
+                realOrder.revisions.push({
+                  text: `🎬 Video Marker @ ${formatVideoTime(t)} (${t}s) [${(MARKER_TAG_META[tag] || MARKER_TAG_META.fix).label}]: ${note}`,
+                  date: new Date().toLocaleDateString(),
+                  resolved: false
+                });
+                if (tag !== 'good') realOrder.status = 'In Revision';
+                saveState();
+              }
 
-            highlightedMarkerId = marker.id;
-            pendingPin = null;
-            noteInput.value = '';
-            document.getElementById(`revPinInfo-${uid}`).textContent = `Pinned @ ${formatVideoTime(t)}! Click video to pin another.`;
-            renderTimelineAndList();
-            if (onMarkerChanged) onMarkerChanged();
-          });
+              highlightedMarkerId = marker.id;
+              pendingPin = null;
+              if (noteInput) noteInput.value = '';
+              if (pinInfo) pinInfo.textContent = `Pinned @ ${formatVideoTime(t)}! Click video to pin another.`;
+              renderTimelineAndList();
+              if (onMarkerChanged) onMarkerChanged();
+            });
+          }
         }
 
-        hostEl.addEventListener('click', async (e) => {
+        rootBox.addEventListener('click', async (e) => {
           const jmp = e.target.closest('[data-jump-marker]');
-          if (jmp) { jumpToMarker(jmp.dataset.jumpMarker); return; }
+          if (jmp) {
+            e.stopPropagation();
+            jumpToMarker(jmp.dataset.jumpMarker);
+            return;
+          }
           const del = e.target.closest('[data-del-marker]');
           if (del) {
+            e.stopPropagation();
             await deleteVideoMarkerFromDB(del.dataset.delMarker);
             renderTimelineAndList();
             if (onMarkerChanged) onMarkerChanged();
           }
         });
 
-        hostEl.addEventListener('change', async (e) => {
+        rootBox.addEventListener('change', async (e) => {
           const chk = e.target.closest('[data-resolve-marker]');
           if (!chk) return;
           const m = videoMarkerEntries.find(x => x.id === chk.dataset.resolveMarker);
@@ -1804,6 +2446,13 @@
                   <input id="clientImageInput" type="file" accept="image/*" multiple class="hidden" />
                   <input id="clientAudioInput" type="file" accept="audio/*" multiple class="hidden" />
                   <input id="clientVideoInput" type="file" accept="video/*" multiple class="hidden" />
+                  <input id="clientAnyMediaInput" type="file" accept="image/*,audio/*,video/*" multiple class="hidden" />
+
+                  <!-- Client Drag & Drop Media Zone -->
+                  <div id="clientMediaDropzone" class="dropzone-box rounded-xl bg-[var(--content)] px-3 py-4 text-center space-y-1 cursor-pointer">
+                    <div class="text-xs font-bold text-purple-600 dark:text-purple-400">📂 Drag &amp; Drop Images, Audio or Videos Here</div>
+                    <div class="text-[11px] text-[var(--muted-foreground)]">Drop multiple files at once (auto-detected) or click the buttons below</div>
+                  </div>
 
                   <!-- Color-Coded Media Attach Buttons -->
                   <div class="flex flex-wrap items-center gap-2">
@@ -1932,8 +2581,19 @@
           `;
         }
 
-        function stageFiles(fileList, kind) {
-          Array.from(fileList || []).forEach(file => {
+        function detectMediaKind(file) {
+          const t = (file.type || '').toLowerCase();
+          const n = (file.name || '').toLowerCase();
+          if (t.startsWith('video/') || /\.(mp4|mov|webm|mkv|avi|m4v)$/.test(n)) return 'video';
+          if (t.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|aac|flac|webm)$/.test(n)) return 'audio';
+          return 'image';
+        }
+
+        function stageFiles(fileList, forcedKind) {
+          const arr = Array.from(fileList || []);
+          if (arr.length === 0) return;
+          arr.forEach(file => {
+            const kind = forcedKind || detectMediaKind(file);
             const url = URL.createObjectURL(file);
             stagedMedia.push({ kind, name: file.name, size: file.size, type: file.type, blob: file, url });
           });
@@ -1948,6 +2608,26 @@
         document.getElementById('clientImageInput').addEventListener('change', e => { stageFiles(e.target.files, 'image'); e.target.value = ''; });
         document.getElementById('clientAudioInput').addEventListener('change', e => { stageFiles(e.target.files, 'audio'); e.target.value = ''; });
         document.getElementById('clientVideoInput').addEventListener('change', e => { stageFiles(e.target.files, 'video'); e.target.value = ''; });
+        document.getElementById('clientAnyMediaInput').addEventListener('change', e => { stageFiles(e.target.files, null); e.target.value = ''; });
+
+        const clientDropEl = document.getElementById('clientMediaDropzone');
+        if (clientDropEl) {
+          clientDropEl.addEventListener('click', () => document.getElementById('clientAnyMediaInput').click());
+          clientDropEl.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            clientDropEl.classList.add('dropzone-active');
+          });
+          clientDropEl.addEventListener('dragleave', () => {
+            clientDropEl.classList.remove('dropzone-active');
+          });
+          clientDropEl.addEventListener('drop', (e) => {
+            e.preventDefault();
+            clientDropEl.classList.remove('dropzone-active');
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+              stageFiles(e.dataTransfer.files, null);
+            }
+          });
+        }
 
         // Built-in Voice Note Recorder
         const recBtn = document.getElementById('btnRecordVoice');
@@ -2072,9 +2752,10 @@
             if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop();
             activeClientPortalOrder = null;
             isPreviewingClientFromStudio = false;
+            root.innerHTML = '';
             root.classList.add('hidden');
             document.getElementById('studioCrmRoot').classList.remove('hidden');
-            renderAll();
+            loadAllMediaFromDB().then(() => renderAll());
           });
         }
 
@@ -2337,10 +3018,10 @@
 
           return `
             <div class="${leftAccent} p-3.5 sm:p-4 hover:bg-[var(--content)]/45 transition-colors">
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+              <div class="grid grid-cols-1 lg:grid-cols-[minmax(200px,2.4fr)_minmax(115px,1.3fr)_minmax(200px,2.2fr)_minmax(145px,1.5fr)_minmax(215px,2.1fr)] gap-3 items-center">
 
                 <!-- Col 1: Order # + Client + Title -->
-                <div class="lg:col-span-3 flex items-start gap-2.5 min-w-0">
+                <div class="flex items-start gap-2.5 min-w-0">
                   <div class="w-9 h-9 rounded-xl ${avatarGrad} text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
                     ${escapeHtml(initials)}
                   </div>
@@ -2348,6 +3029,7 @@
                     <div class="flex items-center gap-1.5 flex-wrap">
                       <span class="text-xs font-mono font-bold text-[var(--muted-foreground)]">#${escapeHtml(order.orderNo)}</span>
                       <span class="text-xs font-bold text-orange-600 dark:text-orange-400">${escapeHtml(order.client)}</span>
+                      ${paymentPill}
                       ${isUrgent ? `<span class="text-xs font-bold px-1.5 py-0.2 rounded grad-rose text-white">URGENT</span>` : ''}
                       ${order.expressDelivery ? `<span class="text-xs font-bold px-1.5 py-0.2 rounded bg-amber-500 text-white">⚡ 1-Day (+15%)</span>` : ''}
                     </div>
@@ -2359,7 +3041,7 @@
                 </div>
 
                 <!-- Col 2: Animated Shining Progress Bar -->
-                <div class="lg:col-span-2 space-y-1.5 min-w-0">
+                <div class="space-y-1.5 min-w-0">
                   <div class="flex items-center justify-between text-xs">
                     <span class="text-[var(--muted-foreground)]">${p.done}/${p.total} tasks</span>
                     <span class="font-bold tabular-nums text-orange-500">${p.pct}%</span>
@@ -2370,7 +3052,7 @@
                 </div>
 
                 <!-- Col 3: PER-PROJECT CLOCK TIMER + DELIVERY COUNTDOWN -->
-                <div class="lg:col-span-3 bg-[var(--content)] border ${order.timerRunning ? 'border-orange-500' : 'border-[var(--border)]'} rounded-xl p-2.5 space-y-1.5 min-w-0">
+                <div class="bg-[var(--content)] border ${order.timerRunning ? 'border-orange-500' : 'border-[var(--border)]'} rounded-xl p-2.5 space-y-1.5 min-w-0">
                   <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
                       <div class="flex items-center gap-1.5">
@@ -2395,7 +3077,7 @@
                 </div>
 
                 <!-- Col 4: Status Selector + Client Revision Controls -->
-                <div class="lg:col-span-2 flex flex-wrap lg:flex-col items-start gap-1.5">
+                <div class="flex flex-wrap lg:flex-col items-start gap-1.5 min-w-0">
                   <select data-action="change-status" data-id="${escapeHtml(order.id)}" class="w-full max-w-[155px] text-xs font-bold rounded-lg px-2 py-1 border bg-[var(--content)] cursor-pointer ${statusSelectColor}">
                     <option value="In Progress" ${order.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
                     <option value="In Revision" ${order.status === 'In Revision' ? 'selected' : ''}>In Revision</option>
@@ -2408,24 +3090,29 @@
                     <button type="button" data-action="open-rev" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2 py-0.5 rounded-lg grad-purple text-white hover:opacity-90 cursor-pointer">
                       + Rev
                     </button>
+                    ${(() => {
+                      const mCount = videoMarkerEntries.filter(m => m.orderNo === order.orderNo).length;
+                      return mCount > 0
+                        ? `<button type="button" data-action="view-video-markers" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2 py-0.5 rounded-full grad-rose text-white hover:opacity-90 cursor-pointer shadow-sm" title="Jump to video with client marker pins">📍 ${mCount} Pin${mCount === 1 ? '' : 's'}</button>`
+                        : '';
+                    })()}
                   </div>
                 </div>
 
-                <!-- Col 5: Client Portal Share Link + Send Work Update + Actions -->
-                <div class="lg:col-span-2 flex flex-wrap lg:flex-col lg:items-end justify-between gap-1.5">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    ${paymentPill}
-                    <button type="button" data-action="send-update" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2 py-1 rounded-lg grad-indigo text-white hover:opacity-90 cursor-pointer shadow-sm" title="Send work progress & video to this client">
+                <!-- Col 5: Client Portal Share Link + Send Work Update (ALL IN ONE LINE — NO OVERLAP) -->
+                <div class="flex flex-col lg:items-end justify-center gap-1.5 min-w-0">
+                  <div class="flex items-center lg:justify-end gap-1.5 flex-nowrap whitespace-nowrap">
+                    <button type="button" data-action="send-update" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2.5 py-1.5 rounded-lg grad-indigo text-white hover:opacity-90 cursor-pointer shadow-sm whitespace-nowrap shrink-0" title="Send work progress & video to this client">
                       📤 Update
                     </button>
-                    <button type="button" data-action="share-client" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2.5 py-1 rounded-lg grad-blue text-white hover:opacity-90 cursor-pointer shadow-sm">
+                    <button type="button" data-action="share-client" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2.5 py-1.5 rounded-lg grad-blue text-white hover:opacity-90 cursor-pointer shadow-sm whitespace-nowrap shrink-0">
                       Share Client
                     </button>
                   </div>
-                  <div class="flex items-center gap-2 text-xs">
+                  <div class="flex items-center lg:justify-end gap-2 text-xs flex-nowrap whitespace-nowrap">
                     <input type="date" value="${escapeHtml(order.dueDate || '')}" data-action="change-date" data-id="${escapeHtml(order.id)}" class="text-xs bg-[var(--content)] border border-[var(--border)] rounded px-1.5 py-0.5 w-28" />
-                    <button type="button" data-action="edit-order" data-id="${escapeHtml(order.id)}" class="font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Edit</button>
-                    <button type="button" data-action="delete-order" data-id="${escapeHtml(order.id)}" class="font-semibold text-rose-500 hover:opacity-80 cursor-pointer">Del</button>
+                    <button type="button" data-action="edit-order" data-id="${escapeHtml(order.id)}" class="font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">Edit</button>
+                    <button type="button" data-action="delete-order" data-id="${escapeHtml(order.id)}" class="font-semibold text-rose-500 hover:opacity-80 cursor-pointer shrink-0">Del</button>
                   </div>
                 </div>
 
@@ -2435,6 +3122,7 @@
               ${order.expanded ? (() => {
                 const orderMediaEntries = receivedMediaEntries.filter(e => e.orderNo === order.orderNo);
                 const orderMediaFiles = orderMediaEntries.flatMap(e => (e.files || []));
+                const orderVideoMarkers = videoMarkerEntries.filter(m => m.orderNo === order.orderNo);
                 return `
                 <div class="mt-3 pt-3 border-t border-[var(--border)] space-y-3">
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -2451,6 +3139,33 @@
                       <div class="space-y-1.5">${revsHtml}</div>
                     </div>
                   </div>
+                  ${orderVideoMarkers.length > 0 ? `
+                    <div class="bg-[var(--content)] border border-indigo-500/35 rounded-xl p-3 space-y-2">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">🎬 Client Video Feedback Markers (${orderVideoMarkers.length})</span>
+                        <button type="button" data-action="view-video-markers" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2.5 py-1 rounded-lg grad-indigo text-white hover:opacity-90 cursor-pointer">
+                          View Pins on Video ↓
+                        </button>
+                      </div>
+                      <div class="space-y-1.5">
+                        ${orderVideoMarkers.map((m, idx) => {
+                          const meta = MARKER_TAG_META[m.tag] || MARKER_TAG_META.fix;
+                          const secVal = Number(m.timeSec || 0);
+                          return `
+                            <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs">
+                              <div class="flex items-center gap-2 min-w-0 flex-wrap">
+                                <span class="w-5 h-5 rounded-full text-white font-extrabold flex items-center justify-center shrink-0" style="background:${meta.bg};">${idx + 1}</span>
+                                <span class="font-mono font-bold text-orange-500 tabular-nums">@ ${formatVideoTime(secVal)} (${secVal.toFixed(1)}s)</span>
+                                <span class="px-1.5 py-0.5 rounded font-bold ${meta.badge}">${meta.label}</span>
+                                <span class="${m.resolved ? 'line-through text-[var(--muted-foreground)]' : 'font-semibold'}">${escapeHtml(m.note)}</span>
+                              </div>
+                              <span class="text-xs font-bold ${m.resolved ? 'text-emerald-500' : 'text-orange-500'}">${m.resolved ? '✓ Fixed' : 'Open'}</span>
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
                   ${orderMediaFiles.length > 0 ? `
                     <div class="bg-[var(--content)] border border-sky-500/30 rounded-xl p-3 space-y-2">
                       <div class="text-xs font-bold uppercase tracking-wider text-sky-500">📥 Received Media from ${escapeHtml(order.client)} (${orderMediaFiles.length})</div>
@@ -2671,6 +3386,7 @@
         renderStudioSentUpdates();
         renderStudioMediaInbox();
         renderRevisionsFeed();
+        if (typeof renderCrmQuotations === 'function') renderCrmQuotations();
         document.getElementById('notionMarkdownPreview').textContent = generateNotionMarkdown();
         document.getElementById('toggle24h').textContent = state.use24h ? '24H' : '12H';
       }
@@ -2922,6 +3638,13 @@
           renderOrdersList();
         } else if (action === 'open-rev') {
           openRevisionModal(order);
+        } else if (action === 'view-video-markers') {
+          const sel = document.getElementById('studioUpdatesFilterOrder');
+          if (sel) sel.value = order.orderNo;
+          renderStudioSentUpdates();
+          const sec = document.getElementById('studioSentUpdatesContainer');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast(`Showing video markers for #${order.orderNo} (${order.client})`);
         } else if (action === 'send-update') {
           openStudioUpdateModal(order.orderNo);
         } else if (action === 'share-client') {
@@ -2993,8 +3716,17 @@
       document.getElementById('suBtnImage').addEventListener('click', () => document.getElementById('suImageInput').click());
       document.getElementById('suBtnAudio').addEventListener('click', () => document.getElementById('suAudioInput').click());
 
-      function stageSuFiles(fileList, kind) {
+      function detectSuMediaKind(file) {
+        const t = (file.type || '').toLowerCase();
+        const n = (file.name || '').toLowerCase();
+        if (t.startsWith('video/') || /\.(mp4|mov|webm|mkv|avi|m4v)$/.test(n)) return 'video';
+        if (t.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|aac|flac)$/.test(n)) return 'audio';
+        return 'image';
+      }
+
+      function stageSuFiles(fileList, forcedKind) {
         Array.from(fileList || []).forEach(file => {
+          const kind = forcedKind || detectSuMediaKind(file);
           suStagedFiles.push({
             kind,
             name: file.name,
@@ -3010,6 +3742,26 @@
       document.getElementById('suVideoInput').addEventListener('change', e => { stageSuFiles(e.target.files, 'video'); e.target.value = ''; });
       document.getElementById('suImageInput').addEventListener('change', e => { stageSuFiles(e.target.files, 'image'); e.target.value = ''; });
       document.getElementById('suAudioInput').addEventListener('change', e => { stageSuFiles(e.target.files, 'audio'); e.target.value = ''; });
+
+      const suDropzoneEl = document.getElementById('suDropzone');
+      if (suDropzoneEl) {
+        suDropzoneEl.addEventListener('click', () => document.getElementById('suVideoInput').click());
+        suDropzoneEl.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          suDropzoneEl.classList.add('dropzone-active');
+        });
+        suDropzoneEl.addEventListener('dragleave', () => {
+          suDropzoneEl.classList.remove('dropzone-active');
+        });
+        suDropzoneEl.addEventListener('drop', (e) => {
+          e.preventDefault();
+          suDropzoneEl.classList.remove('dropzone-active');
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            stageSuFiles(e.dataTransfer.files, null);
+            showToast(`Dropped ${e.dataTransfer.files.length} file(s) into update!`);
+          }
+        });
+      }
 
       document.getElementById('suPreviewList').addEventListener('click', e => {
         const rm = e.target.closest('[data-remove-staged]');
@@ -3140,19 +3892,1024 @@
         if (e.target.id === 'imageLightbox') closeImageLightbox();
       });
 
-      if (mediaChannel) {
-        mediaChannel.onmessage = async () => {
-          await loadAllMediaFromDB();
-          if (activeClientPortalOrder) {
-            openClientPortalView(activeClientPortalOrder, isPreviewingClientFromStudio);
-          } else {
-            renderAll();
-            showToast('Live update received (New media or video marker)!');
-          }
-        };
+      // ==================== STUDIO PAGE NAVIGATION (CRM · CALM GRAMOPHONE · SERVICES & 3D ORDER) ====================
+      let activeStudioPage = 'crm';
+
+      function getServicesShareUrl() {
+        const base = (state.shareBaseUrl || DEFAULT_HOST_URL).trim();
+        const sep = base.includes('?') ? '&' : '?';
+        return `${base}${sep}page=services`;
       }
 
+      function switchStudioPage(pageName, standaloneClientServices) {
+        activeStudioPage = pageName;
+        const crmEl = document.getElementById('crmDashboardPage');
+        const musicEl = document.getElementById('gramophonePage');
+        const srvEl = document.getElementById('servicesStorePage');
+        const topHeader = document.querySelector('#studioCrmRoot > header');
+        const navBar = document.getElementById('studioPageNav');
+        const standaloneBar = document.getElementById('servicesStandaloneBar');
+
+        if (crmEl) crmEl.classList.toggle('hidden', pageName !== 'crm');
+        if (musicEl) musicEl.classList.toggle('hidden', pageName !== 'music');
+        if (srvEl) srvEl.classList.toggle('hidden', pageName !== 'services');
+
+        if (standaloneClientServices && pageName === 'services') {
+          if (topHeader) topHeader.classList.add('hidden');
+          if (navBar) navBar.classList.add('hidden');
+          if (standaloneBar) standaloneBar.classList.remove('hidden');
+          const sLogo = document.getElementById('servicesLogoImg');
+          const mLogo = document.getElementById('spineLogoImg');
+          if (sLogo && mLogo) sLogo.src = mLogo.src;
+        } else {
+          if (topHeader) topHeader.classList.remove('hidden');
+          if (navBar) navBar.classList.remove('hidden');
+          if (standaloneBar) standaloneBar.classList.add('hidden');
+        }
+
+        const activeStyles = {
+          crm: 'page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl grad-orange text-white cursor-pointer flex items-center gap-1.5 shadow-sm',
+          music: 'page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl grad-orange text-white cursor-pointer flex items-center gap-1.5 shadow-sm',
+          services: 'page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl grad-indigo text-white cursor-pointer flex items-center gap-1.5 shadow-sm'
+        };
+        const idleStyles = {
+          crm: 'page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-orange-500/40 bg-orange-500/10 text-orange-600 dark:text-orange-400 hover:bg-orange-500/20 cursor-pointer flex items-center gap-1.5',
+          music: 'page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 cursor-pointer flex items-center gap-1.5',
+          services: 'page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 cursor-pointer flex items-center gap-1.5'
+        };
+
+        document.querySelectorAll('.page-nav-btn').forEach(btn => {
+          const p = btn.dataset.page;
+          btn.className = p === pageName ? activeStyles[p] : idleStyles[p];
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.page-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchStudioPage(btn.dataset.page, false));
+      });
+
+      const openSrvFromInbox = document.getElementById('openServicesFromInboxBtn');
+      if (openSrvFromInbox) openSrvFromInbox.addEventListener('click', () => switchStudioPage('services', false));
+
+      async function copyServicesShareLink() {
+        const url = getServicesShareUrl();
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast('Copied New Client Services & 3D Cart Page Link! Share with new clients.');
+        } catch (err) {
+          showToast('Services Link: ' + url);
+        }
+      }
+      const copySrvBtn1 = document.getElementById('copyServicesLinkBtn');
+      const copySrvBtn2 = document.getElementById('servicesCopyLinkBtn2');
+      if (copySrvBtn1) copySrvBtn1.addEventListener('click', copyServicesShareLink);
+      if (copySrvBtn2) copySrvBtn2.addEventListener('click', copyServicesShareLink);
+
+      // ==================== CALM GRAMOPHONE WORK-PROGRESS MUSIC PLAYER (WEB AUDIO SYNTH + CUSTOM MP3) ====================
+      const GRAMO_TRACKS = [
+        {
+          id: 'lofi-vinyl',
+          title: '1. Late Night Edit — Warm Lo-Fi Vinyl',
+          desc: 'Soft Rhodes 7th chords + warm studio atmosphere for long editing sessions',
+          tempoMs: 3200,
+          wave: 'sine',
+          chords: [
+            [261.63, 329.63, 392.00, 493.88], // Cmaj7
+            [220.00, 261.63, 329.63, 392.00], // Am7
+            [174.61, 220.00, 261.63, 329.63], // Fmaj7
+            [196.00, 246.94, 293.66, 349.23]  // G7
+          ]
+        },
+        {
+          id: 'rain-piano',
+          title: '2. Warm Vinyl Rain & Calm Piano',
+          desc: 'Gentle minor-9th studio keys — peaceful & deeply relaxing while working',
+          tempoMs: 3600,
+          wave: 'triangle',
+          chords: [
+            [293.66, 349.23, 440.00, 523.25], // Dm7
+            [196.00, 246.94, 293.66, 392.00], // G6
+            [261.63, 329.63, 392.00, 493.88], // Cmaj7
+            [220.00, 261.63, 329.63, 440.00]  // Am
+          ]
+        },
+        {
+          id: 'color-ambient',
+          title: '3. Deep Color-Grade Ambient Drone',
+          desc: 'Floating low-pass cinematic warm pads for zero-distraction creative flow',
+          tempoMs: 4400,
+          wave: 'sine',
+          chords: [
+            [196.00, 293.66, 392.00, 493.88],
+            [164.81, 246.94, 329.63, 392.00],
+            [174.61, 261.63, 349.23, 440.00],
+            [146.83, 220.00, 293.66, 369.99]
+          ]
+        },
+        {
+          id: 'acoustic-breeze',
+          title: '4. Soft Studio Acoustic Breeze',
+          desc: 'Warm sunlit arpeggiated notes to keep your work progress calm & steady',
+          tempoMs: 2800,
+          wave: 'triangle',
+          chords: [
+            [246.94, 311.13, 369.99, 493.88],
+            [220.00, 277.18, 329.63, 440.00],
+            [185.00, 220.00, 277.18, 369.99],
+            [164.81, 246.94, 329.63, 415.30]
+          ]
+        }
+      ];
+
+      let gramoTrackIdx = 0;
+      let gramoPlaying = false;
+      let gramoCtx = null;
+      let gramoMasterGain = null;
+      let gramoChordTimer = null;
+      let gramoChordStep = 0;
+      let gramoCrackleNode = null;
+      let gramoCrackleGain = null;
+      let gramoRainNode = null;
+      let gramoRainGain = null;
+      let gramoCustomAudioEl = null;
+      let gramoCustomTrackName = '';
+
+      function ensureGramoAudio() {
+        if (gramoCtx) {
+          if (gramoCtx.state === 'suspended') gramoCtx.resume();
+          return;
+        }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        gramoCtx = new AC();
+        gramoMasterGain = gramoCtx.createGain();
+        const vol = Number(document.getElementById('gramoVolume').value || 55) / 100;
+        gramoMasterGain.gain.value = vol * 0.45;
+        gramoMasterGain.connect(gramoCtx.destination);
+
+        // Warm Vinyl Crackle Noise Buffer
+        const bufLen = gramoCtx.sampleRate * 3;
+        const crackleBuf = gramoCtx.createBuffer(1, bufLen, gramoCtx.sampleRate);
+        const cData = crackleBuf.getChannelData(0);
+        for (let i = 0; i < bufLen; i++) {
+          const r = Math.random();
+          cData[i] = r > 0.9982 ? (Math.random() * 0.65 - 0.325) : (Math.random() * 0.014 - 0.007);
+        }
+        gramoCrackleNode = gramoCtx.createBufferSource();
+        gramoCrackleNode.buffer = crackleBuf;
+        gramoCrackleNode.loop = true;
+        const crackleFilter = gramoCtx.createBiquadFilter();
+        crackleFilter.type = 'bandpass';
+        crackleFilter.frequency.value = 1800;
+        gramoCrackleGain = gramoCtx.createGain();
+        gramoCrackleGain.gain.value = 0;
+        gramoCrackleNode.connect(crackleFilter);
+        crackleFilter.connect(gramoCrackleGain);
+        gramoCrackleGain.connect(gramoMasterGain);
+        gramoCrackleNode.start();
+
+        // Soft Pink-ish Rain Buffer
+        const rainBuf = gramoCtx.createBuffer(1, bufLen, gramoCtx.sampleRate);
+        const rData = rainBuf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < bufLen; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + white * 0.029;
+          b1 = 0.985 * b1 + white * 0.032;
+          b2 = 0.950 * b2 + white * 0.048;
+          rData[i] = (b0 + b1 + b2) * 0.28;
+        }
+        gramoRainNode = gramoCtx.createBufferSource();
+        gramoRainNode.buffer = rainBuf;
+        gramoRainNode.loop = true;
+        const rainFilter = gramoCtx.createBiquadFilter();
+        rainFilter.type = 'lowpass';
+        rainFilter.frequency.value = 950;
+        gramoRainGain = gramoCtx.createGain();
+        gramoRainGain.gain.value = 0;
+        gramoRainNode.connect(rainFilter);
+        rainFilter.connect(gramoRainGain);
+        gramoRainGain.connect(gramoMasterGain);
+        gramoRainNode.start();
+      }
+
+      function syncGramoAmbience() {
+        if (!gramoCtx || !gramoCrackleGain || !gramoRainGain) return;
+        const crackleOn = gramoPlaying && document.getElementById('gramoCrackleToggle').checked;
+        const rainOn = gramoPlaying && document.getElementById('gramoRainToggle').checked;
+        gramoCrackleGain.gain.setTargetAtTime(crackleOn ? 0.22 : 0, gramoCtx.currentTime, 0.2);
+        gramoRainGain.gain.setTargetAtTime(rainOn ? 0.35 : 0, gramoCtx.currentTime, 0.3);
+      }
+
+      function playCalmChordStep() {
+        if (!gramoPlaying || !gramoCtx || gramoCustomAudioEl) return;
+        const track = GRAMO_TRACKS[gramoTrackIdx];
+        const chord = track.chords[gramoChordStep % track.chords.length];
+        gramoChordStep++;
+
+        const now = gramoCtx.currentTime;
+        const durSec = (track.tempoMs / 1000) * 1.18;
+
+        chord.forEach((freq, i) => {
+          const osc = gramoCtx.createOscillator();
+          const filter = gramoCtx.createBiquadFilter();
+          const gain = gramoCtx.createGain();
+
+          osc.type = track.wave;
+          // Gentle analog vinyl warmth detune
+          osc.frequency.setValueAtTime(freq * (1 + (Math.random() - 0.5) * 0.004), now);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(780, now);
+
+          const startOffset = i * 0.08;
+          gain.gain.setValueAtTime(0.0001, now + startOffset);
+          gain.gain.linearRampToValueAtTime(0.085, now + startOffset + 0.55);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + startOffset + durSec);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(gramoMasterGain);
+
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + durSec + 0.1);
+        });
+      }
+
+      function renderGramoUI() {
+        const listEl = document.getElementById('gramoTrackList');
+        const visEl = document.getElementById('gramoVisual');
+        const playBtn = document.getElementById('gramoPlayPauseBtn');
+        const statusPill = document.getElementById('gramoStatusPill');
+        const titleEl = document.getElementById('gramoNowTitle');
+        const descEl = document.getElementById('gramoNowDesc');
+        const miniPill = document.getElementById('miniMusicPill');
+        const miniLabel = document.getElementById('miniMusicLabel');
+
+        const activeTrack = GRAMO_TRACKS[gramoTrackIdx];
+        const currentLabel = gramoCustomAudioEl ? `💿 Custom: ${gramoCustomTrackName}` : activeTrack.title;
+
+        if (visEl) visEl.classList.toggle('gramo-playing', gramoPlaying);
+        if (playBtn) playBtn.textContent = gramoPlaying ? '⏸ Pause Gramophone' : '▶ Play Calm Music';
+        if (statusPill) {
+          statusPill.textContent = gramoPlaying ? '🎵 Spinning · Calm Focus ON' : '⏸ Paused';
+          statusPill.className = gramoPlaying
+            ? 'text-xs font-bold px-3 py-1 rounded-full grad-orange text-white shadow-sm'
+            : 'text-xs font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]';
+        }
+        if (titleEl) titleEl.textContent = currentLabel;
+        if (descEl) descEl.textContent = gramoCustomAudioEl ? 'Spinning your uploaded audio track on SPINE Gramophone' : activeTrack.desc;
+
+        if (miniPill) {
+          if (gramoPlaying) {
+            miniPill.classList.remove('hidden');
+            miniPill.classList.add('inline-flex');
+            if (miniLabel) miniLabel.textContent = currentLabel.replace(/^\d+\.\s*/, '').slice(0, 26);
+          } else {
+            miniPill.classList.add('hidden');
+            miniPill.classList.remove('inline-flex');
+          }
+        }
+
+        if (listEl) {
+          listEl.innerHTML = GRAMO_TRACKS.map((t, idx) => {
+            const isSel = !gramoCustomAudioEl && idx === gramoTrackIdx;
+            return `
+              <button type="button" data-gramo-track="${idx}" class="text-left p-3 rounded-xl border transition-all cursor-pointer ${isSel ? 'border-orange-500 bg-orange-500/12 ring-1 ring-orange-500/40' : 'border-[var(--border)] bg-[var(--card)] hover:border-amber-500/60'}">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold ${isSel ? 'text-orange-500' : ''}">${escapeHtml(t.title)}</span>
+                  ${isSel && gramoPlaying ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded grad-orange text-white">LIVE</span>` : ''}
+                </div>
+                <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5 leading-snug">${escapeHtml(t.desc)}</div>
+              </button>
+            `;
+          }).join('');
+        }
+      }
+
+      function startGramophone() {
+        ensureGramoAudio();
+        gramoPlaying = true;
+        clearInterval(gramoChordTimer);
+        if (gramoCustomAudioEl) {
+          gramoCustomAudioEl.volume = Number(document.getElementById('gramoVolume').value || 55) / 100;
+          gramoCustomAudioEl.play().catch(() => {});
+        } else {
+          playCalmChordStep();
+          gramoChordTimer = setInterval(playCalmChordStep, GRAMO_TRACKS[gramoTrackIdx].tempoMs);
+        }
+        syncGramoAmbience();
+        renderGramoUI();
+      }
+
+      function stopGramophone() {
+        gramoPlaying = false;
+        clearInterval(gramoChordTimer);
+        if (gramoCustomAudioEl) gramoCustomAudioEl.pause();
+        syncGramoAmbience();
+        renderGramoUI();
+      }
+
+      document.getElementById('gramoPlayPauseBtn').addEventListener('click', () => {
+        if (gramoPlaying) stopGramophone(); else startGramophone();
+      });
+      document.getElementById('miniMusicPill').addEventListener('click', () => {
+        if (gramoPlaying) stopGramophone(); else startGramophone();
+      });
+      document.getElementById('gramoPrevBtn').addEventListener('click', () => {
+        if (gramoCustomAudioEl) { gramoCustomAudioEl.pause(); gramoCustomAudioEl = null; }
+        gramoTrackIdx = (gramoTrackIdx - 1 + GRAMO_TRACKS.length) % GRAMO_TRACKS.length;
+        gramoChordStep = 0;
+        if (gramoPlaying) startGramophone(); else renderGramoUI();
+      });
+      document.getElementById('gramoNextBtn').addEventListener('click', () => {
+        if (gramoCustomAudioEl) { gramoCustomAudioEl.pause(); gramoCustomAudioEl = null; }
+        gramoTrackIdx = (gramoTrackIdx + 1) % GRAMO_TRACKS.length;
+        gramoChordStep = 0;
+        if (gramoPlaying) startGramophone(); else renderGramoUI();
+      });
+      document.getElementById('gramoTrackList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-gramo-track]');
+        if (!btn) return;
+        if (gramoCustomAudioEl) { gramoCustomAudioEl.pause(); gramoCustomAudioEl = null; }
+        gramoTrackIdx = Number(btn.dataset.gramoTrack);
+        gramoChordStep = 0;
+        startGramophone();
+      });
+      document.getElementById('gramoVolume').addEventListener('input', (e) => {
+        const v = Number(e.target.value);
+        document.getElementById('gramoVolLabel').textContent = `${v}%`;
+        if (gramoMasterGain && gramoCtx) gramoMasterGain.gain.setTargetAtTime((v / 100) * 0.45, gramoCtx.currentTime, 0.05);
+        if (gramoCustomAudioEl) gramoCustomAudioEl.volume = v / 100;
+      });
+      document.getElementById('gramoCrackleToggle').addEventListener('change', syncGramoAmbience);
+      document.getElementById('gramoRainToggle').addEventListener('change', syncGramoAmbience);
+
+      // Custom MP3/Audio Drag & Drop onto Gramophone
+      function loadCustomGramoAudio(file) {
+        if (!file) return;
+        if (gramoCustomAudioEl) gramoCustomAudioEl.pause();
+        const url = URL.createObjectURL(file);
+        gramoCustomAudioEl = new Audio(url);
+        gramoCustomAudioEl.loop = true;
+        gramoCustomTrackName = file.name;
+        document.getElementById('gramoCustomFileLabel').textContent = `Loaded on turntable: ${file.name}`;
+        startGramophone();
+      }
+      const gDrop = document.getElementById('gramoCustomDropzone');
+      const gFileIn = document.getElementById('gramoCustomFileInput');
+      if (gDrop && gFileIn) {
+        gDrop.addEventListener('click', () => gFileIn.click());
+        gFileIn.addEventListener('change', (e) => { if (e.target.files[0]) loadCustomGramoAudio(e.target.files[0]); e.target.value = ''; });
+        gDrop.addEventListener('dragover', (e) => { e.preventDefault(); gDrop.classList.add('dropzone-active'); });
+        gDrop.addEventListener('dragleave', () => gDrop.classList.remove('dropzone-active'));
+        gDrop.addEventListener('drop', (e) => {
+          e.preventDefault();
+          gDrop.classList.remove('dropzone-active');
+          if (e.dataTransfer && e.dataTransfer.files[0]) loadCustomGramoAudio(e.dataTransfer.files[0]);
+        });
+      }
+      renderGramoUI();
+
+      // ==================== NEW CLIENT SERVICES & META 3D MEDIA BUYING WEBSITE + 3D CART ====================
+      const QUOTATIONS_LS_KEY = 'spine_crm_quotations_v1';
+      const OUTSIDE_DHAKA_FEE = 8500;
+      const CREATIVE_HEAD_WA = '8801741955718'; // +08801741955718
+
+      const STUDIO_SERVICES = [
+        { id: 'srv-doc',          icon: '🎬', name: 'Documentary',           unit: 'Project', price: 45000, tag: 'Story & Cinema',  grad: 'from-orange-500/15 to-amber-500/10 border-orange-500/40' },
+        { id: 'srv-video',        icon: '🎥', name: 'Video',                 unit: 'Project', price: 25000, tag: 'Full Edit & Cut', grad: 'from-rose-500/15 to-orange-500/10 border-rose-500/40' },
+        { id: 'srv-shooting',     icon: '📹', name: 'Shooting',              unit: 'Day',     price: 20000, tag: 'Cinema Crew',     grad: 'from-indigo-500/15 to-blue-500/10 border-indigo-500/40' },
+        { id: 'srv-camera',       icon: '📷', name: 'Camera Rental',         unit: 'Day',     price: 12000, tag: 'FX6 / Lenses',    grad: 'from-sky-500/15 to-cyan-500/10 border-sky-500/40' },
+        { id: 'srv-realestate',   icon: '🏢', name: 'Real Estate PR Video',  unit: 'Project', price: 35000, tag: 'Drone + Tour',    grad: 'from-emerald-500/15 to-teal-500/10 border-emerald-500/40' },
+        { id: 'srv-presentation', icon: '📊', name: 'Presentation Video',    unit: 'Video',   price: 22000, tag: 'Corporate Pitch', grad: 'from-purple-500/15 to-indigo-500/10 border-purple-500/40' },
+        { id: 'srv-testimonial',  icon: '🗣️', name: 'Client Testimonial',    unit: 'Video',   price: 18000, tag: 'Trust & PR',      grad: 'from-amber-500/15 to-orange-500/10 border-amber-500/40' },
+        { id: 'srv-event',        icon: '✨', name: 'Event Coverage',        unit: 'Day',     price: 30000, tag: 'Multi-Cam Live',  grad: 'from-pink-500/15 to-rose-500/10 border-pink-500/40' },
+        { id: 'srv-wedding',      icon: '💍', name: 'Wedding Film & Album',  unit: 'Package', price: 40000, tag: 'Signature Print', grad: 'from-teal-500/15 to-emerald-500/10 border-teal-500/40' }
+      ];
+
+      const STUDIO_MEDIA_SHOWCASE = [
+        {
+          id: 'show-doc-4k',
+          icon: '🎞️',
+          name: '4K Brand Documentary Showreel Pack',
+          category: 'Documentary + Interview + Color Grade',
+          unit: 'Package',
+          price: 55000,
+          accent: 'from-orange-600 via-amber-600 to-stone-900',
+          desc: 'Director + 4K cinema camera + lavalier audio + cinematic sound design.'
+        },
+        {
+          id: 'show-realestate-drone',
+          icon: '🚁',
+          name: 'Luxury Real Estate PR + Aerial Drone',
+          category: 'Real Estate PR Video · Interior & Land',
+          unit: 'Package',
+          price: 42000,
+          accent: 'from-emerald-600 via-teal-700 to-stone-900',
+          desc: '4K gimbal interior walkthrough + aerial drone sweep + motion graphics callouts.'
+        },
+        {
+          id: 'show-camera-kit',
+          icon: '🎥',
+          name: 'Cinema Camera + Gimbal + Lights Rental',
+          category: 'Camera Rental · Full Studio Kit',
+          unit: 'Day',
+          price: 16500,
+          accent: 'from-sky-600 via-indigo-700 to-stone-900',
+          desc: '4K Cinema body, G-Master lens kit, RS gimbal, Aputure lighting & wireless mic.'
+        },
+        {
+          id: 'show-corp-pack',
+          icon: '🏆',
+          name: 'Corporate Presentation + 3 Testimonials',
+          category: 'Presentation Video + Client Testimonial',
+          unit: 'Package',
+          price: 48000,
+          accent: 'from-purple-600 via-indigo-700 to-stone-900',
+          desc: 'Executive studio lighting setup, teleprompter, 1 company pitch & 3 client reviews.'
+        }
+      ];
+
+      const ALL_CATALOG_ITEMS = [...STUDIO_SERVICES, ...STUDIO_MEDIA_SHOWCASE];
+      let cart3dItems = []; // { id, icon, name, unit, price, qty }
+      let quotationEntries = [];
+      let draftInvoiceNumber = 'SPN-QT-' + String(Math.floor(1000 + Math.random() * 9000));
+
+      function loadQuotationsLS() {
+        try {
+          const raw = localStorage.getItem(QUOTATIONS_LS_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          quotationEntries = Array.isArray(parsed) ? parsed : [];
+        } catch (e) { quotationEntries = []; }
+      }
+
+      function saveQuotationsLS() {
+        try { localStorage.setItem(QUOTATIONS_LS_KEY, JSON.stringify(quotationEntries)); } catch (e) {}
+        broadcastMediaSync('QUOTATION');
+      }
+
+      function getSelectedLocationZone() {
+        const checked = document.querySelector('input[name="qLocationZone"]:checked');
+        return checked ? checked.value : 'Dhaka';
+      }
+
+      function addItemTo3DCart(itemId) {
+        const item = ALL_CATALOG_ITEMS.find(x => x.id === itemId);
+        if (!item) return;
+        const existing = cart3dItems.find(x => x.id === itemId);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart3dItems.push({ id: item.id, icon: item.icon, name: item.name, unit: item.unit, price: item.price, qty: 1 });
+        }
+        render3DCartAndInvoice();
+        const vessel = document.getElementById('cart3dDropzone');
+        if (vessel) {
+          vessel.classList.remove('cart3d-pop');
+          void vessel.offsetWidth;
+          vessel.classList.add('cart3d-pop');
+        }
+        showToast(`Dropped "${item.name}" into 3D Cart!`);
+      }
+
+      function buildCartSummaryText(qObj) {
+        const lines = (qObj.items || []).map((it, i) => `${i + 1}. ${it.name} x${it.qty} (${formatMoney(it.price * it.qty)})`).join('\n');
+        return [
+          `Hello Manon Khan (SPINE Creative Studio),`,
+          `New Quotation Request: #${qObj.quoteId}`,
+          `Client: ${qObj.clientName}${qObj.company ? ' (' + qObj.company + ')' : ''} | Phone: ${qObj.phone}`,
+          `Services Dropped in Cart:`,
+          lines || 'Custom Inquiry',
+          `Shooting Date & Time: ${qObj.shootDate || 'TBD'} at ${qObj.shootTime || 'TBD'}`,
+          `Event Date: ${qObj.eventDate || 'N/A'}`,
+          `Venue: ${qObj.venue || 'TBD'} (${qObj.locationZone})`,
+          `Estimated Invoice Total: ${formatMoney(qObj.grandTotal)}`,
+          qObj.notes ? `Notes: ${qObj.notes}` : '',
+          `Please confirm after manual review.`
+        ].filter(Boolean).join('\n');
+      }
+
+      function renderServicesCatalog() {
+        const btnGrid = document.getElementById('servicesButtonGrid');
+        const showGrid = document.getElementById('servicesMediaShowGrid');
+        if (btnGrid) {
+          btnGrid.innerHTML = STUDIO_SERVICES.map(s => `
+            <div draggable="true" data-drag-service="${escapeHtml(s.id)}"
+                 class="meta3d-card relative rounded-xl border bg-gradient-to-br ${s.grad} p-3 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-1.5">
+                <span class="text-xl leading-none">${s.icon}</span>
+                <button type="button" data-add-cart="${escapeHtml(s.id)}" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer shrink-0 shadow-sm" title="Drop into 3D Cart">
+                  + Cart
+                </button>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold leading-tight">${escapeHtml(s.name)}</div>
+                <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${escapeHtml(s.tag)}</div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] pt-1.5 border-t border-[var(--border)]/60">
+                <span class="font-mono font-extrabold text-orange-600 dark:text-orange-400 tabular-nums">${formatMoney(s.price)}</span>
+                <span class="text-[var(--muted-foreground)]">/${escapeHtml(s.unit)}</span>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        if (showGrid) {
+          showGrid.innerHTML = STUDIO_MEDIA_SHOWCASE.map(item => `
+            <div draggable="true" data-drag-service="${escapeHtml(item.id)}"
+                 class="meta3d-card rounded-2xl overflow-hidden border border-indigo-500/35 bg-[var(--content)] flex flex-col justify-between">
+              <div class="bg-gradient-to-r ${item.accent} text-white p-3.5 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white/15 border border-white/25">${item.icon} Media Show</span>
+                  <span class="text-xs font-mono font-extrabold text-orange-200 tabular-nums">${formatMoney(item.price)}</span>
+                </div>
+                <div class="text-sm font-extrabold leading-snug pt-0.5">${escapeHtml(item.name)}</div>
+                <div class="text-[11px] text-white/80">${escapeHtml(item.category)}</div>
+              </div>
+              <div class="p-3 flex items-center justify-between gap-2">
+                <p class="text-[11px] text-[var(--muted-foreground)] leading-snug flex-1">${escapeHtml(item.desc)}</p>
+                <button type="button" data-add-cart="${escapeHtml(item.id)}" class="text-xs font-bold px-2.5 py-1.5 rounded-lg grad-indigo text-white hover:opacity-90 cursor-pointer shrink-0 whitespace-nowrap">
+                  Drop +
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      function render3DCartAndInvoice() {
+        const countBadge = document.getElementById('cart3dCountBadge');
+        const emptyPrompt = document.getElementById('cart3dEmptyPrompt');
+        const listEl = document.getElementById('cart3dItemsList');
+        const invNoEl = document.getElementById('cartInvoiceNo');
+        const subEl = document.getElementById('invSubtotal');
+        const zoneLblEl = document.getElementById('invZoneLabel');
+        const zoneCostEl = document.getElementById('invZoneCost');
+        const totalEl = document.getElementById('invGrandTotal');
+        const waBtn = document.getElementById('cartWhatsappQuickBtn');
+
+        const totalQty = cart3dItems.reduce((s, it) => s + it.qty, 0);
+        const subtotal = cart3dItems.reduce((s, it) => s + (it.price * it.qty), 0);
+        const zone = getSelectedLocationZone();
+        const zoneFee = (zone === 'Outside Dhaka' && cart3dItems.length > 0) ? OUTSIDE_DHAKA_FEE : 0;
+        const grandTotal = subtotal + zoneFee;
+
+        if (countBadge) countBadge.textContent = String(totalQty);
+        if (invNoEl) invNoEl.textContent = `Draft #${draftInvoiceNumber} · ${new Date().toLocaleDateString()}`;
+
+        if (emptyPrompt) emptyPrompt.classList.toggle('hidden', cart3dItems.length > 0);
+        if (listEl) {
+          listEl.innerHTML = cart3dItems.map(it => `
+            <div class="flex items-center justify-between gap-2 bg-[var(--content)] border border-orange-500/30 rounded-xl px-2.5 py-2 text-xs">
+              <div class="min-w-0 flex-1">
+                <div class="font-bold truncate">${it.icon} ${escapeHtml(it.name)}</div>
+                <div class="text-[11px] text-[var(--muted-foreground)] font-mono tabular-nums">${formatMoney(it.price)} / ${escapeHtml(it.unit)}</div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-cart-dec="${escapeHtml(it.id)}" class="w-6 h-6 rounded-lg border border-[var(--border)] bg-[var(--card)] font-bold cursor-pointer">−</button>
+                <span class="w-5 text-center font-bold tabular-nums">${it.qty}</span>
+                <button type="button" data-cart-inc="${escapeHtml(it.id)}" class="w-6 h-6 rounded-lg border border-[var(--border)] bg-[var(--card)] font-bold cursor-pointer">+</button>
+                <span class="font-mono font-bold text-orange-500 w-16 text-right tabular-nums">${formatMoney(it.price * it.qty)}</span>
+                <button type="button" data-cart-rm="${escapeHtml(it.id)}" class="text-rose-500 font-bold px-1 cursor-pointer">✕</button>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        if (subEl) subEl.textContent = formatMoney(subtotal);
+        if (zoneLblEl) zoneLblEl.textContent = zone === 'Outside Dhaka' ? 'Outside Dhaka Logistics' : 'Location: Inside Dhaka';
+        if (zoneCostEl) {
+          zoneCostEl.textContent = zoneFee > 0 ? `+${formatMoney(zoneFee)}` : 'Included';
+          zoneCostEl.className = zoneFee > 0
+            ? 'font-bold tabular-nums text-amber-600 dark:text-amber-400'
+            : 'font-bold tabular-nums text-emerald-600 dark:text-emerald-400';
+        }
+        if (totalEl) totalEl.textContent = formatMoney(grandTotal);
+
+        if (waBtn) {
+          const quickMsg = buildCartSummaryText({
+            quoteId: draftInvoiceNumber,
+            clientName: (document.getElementById('qClientName') && document.getElementById('qClientName').value.trim()) || 'New Client',
+            company: (document.getElementById('qClientCompany') && document.getElementById('qClientCompany').value.trim()) || '',
+            phone: (document.getElementById('qClientPhone') && document.getElementById('qClientPhone').value.trim()) || 'Not entered yet',
+            items: cart3dItems,
+            shootDate: (document.getElementById('qShootDate') && document.getElementById('qShootDate').value) || '',
+            shootTime: (document.getElementById('qShootTime') && document.getElementById('qShootTime').value) || '',
+            eventDate: (document.getElementById('qEventDate') && document.getElementById('qEventDate').value) || '',
+            venue: (document.getElementById('qVenue') && document.getElementById('qVenue').value.trim()) || '',
+            locationZone: zone,
+            grandTotal,
+            notes: (document.getElementById('qNotes') && document.getElementById('qNotes').value.trim()) || ''
+          });
+          waBtn.href = `https://wa.me/${CREATIVE_HEAD_WA}?text=${encodeURIComponent(quickMsg)}`;
+        }
+      }
+
+      // Drag & Drop from Service Cards + Media Showcase into 3D Cart
+      const srvPageEl = document.getElementById('servicesStorePage');
+      if (srvPageEl) {
+        srvPageEl.addEventListener('dragstart', (e) => {
+          const card = e.target.closest('[data-drag-service]');
+          if (!card) return;
+          e.dataTransfer.setData('text/plain', card.dataset.dragService);
+          e.dataTransfer.effectAllowed = 'copy';
+        });
+
+        srvPageEl.addEventListener('click', (e) => {
+          const addBtn = e.target.closest('[data-add-cart]');
+          if (addBtn) { addItemTo3DCart(addBtn.dataset.addCart); return; }
+
+          const incBtn = e.target.closest('[data-cart-inc]');
+          if (incBtn) {
+            const it = cart3dItems.find(x => x.id === incBtn.dataset.cartInc);
+            if (it) { it.qty++; render3DCartAndInvoice(); }
+            return;
+          }
+          const decBtn = e.target.closest('[data-cart-dec]');
+          if (decBtn) {
+            const idx = cart3dItems.findIndex(x => x.id === decBtn.dataset.cartDec);
+            if (idx !== -1) {
+              if (cart3dItems[idx].qty > 1) cart3dItems[idx].qty--;
+              else cart3dItems.splice(idx, 1);
+              render3DCartAndInvoice();
+            }
+            return;
+          }
+          const rmBtn = e.target.closest('[data-cart-rm]');
+          if (rmBtn) {
+            cart3dItems = cart3dItems.filter(x => x.id !== rmBtn.dataset.cartRm);
+            render3DCartAndInvoice();
+          }
+        });
+      }
+
+      const cartDropEl = document.getElementById('cart3dDropzone');
+      if (cartDropEl) {
+        cartDropEl.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'copy';
+          cartDropEl.classList.add('cart3d-over');
+        });
+        cartDropEl.addEventListener('dragleave', (e) => {
+          if (!cartDropEl.contains(e.relatedTarget)) cartDropEl.classList.remove('cart3d-over');
+        });
+        cartDropEl.addEventListener('drop', (e) => {
+          e.preventDefault();
+          cartDropEl.classList.remove('cart3d-over');
+          const id = e.dataTransfer.getData('text/plain');
+          if (id) addItemTo3DCart(id);
+        });
+      }
+
+      const cartClearBtn = document.getElementById('cart3dClearBtn');
+      if (cartClearBtn) {
+        cartClearBtn.addEventListener('click', () => {
+          cart3dItems = [];
+          render3DCartAndInvoice();
+        });
+      }
+
+      document.querySelectorAll('input[name="qLocationZone"]').forEach(r => {
+        r.addEventListener('change', render3DCartAndInvoice);
+      });
+
+      function openPrintableInvoice(qObj) {
+        const win = window.open('', '_blank', 'width=800,height=900');
+        if (!win) { window.print(); return; }
+        const logoSrc = (document.getElementById('spineLogoImg') && document.getElementById('spineLogoImg').src) || '';
+        const rowsHtml = (qObj.items || []).map((it, idx) => `
+          <tr>
+            <td style="padding:8px;border-bottom:1px solid #fed7aa;">${idx + 1}</td>
+            <td style="padding:8px;border-bottom:1px solid #fed7aa;font-weight:700;">${escapeHtml(it.name)}</td>
+            <td style="padding:8px;border-bottom:1px solid #fed7aa;text-align:center;">${it.qty} ${escapeHtml(it.unit)}</td>
+            <td style="padding:8px;border-bottom:1px solid #fed7aa;text-align:right;">${formatMoney(it.price)}</td>
+            <td style="padding:8px;border-bottom:1px solid #fed7aa;text-align:right;font-weight:700;">${formatMoney(it.price * it.qty)}</td>
+          </tr>
+        `).join('');
+        win.document.write(`
+          <!DOCTYPE html><html><head><title>Invoice #${escapeHtml(qObj.quoteId)} — SPINE Creative Studio</title>
+          <style>body{font-family:system-ui,-apple-system,sans-serif;padding:32px;color:#1c1917;background:#fffaf5;}
+          .box{background:#fff;border:2px solid #f97316;border-radius:16px;padding:28px;max-width:740px;margin:0 auto;}
+          table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px;}
+          th{background:#fff4eb;text-align:left;padding:9px 8px;border-bottom:2px solid #f97316;color:#ea580c;}
+          </style></head><body><div class="box">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #ffedd5;padding-bottom:14px;">
+            <div>${logoSrc ? `<img src="${logoSrc}" style="height:40px;" />` : ''}
+              <div style="font-size:12px;color:#78716c;margin-top:4px;">SPINE Creative Studio · Quotation Invoice</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:18px;font-weight:800;color:#ea580c;">INVOICE #${escapeHtml(qObj.quoteId)}</div>
+              <div style="font-size:12px;color:#78716c;">Date: ${escapeHtml(qObj.submittedAt || new Date().toLocaleDateString())}</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;font-size:13px;background:#fff4eb;padding:12px;border-radius:10px;">
+            <div><strong>Client:</strong> ${escapeHtml(qObj.clientName || 'Draft Client')}<br/><strong>Phone:</strong> ${escapeHtml(qObj.phone || '—')}<br/><strong>Company:</strong> ${escapeHtml(qObj.company || '—')}</div>
+            <div><strong>Shooting:</strong> ${escapeHtml(qObj.shootDate || 'TBD')} · ${escapeHtml(qObj.shootTime || 'TBD')}<br/><strong>Event Date:</strong> ${escapeHtml(qObj.eventDate || '—')}<br/><strong>Venue:</strong> ${escapeHtml(qObj.venue || 'TBD')} (${escapeHtml(qObj.locationZone || 'Dhaka')})</div>
+          </div>
+          <table><thead><tr><th>#</th><th>Creative Service</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Total</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="5" style="padding:12px;text-align:center;">No items selected</td></tr>'}</tbody></table>
+          <div style="text-align:right;font-size:14px;line-height:1.8;">
+            <div>Subtotal: <strong>${formatMoney(qObj.subtotal || 0)}</strong></div>
+            <div>Location (${escapeHtml(qObj.locationZone || 'Dhaka')}): <strong>${qObj.zoneFee > 0 ? '+' + formatMoney(qObj.zoneFee) : 'Included'}</strong></div>
+            <div style="font-size:18px;color:#ea580c;font-weight:800;margin-top:4px;">Estimated Total: ${formatMoney(qObj.grandTotal || 0)}</div>
+          </div>
+          <div style="margin-top:20px;padding-top:12px;border-top:1px solid #fed7aa;font-size:12px;color:#57534e;">
+            <strong>Contact Creative Head:</strong> Manon Khan · WhatsApp: +08801741955718<br/>
+            Status: Pending Manual Review Confirmation by SPINE Creative Studio.
+          </div>
+          </div><script>window.onload=function(){window.print();};<\/script></body></html>
+        `);
+        win.document.close();
+      }
+
+      const printInvBtn = document.getElementById('printInvoiceBtn');
+      if (printInvBtn) {
+        printInvBtn.addEventListener('click', () => {
+          const subtotal = cart3dItems.reduce((s, it) => s + (it.price * it.qty), 0);
+          const zone = getSelectedLocationZone();
+          const zoneFee = (zone === 'Outside Dhaka' && cart3dItems.length > 0) ? OUTSIDE_DHAKA_FEE : 0;
+          openPrintableInvoice({
+            quoteId: draftInvoiceNumber,
+            clientName: document.getElementById('qClientName').value.trim() || 'Prospective Client',
+            phone: document.getElementById('qClientPhone').value.trim() || '—',
+            company: document.getElementById('qClientCompany').value.trim() || '',
+            shootDate: document.getElementById('qShootDate').value,
+            shootTime: document.getElementById('qShootTime').value,
+            eventDate: document.getElementById('qEventDate').value,
+            venue: document.getElementById('qVenue').value.trim(),
+            locationZone: zone,
+            items: cart3dItems,
+            subtotal,
+            zoneFee,
+            grandTotal: subtotal + zoneFee,
+            submittedAt: new Date().toLocaleString()
+          });
+        });
+      }
+
+      const quoteForm = document.getElementById('quotationBookingForm');
+      if (quoteForm) {
+        quoteForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (cart3dItems.length === 0) {
+            showToast('Please drag & drop at least one service into the 3D Cart first!');
+            const cartBox = document.getElementById('cart3dDropzone');
+            if (cartBox) cartBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+          const subtotal = cart3dItems.reduce((s, it) => s + (it.price * it.qty), 0);
+          const zone = getSelectedLocationZone();
+          const zoneFee = zone === 'Outside Dhaka' ? OUTSIDE_DHAKA_FEE : 0;
+          const grandTotal = subtotal + zoneFee;
+
+          const quoteObj = {
+            id: 'qt-' + Date.now(),
+            quoteId: draftInvoiceNumber,
+            clientName: document.getElementById('qClientName').value.trim(),
+            phone: document.getElementById('qClientPhone').value.trim(),
+            company: document.getElementById('qClientCompany').value.trim(),
+            shootDate: document.getElementById('qShootDate').value,
+            shootTime: document.getElementById('qShootTime').value,
+            eventDate: document.getElementById('qEventDate').value,
+            venue: document.getElementById('qVenue').value.trim(),
+            locationZone: zone,
+            notes: document.getElementById('qNotes').value.trim(),
+            items: JSON.parse(JSON.stringify(cart3dItems)),
+            subtotal,
+            zoneFee,
+            grandTotal,
+            status: 'Pending Manual Review',
+            submittedAt: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+            createdAt: Date.now()
+          };
+
+          quotationEntries.unshift(quoteObj);
+          saveQuotationsLS();
+          renderCrmQuotations();
+
+          const waText = buildCartSummaryText(quoteObj);
+          const waHref = `https://wa.me/${CREATIVE_HEAD_WA}?text=${encodeURIComponent(waText)}`;
+          const successBox = document.getElementById('quotationSuccessBox');
+          if (successBox) {
+            successBox.classList.remove('hidden');
+            successBox.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full grad-green text-white">✅ QUOTATION SUBMITTED</span>
+                <span class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300">Invoice #${escapeHtml(quoteObj.quoteId)}</span>
+              </div>
+              <div class="text-sm font-extrabold">Thank you, ${escapeHtml(quoteObj.clientName)}! Your quotation message has been sent to SPINE Studio CRM.</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                <strong>Manon Khan (Creative Head)</strong> will review your shooting schedule (<strong>${escapeHtml(quoteObj.shootDate)} at ${escapeHtml(quoteObj.shootTime)}</strong> · ${escapeHtml(quoteObj.venue)}, <strong>${escapeHtml(quoteObj.locationZone)}</strong>) and confirm manually soon. Estimated Invoice Total: <strong class="text-orange-500">${formatMoney(quoteObj.grandTotal)}</strong>.
+              </p>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-4 py-2 rounded-xl grad-green text-white hover:opacity-90 shadow-sm">
+                  💬 Confirm Fast on WhatsApp — Manon Khan (+08801741955718)
+                </a>
+                <button type="button" id="printSubmittedQuoteBtn" class="text-xs font-bold px-3.5 py-2 rounded-xl border border-orange-500/45 bg-orange-500/10 text-orange-600 dark:text-orange-400 cursor-pointer">
+                  🖨️ Print Invoice #${escapeHtml(quoteObj.quoteId)}
+                </button>
+              </div>
+            `;
+            const pBtn = document.getElementById('printSubmittedQuoteBtn');
+            if (pBtn) pBtn.addEventListener('click', () => openPrintableInvoice(quoteObj));
+            successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+
+          // Prepare fresh draft ID for next quote
+          draftInvoiceNumber = 'SPN-QT-' + String(Math.floor(1000 + Math.random() * 9000));
+          cart3dItems = [];
+          quoteForm.reset();
+          render3DCartAndInvoice();
+          showToast(`New client quotation #${quoteObj.quoteId} received in Studio CRM!`);
+        });
+      }
+
+      function renderCrmQuotations() {
+        loadQuotationsLS();
+        const listEl = document.getElementById('crmQuotationsList');
+        const badgeEl = document.getElementById('crmQuotesCountBadge');
+        const navBadge = document.getElementById('navQuotesBadge');
+        const pendingCount = quotationEntries.filter(q => q.status !== 'Confirmed').length;
+
+        if (badgeEl) badgeEl.textContent = `${pendingCount} pending · ${quotationEntries.length} total`;
+        if (navBadge) {
+          if (pendingCount > 0) {
+            navBadge.textContent = String(pendingCount);
+            navBadge.classList.remove('hidden');
+          } else {
+            navBadge.classList.add('hidden');
+          }
+        }
+
+        if (!listEl) return;
+        if (quotationEntries.length === 0) {
+          listEl.innerHTML = `
+            <div class="bg-[var(--content)] border border-dashed border-amber-500/35 rounded-xl p-4 text-center space-y-1">
+              <div class="text-xs font-bold text-amber-600 dark:text-amber-400">No new client quotations yet</div>
+              <p class="text-xs text-[var(--muted-foreground)]">When a new client drops services into the <strong>3D Cart</strong> on your <strong>Services &amp; 3D Order Studio</strong> page and submits their shooting date &amp; venue, their quotation &amp; invoice will appear right here for your manual review!</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = quotationEntries.map(q => {
+          const isConfirmed = q.status === 'Confirmed';
+          const itemsTags = (q.items || []).map(it =>
+            `<span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-[var(--card)] border border-orange-500/30">${it.icon || '🎬'} ${escapeHtml(it.name)} ×${it.qty}</span>`
+          ).join('');
+          const cleanClientWa = String(q.phone || '').replace(/[^\d]/g, '');
+          const replyMsg = encodeURIComponent(`Hello ${q.clientName}, this is Manon Khan (Creative Head, SPINE Creative Studio). We reviewed your quotation #${q.quoteId} (${formatMoney(q.grandTotal)}) for ${q.shootDate} at ${q.venue}. Let's confirm your booking!`);
+          return `
+            <div class="bg-[var(--content)] border ${isConfirmed ? 'border-emerald-500/40' : 'border-amber-500/45'} rounded-xl p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-mono font-bold px-2 py-0.5 rounded bg-orange-500/15 text-orange-600 dark:text-orange-400">#${escapeHtml(q.quoteId)}</span>
+                  <span class="font-extrabold text-sm">${escapeHtml(q.clientName)}</span>
+                  ${q.company ? `<span class="text-[var(--muted-foreground)]">(${escapeHtml(q.company)})</span>` : ''}
+                  <span class="font-mono font-semibold text-sky-600 dark:text-sky-400">📞 ${escapeHtml(q.phone)}</span>
+                  <span class="px-2 py-0.5 rounded-full font-bold ${isConfirmed ? 'grad-green text-white' : 'bg-amber-500 text-white'}">${escapeHtml(q.status)}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono font-extrabold text-orange-500 text-sm">${formatMoney(q.grandTotal)}</span>
+                  <span class="text-[var(--muted-foreground)]">${escapeHtml(q.submittedAt || '')}</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">${itemsTags}</div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5">
+                <div><span class="text-[var(--muted-foreground)]">📅 Shooting:</span> <strong>${escapeHtml(q.shootDate || 'TBD')} · ${escapeHtml(q.shootTime || '')}</strong></div>
+                <div><span class="text-[var(--muted-foreground)]">🎉 Event Date:</span> <strong>${escapeHtml(q.eventDate || 'Same / N/A')}</strong></div>
+                <div><span class="text-[var(--muted-foreground)]">📍 Venue:</span> <strong>${escapeHtml(q.venue || 'TBD')} (${escapeHtml(q.locationZone || 'Dhaka')})</strong></div>
+              </div>
+
+              ${q.notes ? `<p class="text-xs text-[var(--muted-foreground)] italic">"${escapeHtml(q.notes)}"</p>` : ''}
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  ${!isConfirmed ? `
+                    <button type="button" data-confirm-quote="${escapeHtml(q.id)}" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer shadow-sm">
+                      ✅ Confirm Manual Review &amp; Add to Active Orders
+                    </button>
+                  ` : `<span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">✓ Confirmed &amp; added to Studio CRM</span>`}
+                  ${cleanClientWa ? `
+                    <a href="https://wa.me/${cleanClientWa}?text=${replyMsg}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20">
+                      💬 WhatsApp Client
+                    </a>
+                  ` : ''}
+                  <button type="button" data-print-quote="${escapeHtml(q.id)}" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">
+                    🖨️ Invoice
+                  </button>
+                </div>
+                <button type="button" data-del-quote="${escapeHtml(q.id)}" class="text-xs font-bold text-rose-500 hover:underline cursor-pointer">Delete</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const crmQuotesListEl = document.getElementById('crmQuotationsList');
+      if (crmQuotesListEl) {
+        crmQuotesListEl.addEventListener('click', (e) => {
+          const confirmBtn = e.target.closest('[data-confirm-quote]');
+          if (confirmBtn) {
+            const q = quotationEntries.find(x => x.id === confirmBtn.dataset.confirmQuote);
+            if (!q) return;
+            q.status = 'Confirmed';
+            saveQuotationsLS();
+
+            // Convert into a live CRM Order!
+            const nextNum = 101 + state.orders.length;
+            const serviceNames = (q.items || []).map(it => it.name).join(' + ');
+            state.orders.unshift({
+              id: 'ord-' + Date.now(),
+              orderNo: 'SPN-' + nextNum,
+              client: q.clientName,
+              title: serviceNames || 'Custom Video Production',
+              category: (q.items && q.items[0] && q.items[0].name) || 'Video Production',
+              priority: 'High',
+              status: 'In Progress',
+              paymentStatus: 'Active Order',
+              price: q.grandTotal || 25000,
+              expressDelivery: false,
+              dueDate: q.shootDate || plusDaysISO(5),
+              loggedSeconds: 0,
+              timerRunning: false,
+              expanded: true,
+              checklist: (q.items || []).map(it => ({ text: `${it.name} (×${it.qty})`, done: false })),
+              revisions: [],
+              notes: `Confirmed from Quote #${q.quoteId} · Phone: ${q.phone} · Shoot: ${q.shootDate} ${q.shootTime} · Event: ${q.eventDate || 'N/A'} · Venue: ${q.venue} (${q.locationZone})${q.notes ? ' · ' + q.notes : ''}`
+            });
+            saveState();
+            renderAll();
+            showToast(`Confirmed #${q.quoteId} & created Active Order #SPN-${nextNum} for ${q.clientName}!`);
+            return;
+          }
+
+          const printBtn = e.target.closest('[data-print-quote]');
+          if (printBtn) {
+            const q = quotationEntries.find(x => x.id === printBtn.dataset.printQuote);
+            if (q) openPrintableInvoice(q);
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-del-quote]');
+          if (delBtn) {
+            quotationEntries = quotationEntries.filter(x => x.id !== delBtn.dataset.delQuote);
+            saveQuotationsLS();
+            renderCrmQuotations();
+            showToast('Deleted quotation entry.');
+          }
+        });
+      }
+
+      renderServicesCatalog();
+      render3DCartAndInvoice();
+
+      async function handleCrossTabSync(notifyToast) {
+        await loadAllMediaFromDB();
+        if (activeClientPortalOrder) {
+          openClientPortalView(activeClientPortalOrder, isPreviewingClientFromStudio);
+        } else {
+          renderAll();
+          if (notifyToast) showToast('Live update received (New media, quotation or video marker)!');
+        }
+      }
+
+      if (mediaChannel) {
+        mediaChannel.onmessage = () => handleCrossTabSync(true);
+      }
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === MARKERS_LS_KEY || e.key === SYNC_PING_LS_KEY || e.key === STORAGE_KEY || e.key === QUOTATIONS_LS_KEY) {
+          if (e.key === STORAGE_KEY) {
+            try {
+              const raw = localStorage.getItem(STORAGE_KEY);
+              if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed.orders) && parsed.orders.length) state.orders = parsed.orders;
+              }
+            } catch (err) {}
+          }
+          handleCrossTabSync(true);
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !activeClientPortalOrder) {
+          handleCrossTabSync(false);
+        }
+      });
+
       loadState();
+      // Support direct shareable ?page=services or ?page=music URLs!
+      const startupParams = new URLSearchParams(window.location.search);
+      const startupPage = startupParams.get('page');
+      if (!activeClientPortalOrder) {
+        if (startupPage === 'services') switchStudioPage('services', true);
+        else if (startupPage === 'music') switchStudioPage('music', false);
+      }
+
       loadAllMediaFromDB().then(() => {
         if (!activeClientPortalOrder) renderAll();
       });
