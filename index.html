@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPINE Creative Studio — Workflow & Timer Dashboard</title>
+  <link rel="icon" type="image/png" href="./Spine_.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #fffaf5;
+      --card: #ffffff;
+      --content: #fff4eb;
+      --border: #fed7aa;
+      --card-border: #ffedd5;
+      --foreground: #1c1917;
+      --muted-foreground: #78716c;
+      --placeholder: #a8a29e;
+      --code-foreground: #292524;
+      --error: #dc2626;
+      --success: #16a34a;
+      --warning: #ea580c;
+    }
+
+    html.dark {
+      --background: #141210;
+      --card: #1d1916;
+      --content: #26201c;
+      --border: #3d3128;
+      --card-border: #2e2620;
+      --foreground: #fafaf9;
+      --muted-foreground: #a8a29e;
+      --placeholder: #78716c;
+      --code-foreground: #fed7aa;
+      --error: #f87171;
+      --success: #4ade80;
+      --warning: #fb923c;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .analog-hand { transform-origin: 50px 50px; }
+
+    @keyframes pulseOrange {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(249, 115, 22, 0); }
+    }
+    .pulse-orange { animation: pulseOrange 1.6s infinite; }
+
+    .orange-gradient {
+      background: linear-gradient(135deg, #ea580c 0%, #f97316 55%, #fb923c 100%);
+    }
+    .orange-bar-fill {
+      background: linear-gradient(90deg, #ea580c 0%, #f97316 65%, #fb923c 100%);
+    }
+    .urgent-border {
+      border-color: rgba(234, 88, 12, 0.8) !important;
+      box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0 transition-colors duration-200">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
+
+    <!-- Top Brand Ribbon with SPINE Logo -->
+    <div class="bg-[var(--card)] border border-orange-500/40 rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="bg-white rounded-xl px-3 py-1.5 border border-orange-500/25 shrink-0 flex items-center shadow-sm">
+          <img
+            src="./Spine_.png"
+            alt="SPINE Creative Studio Logo"
+            class="h-8 sm:h-10 w-auto object-contain"
+          />
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">Workflow &amp; Timer Dashboard</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">Orange Edition · Notion Live Embed &amp; Progress Tracker</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="jumpUrgentBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-orange-500/15 text-orange-500 border border-orange-500/40 hover:bg-orange-500/25 cursor-pointer flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-orange-500 pulse-orange inline-block"></span>
+          <span>Urgent: Souvik Vai Album</span>
+        </button>
+        <button id="themeToggleBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500 cursor-pointer">
+          Dark Mode
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Row: Live Studio Clock with SEC Counter + Active Timer -->
+    <header class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Live Clock + Big Seconds Counter Card -->
+      <section class="lg:col-span-5 bg-[var(--card)] border border-orange-500/35 rounded-2xl p-4 flex items-center gap-4 min-w-0 shadow-sm">
+        <div class="shrink-0 w-20 h-20 sm:w-24 sm:h-24">
+          <svg viewBox="0 0 100 100" class="w-full h-full" aria-label="Analog studio clock">
+            <circle cx="50" cy="50" r="46" fill="var(--content)" stroke="#f97316" stroke-width="2.5" stroke-opacity="0.7" />
+            <g stroke="#f97316" stroke-width="2.2" stroke-linecap="round">
+              <line x1="50" y1="9" x2="50" y2="15" />
+              <line x1="91" y1="50" x2="85" y2="50" />
+              <line x1="50" y1="91" x2="50" y2="85" />
+              <line x1="9" y1="50" x2="15" y2="50" />
+            </g>
+            <g stroke="var(--border)" stroke-width="1.5" stroke-linecap="round">
+              <line x1="70.5" y1="14.5" x2="68" y2="18.8" />
+              <line x1="85.5" y1="29.5" x2="81.2" y2="32" />
+              <line x1="85.5" y1="70.5" x2="81.2" y2="68" />
+              <line x1="70.5" y1="85.5" x2="68" y2="81.2" />
+              <line x1="29.5" y1="85.5" x2="32" y2="81.2" />
+              <line x1="14.5" y1="70.5" x2="18.8" y2="68" />
+              <line x1="14.5" y1="29.5" x2="18.8" y2="32" />
+              <line x1="29.5" y1="14.5" x2="32" y2="18.8" />
+            </g>
+            <line id="hourHand" class="analog-hand" x1="50" y1="50" x2="50" y2="26" stroke="var(--foreground)" stroke-width="3.5" stroke-linecap="round" />
+            <line id="minuteHand" class="analog-hand" x1="50" y1="50" x2="50" y2="17" stroke="var(--foreground)" stroke-width="2.5" stroke-linecap="round" />
+            <line id="secondHand" class="analog-hand" x1="50" y1="54" x2="50" y2="13" stroke="#f97316" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="50" cy="50" r="3.4" fill="#ea580c" />
+          </svg>
+        </div>
+
+        <div class="min-w-0 flex-1 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-orange-500">Live Clock &amp; Sec Counter</span>
+            <button id="toggle24h" type="button" class="text-xs px-2 py-0.5 rounded-md border border-orange-500/40 bg-orange-500/10 text-orange-500 hover:bg-orange-500/20 cursor-pointer font-medium">
+              12H
+            </button>
+          </div>
+          <div class="flex items-baseline gap-2 flex-wrap">
+            <span id="digitalHM" class="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums leading-none">--:--</span>
+            <span id="digitalSecBadge" class="inline-flex items-center px-2 py-0.5 rounded-lg orange-gradient text-white font-mono font-bold text-base sm:text-lg tabular-nums">00s</span>
+            <span id="digitalPeriod" class="text-xs font-semibold text-[var(--muted-foreground)]">AM</span>
+          </div>
+          <div id="digitalDate" class="text-xs text-[var(--muted-foreground)] truncate">Loading date...</div>
+        </div>
+      </section>
+
+      <!-- Active Project Timer (Stopwatch + Countdown + Live Sec Counter) -->
+      <section class="lg:col-span-7 bg-[var(--card)] border border-orange-500/35 rounded-2xl p-4 flex flex-col justify-between gap-3 min-w-0 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="min-w-0 space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-semibold uppercase tracking-wider text-orange-500">Project Work Timer</span>
+              <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--content)] p-0.5 text-xs">
+                <button id="modeStopwatch" type="button" class="px-2 py-0.5 rounded-md font-medium cursor-pointer">Stopwatch</button>
+                <button id="modeCountdown" type="button" class="px-2 py-0.5 rounded-md font-medium cursor-pointer">Sprint (25m)</button>
+              </div>
+            </div>
+            <div id="timerTaskLabel" class="text-sm font-semibold truncate">Souvik Vai — Album Delivery</div>
+          </div>
+
+          <div class="text-right shrink-0">
+            <div id="timerDisplay" class="text-2xl sm:text-3xl font-mono font-bold tabular-nums text-orange-500 leading-none">00:00:00</div>
+            <div class="text-xs font-mono text-[var(--muted-foreground)] mt-1 tabular-nums">
+              SEC COUNTER: <span id="secCounterTotal" class="font-bold text-orange-500">0 sec</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--card-border)]">
+          <select id="timerTaskSelect" class="text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 min-w-0 flex-1 max-w-xs">
+          </select>
+          <div class="flex items-center gap-2 shrink-0 flex-wrap">
+            <button id="timerStartPause" type="button" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg orange-gradient text-white hover:opacity-90 cursor-pointer">
+              Start Timer
+            </button>
+            <button id="timerLog" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-orange-500/45 bg-orange-500/10 text-orange-500 hover:bg-orange-500/20 cursor-pointer">
+              Log Time
+            </button>
+            <button id="timerReset" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- Overall Workflow Progress Bar + KPI Strip -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-orange-500">Overall Studio Progress</span>
+          <div id="overallProgressSub" class="text-xs text-[var(--muted-foreground)]">0 of 0 deliverables completed across active projects</div>
+        </div>
+        <div id="overallProgressPct" class="text-xl font-bold tabular-nums text-orange-500">0%</div>
+      </div>
+      <div class="w-full h-3 rounded-full bg-[var(--content)] border border-[var(--card-border)] overflow-hidden">
+        <div id="overallProgressBar" class="h-full rounded-full orange-bar-fill transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1 min-w-0">
+          <div class="text-xs text-[var(--muted-foreground)]">Active Projects</div>
+          <div id="kpiActive" class="text-lg font-bold tabular-nums">4</div>
+          <div id="kpiUrgentCount" class="text-xs font-medium text-orange-500">1 urgent priority</div>
+        </div>
+
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs text-[var(--muted-foreground)]">Pending Dues</span>
+            <button id="currencyToggle" type="button" class="text-xs px-1.5 py-0.5 rounded border border-orange-500/40 bg-orange-500/10 text-orange-500 font-semibold cursor-pointer">
+              ৳
+            </button>
+          </div>
+          <div id="kpiDues" class="text-lg font-bold tabular-nums text-orange-500">৳10,000</div>
+          <div id="kpiPaidCount" class="text-xs text-[var(--muted-foreground)]">1 project full paid</div>
+        </div>
+
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1 min-w-0">
+          <div class="text-xs text-[var(--muted-foreground)]">Total Seconds Logged</div>
+          <div id="kpiTotalSec" class="text-lg font-bold font-mono tabular-nums text-orange-500">0s</div>
+          <div id="kpiTotalHMS" class="text-xs text-[var(--muted-foreground)] font-mono tabular-nums">00:00:00</div>
+        </div>
+
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs text-[var(--muted-foreground)]">Client Slot Limit</span>
+            <input id="clientLimitInput" type="number" min="1" max="50" value="5" class="w-11 text-center bg-[var(--card)] border border-[var(--border)] rounded px-1 py-0.5 text-xs tabular-nums" />
+          </div>
+          <div id="kpiClients" class="text-lg font-bold tabular-nums">4 / 5</div>
+          <div id="kpiClientStatus" class="text-xs font-medium">1 slot open</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Action Bar & Filters -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-0.5">
+          <button data-filter="all" class="filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">All</button>
+          <button data-filter="Urgent" class="filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">Urgent</button>
+          <button data-filter="In Progress" class="filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">In Progress</button>
+          <button data-filter="Pending" class="filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">Pending</button>
+          <button data-filter="Done" class="filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">Done</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="openAddModal" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg orange-gradient text-white hover:opacity-90 cursor-pointer">
+            + Add Project
+          </button>
+          <button id="copyNotionBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-orange-500/45 bg-orange-500/10 text-orange-500 hover:bg-orange-500/20 cursor-pointer">
+            Copy Notion Dashboard
+          </button>
+          <button id="exportCsvBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500 cursor-pointer">
+            Notion CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+        <input id="searchInput" type="search" placeholder="Search DOS, Interior House, Rabbani & Nelima, Souvik Vai..." class="text-xs bg-[var(--content)] text-[var(--foreground)] placeholder-[var(--placeholder)] border border-[var(--border)] rounded-lg px-3 py-1.5 w-full sm:w-80" />
+        <div class="flex items-center gap-3 text-xs">
+          <span id="toastMsg" class="hidden font-semibold text-orange-500"></span>
+          <button id="resetDemoBtn" type="button" class="text-xs text-[var(--muted-foreground)] underline hover:text-[var(--foreground)] cursor-pointer">
+            Reset Defaults
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Project Cards Grid -->
+    <main id="tasksContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    </main>
+
+    <!-- Notion Dashboard Export & Formula Helper -->
+    <section class="bg-[var(--card)] border border-orange-500/35 rounded-2xl p-4 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-sm bg-orange-500 inline-block"></span>
+            Notion Project Dashboard Kit (Orange Progress Bar + Sec Counter)
+          </h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Paste the Notion Markdown directly into a Notion page, import the CSV into a Notion Database, or copy the Notion 2.0 Orange Progress Bar Formula.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="copyFormulaBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-orange-500/45 bg-orange-500/10 text-orange-500 hover:bg-orange-500/20 cursor-pointer">
+            Copy Notion Progress Formula
+          </button>
+          <button id="togglePreviewBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+            Show Notion Markdown
+          </button>
+        </div>
+      </div>
+      <pre id="notionMarkdownPreview" class="hidden text-xs font-mono bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 overflow-x-auto whitespace-pre text-[var(--code-foreground)]"></pre>
+    </section>
+  </div>
+
+  <!-- Add / Edit Project Modal -->
+  <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.6);">
+    <div class="bg-[var(--card)] border border-orange-500/45 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+        <h3 id="modalTitle" class="text-base font-bold text-orange-500">Add New Project</h3>
+        <button id="closeModalBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Close</button>
+      </div>
+
+      <form id="taskForm" class="space-y-3">
+        <input type="hidden" id="editTaskId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">Client Name *</span>
+            <input id="fClient" type="text" required placeholder="e.g. Souvik Vai" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">Priority</span>
+            <select id="fPriority" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+              <option value="Urgent">Urgent (Fast Now)</option>
+              <option value="High">High</option>
+              <option value="Normal" selected>Normal</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="block space-y-1">
+          <span class="text-xs text-[var(--muted-foreground)]">Project Title *</span>
+          <input id="fTitle" type="text" required placeholder="e.g. Album Delivery" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2" />
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">Status</span>
+            <select id="fStatus" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Done">Done</option>
+            </select>
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">Payment Status</span>
+            <select id="fPayment" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+              <option value="Pending">Pending</option>
+              <option value="Partial">Partial Due</option>
+              <option value="Full Paid">Full Paid</option>
+            </select>
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">Pending Dues</span>
+            <input id="fDues" type="number" min="0" step="100" value="0" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2 tabular-nums" />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">Category</span>
+            <select id="fCategory" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+              <option value="Wedding Album">Wedding Album</option>
+              <option value="Event Video">Event Video</option>
+              <option value="Interior & Video">Interior &amp; Video</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs text-[var(--muted-foreground)]">Target / Due Date</span>
+            <input id="fDueDate" type="date" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2" />
+          </label>
+        </div>
+
+        <label class="block space-y-1">
+          <span class="text-xs text-[var(--muted-foreground)]">Deliverables (one per line; prefix [x] if done)</span>
+          <textarea id="fChecklist" rows="3" placeholder="[x] Step done&#10;Next deliverable" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2 font-mono"></textarea>
+        </label>
+
+        <label class="block space-y-1">
+          <span class="text-xs text-[var(--muted-foreground)]">Notes</span>
+          <textarea id="fNotes" rows="2" placeholder="Client notes or delivery reminders..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2"></textarea>
+        </label>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
+          <button id="cancelModalBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Cancel</button>
+          <button type="submit" class="text-xs font-semibold px-4 py-1.5 rounded-lg orange-gradient text-white hover:opacity-90 cursor-pointer">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'spine_workflow_orange_live_v1';
+
+      const DEFAULT_TASKS = [
+        {
+          id: 'souvik-vai',
+          client: 'Souvik Vai',
+          title: 'Album Delivery (Long-Time Project — Urgent)',
+          category: 'Wedding Album',
+          priority: 'Urgent',
+          status: 'In Progress',
+          paymentStatus: 'Pending',
+          dueDate: '',
+          dues: 0,
+          loggedSeconds: 0,
+          checklist: [
+            { text: 'Finalize photo selection for album', done: false },
+            { text: 'Complete wedding album design & proofing', done: false },
+            { text: 'Print & quality check album', done: false },
+            { text: 'Fast delivery to Souvik Vai', done: false }
+          ],
+          notes: 'Long-time pending project — TOP PRIORITY. Needs to be completed and delivered fast now.'
+        },
+        {
+          id: 'dos-event',
+          client: 'DOS',
+          title: 'Event Video Editing',
+          category: 'Event Video',
+          priority: 'High',
+          status: 'In Progress',
+          paymentStatus: 'Pending',
+          dueDate: '',
+          dues: 0,
+          loggedSeconds: 0,
+          checklist: [
+            { text: 'Ingest & sync DOS event footage', done: false },
+            { text: 'Full event video editing & audio mix', done: false },
+            { text: 'Color grading, final export & delivery', done: false }
+          ],
+          notes: 'DOS Asset Limited — Golf Club full event video editing.'
+        },
+        {
+          id: 'interior-house',
+          client: 'Interior House',
+          title: 'Album Printed Delivery & Gazipur Land Video',
+          category: 'Interior & Video',
+          priority: 'High',
+          status: 'In Progress',
+          paymentStatus: 'Partial',
+          dueDate: '',
+          dues: 10000,
+          loggedSeconds: 0,
+          checklist: [
+            { text: 'Interior House video completed', done: true },
+            { text: 'Album & photo frame printed delivery', done: false },
+            { text: 'Gazipur land video shoot & edit', done: false },
+            { text: 'Collect pending dues (10K)', done: false }
+          ],
+          notes: 'Interior House video done. Album printed delivery, Gazipur land video, and 10K dues pending.'
+        },
+        {
+          id: 'rabbani-nelima',
+          client: 'Rabbani & Nelima',
+          title: 'Album Delivery',
+          category: 'Wedding Album',
+          priority: 'Normal',
+          status: 'In Progress',
+          paymentStatus: 'Full Paid',
+          dueDate: '',
+          dues: 0,
+          loggedSeconds: 0,
+          checklist: [
+            { text: 'Full payment received (Full Paid)', done: true },
+            { text: 'Album print & final binding check', done: false },
+            { text: 'Handover album delivery to Rabbani & Nelima', done: false }
+          ],
+          notes: 'Rabbani & Nelima album delivery — Full Paid.'
+        }
+      ];
+
+      const NOTION_PROGRESS_FORMULA =
+        'let(p, round(prop("Progress (%)") / 10), repeat("🟧", p) + repeat("⬜", 10 - p) + " " + format(prop("Progress (%)")) + "%")';
+
+      let state = {
+        tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
+        clientLimit: 5,
+        currency: '৳',
+        use24h: false,
+        darkMode: false,
+        filter: 'all',
+        search: ''
+      };
+
+      let timerMode = 'stopwatch';
+      const SPRINT_SECONDS = 25 * 60;
+      let timerRunning = false;
+      let timerElapsed = 0;
+      let timerRemaining = SPRINT_SECONDS;
+      let timerInterval = null;
+      let selectedTimerTaskId = DEFAULT_TASKS[0].id;
+
+      function applyTheme() {
+        document.documentElement.classList.toggle('dark', !!state.darkMode);
+        document.getElementById('themeToggleBtn').textContent = state.darkMode ? 'Light Mode' : 'Dark Mode';
+      }
+
+      function loadState() {
+        const params = new URLSearchParams(window.location.search);
+        const urlTheme = params.get('theme');
+        if (urlTheme === 'dark') state.darkMode = true;
+        else if (urlTheme === 'light') state.darkMode = false;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) state.darkMode = true;
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
+            if (typeof parsed.clientLimit === 'number') state.clientLimit = parsed.clientLimit;
+            if (parsed.currency) state.currency = parsed.currency;
+            if (typeof parsed.use24h === 'boolean') state.use24h = parsed.use24h;
+            if (!urlTheme && typeof parsed.darkMode === 'boolean') state.darkMode = parsed.darkMode;
+          }
+        } catch (e) { /* sandboxed fallback */ }
+        applyTheme();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            tasks: state.tasks,
+            clientLimit: state.clientLimit,
+            currency: state.currency,
+            use24h: state.use24h,
+            darkMode: state.darkMode
+          }));
+        } catch (e) { /* ignore */ }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatCurrency(amount) {
+        const num = Number(amount) || 0;
+        return state.currency + num.toLocaleString('en-IN');
+      }
+
+      function formatDuration(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        return [h, m, r].map(v => String(v).padStart(2, '0')).join(':');
+      }
+
+      function getTaskProgress(t) {
+        const list = t.checklist || [];
+        const total = list.length;
+        const done = list.filter(c => c.done).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : (t.status === 'Done' ? 100 : 0);
+        const filled = Math.round(pct / 10);
+        const orangeBar = '🟧'.repeat(filled) + '⬜'.repeat(10 - filled);
+        return { pct, done, total, orangeBar: `${orangeBar} ${pct}%` };
+      }
+
+      function getCountdownLabel(dateStr) {
+        if (!dateStr) return { text: 'Set Date', tone: 'muted' };
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const parts = dateStr.split('-');
+        if (parts.length !== 3) return { text: dateStr, tone: 'muted' };
+        const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        const diffDays = Math.round((target - today) / 86400000);
+        if (diffDays < 0) return { text: `${Math.abs(diffDays)}d overdue`, tone: 'error' };
+        if (diffDays === 0) return { text: 'Due Today', tone: 'orange' };
+        if (diffDays === 1) return { text: 'Tomorrow', tone: 'orange' };
+        return { text: `In ${diffDays}d`, tone: 'orange' };
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toastMsg');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2800);
+      }
+
+      function updateClock() {
+        const now = new Date();
+        const h = now.getHours();
+        const m = now.getMinutes();
+        const s = now.getSeconds();
+
+        if (state.use24h) {
+          document.getElementById('digitalHM').textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+          document.getElementById('digitalPeriod').textContent = '24H';
+        } else {
+          const period = h >= 12 ? 'PM' : 'AM';
+          const h12 = h % 12 || 12;
+          document.getElementById('digitalHM').textContent = `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+          document.getElementById('digitalPeriod').textContent = period;
+        }
+        document.getElementById('digitalSecBadge').textContent = `${String(s).padStart(2, '0')}s`;
+        document.getElementById('digitalDate').textContent = now.toLocaleDateString(undefined, {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        });
+
+        const secDeg = s * 6;
+        const minDeg = m * 6 + s * 0.1;
+        const hourDeg = (h % 12) * 30 + m * 0.5;
+        document.getElementById('secondHand').setAttribute('transform', `rotate(${secDeg})`);
+        document.getElementById('minuteHand').setAttribute('transform', `rotate(${minDeg})`);
+        document.getElementById('hourHand').setAttribute('transform', `rotate(${hourDeg})`);
+      }
+
+      function syncTimerUI() {
+        const shownSec = timerMode === 'stopwatch' ? timerElapsed : timerRemaining;
+        document.getElementById('timerDisplay').textContent = formatDuration(shownSec);
+        document.getElementById('secCounterTotal').textContent = `${timerElapsed.toLocaleString()} sec`;
+        document.getElementById('timerStartPause').textContent = timerRunning ? 'Pause' : 'Start Timer';
+
+        const swBtn = document.getElementById('modeStopwatch');
+        const cdBtn = document.getElementById('modeCountdown');
+        if (timerMode === 'stopwatch') {
+          swBtn.className = 'px-2 py-0.5 rounded-md font-semibold cursor-pointer bg-orange-500 text-white';
+          cdBtn.className = 'px-2 py-0.5 rounded-md font-medium cursor-pointer text-[var(--muted-foreground)]';
+        } else {
+          cdBtn.className = 'px-2 py-0.5 rounded-md font-semibold cursor-pointer bg-orange-500 text-white';
+          swBtn.className = 'px-2 py-0.5 rounded-md font-medium cursor-pointer text-[var(--muted-foreground)]';
+        }
+
+        const select = document.getElementById('timerTaskSelect');
+        select.innerHTML = state.tasks.map(t =>
+          `<option value="${escapeHtml(t.id)}" ${t.id === selectedTimerTaskId ? 'selected' : ''}>${t.priority === 'Urgent' ? '[URGENT] ' : ''}${escapeHtml(t.client)} — ${escapeHtml(t.title)}</option>`
+        ).join('');
+
+        const active = state.tasks.find(t => t.id === selectedTimerTaskId) || state.tasks[0];
+        if (active) {
+          selectedTimerTaskId = active.id;
+          select.value = active.id;
+          document.getElementById('timerTaskLabel').textContent = `${active.client} — ${active.title}`;
+        }
+      }
+
+      function startPauseTimer() {
+        if (timerRunning) {
+          clearInterval(timerInterval);
+          timerRunning = false;
+        } else {
+          timerRunning = true;
+          timerInterval = setInterval(() => {
+            timerElapsed += 1;
+            if (timerMode === 'countdown') {
+              if (timerRemaining > 0) {
+                timerRemaining -= 1;
+              } else {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                showToast('25m Sprint finished! Click Log Time to save.');
+              }
+            }
+            const shown = timerMode === 'stopwatch' ? timerElapsed : timerRemaining;
+            document.getElementById('timerDisplay').textContent = formatDuration(shown);
+            document.getElementById('secCounterTotal').textContent = `${timerElapsed.toLocaleString()} sec`;
+          }, 1000);
+        }
+        syncTimerUI();
+      }
+
+      function logTimerToTask() {
+        if (timerElapsed <= 0) {
+          showToast('Start timer first to log seconds.');
+          return;
+        }
+        const task = state.tasks.find(t => t.id === selectedTimerTaskId);
+        if (!task) return;
+        task.loggedSeconds = (task.loggedSeconds || 0) + timerElapsed;
+        const addedSec = timerElapsed;
+        clearInterval(timerInterval);
+        timerRunning = false;
+        timerElapsed = 0;
+        timerRemaining = SPRINT_SECONDS;
+        saveState();
+        renderAll();
+        showToast(`Logged ${addedSec}s (${formatDuration(addedSec)}) to ${task.client}`);
+      }
+
+      function resetTimer() {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        timerElapsed = 0;
+        timerRemaining = SPRINT_SECONDS;
+        syncTimerUI();
+      }
+
+      function generateNotionMarkdown() {
+        const nowStr = new Date().toLocaleString();
+        const totalDone = state.tasks.reduce((acc, t) => acc + (t.checklist || []).filter(c => c.done).length, 0);
+        const totalAll = state.tasks.reduce((acc, t) => acc + (t.checklist || []).length, 0);
+        const overallPct = totalAll > 0 ? Math.round((totalDone / totalAll) * 100) : 0;
+        const filled = Math.round(overallPct / 10);
+        const overallBar = '🟧'.repeat(filled) + '⬜'.repeat(10 - filled);
+
+        let md = `# 🟠 SPINE Creative Studio — Active Projects Dashboard\n`;
+        md += `> **Overall Progress:** ${overallBar} **${overallPct}%** (${totalDone}/${totalAll} deliverables) · Updated: ${nowStr}\n\n`;
+        md += `| # | Priority | Client | Project | Status | Payment | Progress Bar | Time (Sec Counter) | Pending Dues |\n`;
+        md += `| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n`;
+        state.tasks.forEach((t, idx) => {
+          const p = getTaskProgress(t);
+          const prio = t.priority === 'Urgent' ? '🔥 URGENT' : t.priority;
+          const pay = t.paymentStatus === 'Full Paid' ? '✅ Full Paid' : (t.dues > 0 ? `🟠 Due ${formatCurrency(t.dues)}` : t.paymentStatus);
+          md += `| ${idx + 1} | ${prio} | **${t.client}** | ${t.title} | ${t.status} | ${pay} | ${p.orangeBar} | ${formatDuration(t.loggedSeconds)} (${t.loggedSeconds || 0}s) | ${t.dues > 0 ? formatCurrency(t.dues) : '—'} |\n`;
+        });
+        md += `\n## 📋 Project Checklists & Notes\n\n`;
+        state.tasks.forEach((t, idx) => {
+          const p = getTaskProgress(t);
+          md += `### ${idx + 1}. ${t.priority === 'Urgent' ? '🔥 ' : ''}${t.client} — ${t.title}\n`;
+          md += `- **Progress:** ${p.orangeBar} (${p.done}/${p.total})\n`;
+          md += `- **Payment:** ${t.paymentStatus}${t.dues > 0 ? ` (Pending Dues: ${formatCurrency(t.dues)})` : ''}\n`;
+          md += `- **Seconds Logged:** ${t.loggedSeconds || 0}s (${formatDuration(t.loggedSeconds)})\n`;
+          (t.checklist || []).forEach(item => {
+            md += `- [${item.done ? 'x' : ' '}] ${item.text}\n`;
+          });
+          if (t.notes) md += `> ${t.notes}\n`;
+          md += `\n`;
+        });
+        return md;
+      }
+
+      function generateNotionCSV() {
+        const headers = ['Project', 'Client', 'Priority', 'Category', 'Status', 'Payment Status', 'Progress (%)', 'Progress Bar', 'Time Logged (sec)', 'Time Logged', 'Pending Dues', 'Due Date', 'Deliverables', 'Notes'];
+        const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+        const rows = state.tasks.map(t => {
+          const p = getTaskProgress(t);
+          const checklistStr = (t.checklist || [])
+            .map(c => `${c.done ? '[x]' : '[ ]'} ${c.text}`)
+            .join('; ');
+          return [
+            t.title,
+            t.client,
+            t.priority,
+            t.category,
+            t.status,
+            t.paymentStatus,
+            p.pct,
+            p.orangeBar,
+            t.loggedSeconds || 0,
+            formatDuration(t.loggedSeconds),
+            t.dues || 0,
+            t.dueDate || '',
+            checklistStr,
+            t.notes || ''
+          ].map(csvCell).join(',');
+        });
+        return [headers.map(csvCell).join(','), ...rows].join('\n');
+      }
+
+      function renderKPIs() {
+        let totalDone = 0;
+        let totalItems = 0;
+        state.tasks.forEach(t => {
+          const list = t.checklist || [];
+          totalItems += list.length;
+          totalDone += list.filter(c => c.done).length;
+        });
+        const overallPct = totalItems > 0 ? Math.round((totalDone / totalItems) * 100) : 0;
+        document.getElementById('overallProgressPct').textContent = `${overallPct}%`;
+        document.getElementById('overallProgressBar').style.width = `${overallPct}%`;
+        document.getElementById('overallProgressSub').textContent = `${totalDone} of ${totalItems} deliverables completed across ${state.tasks.length} projects`;
+
+        const activeProjects = state.tasks.filter(t => t.status !== 'Done');
+        const urgentProjects = activeProjects.filter(t => t.priority === 'Urgent');
+        document.getElementById('kpiActive').textContent = activeProjects.length;
+        document.getElementById('kpiUrgentCount').textContent = urgentProjects.length > 0
+          ? `${urgentProjects.length} urgent fast-track`
+          : 'No urgent alerts';
+
+        const totalDues = state.tasks.reduce((sum, t) => sum + (Number(t.dues) || 0), 0);
+        const paidCount = state.tasks.filter(t => t.paymentStatus === 'Full Paid').length;
+        document.getElementById('kpiDues').textContent = formatCurrency(totalDues);
+        document.getElementById('kpiPaidCount').textContent = `${paidCount} project${paidCount === 1 ? '' : 's'} full paid`;
+        document.getElementById('currencyToggle').textContent = state.currency;
+
+        const totalSec = state.tasks.reduce((sum, t) => sum + (t.loggedSeconds || 0), 0);
+        document.getElementById('kpiTotalSec').textContent = `${totalSec.toLocaleString()}s`;
+        document.getElementById('kpiTotalHMS').textContent = formatDuration(totalSec);
+
+        const activeClients = new Set(activeProjects.map(t => t.client.trim().toLowerCase())).size;
+        const limit = Math.max(1, Number(state.clientLimit) || 5);
+        document.getElementById('clientLimitInput').value = limit;
+        document.getElementById('kpiClients').textContent = `${activeClients} / ${limit}`;
+        const cStatus = document.getElementById('kpiClientStatus');
+        if (activeClients >= limit) {
+          cStatus.textContent = 'At capacity';
+          cStatus.style.color = 'var(--error)';
+        } else {
+          cStatus.textContent = `${limit - activeClients} slot${limit - activeClients === 1 ? '' : 's'} open`;
+          cStatus.style.color = 'var(--success)';
+        }
+      }
+
+      function renderFilters() {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          const active = btn.dataset.filter === state.filter;
+          if (active) {
+            btn.className = 'filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-orange-500 orange-gradient text-white cursor-pointer';
+          } else {
+            btn.className = 'filter-btn text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500/60 cursor-pointer';
+          }
+        });
+      }
+
+      function renderTasks() {
+        const container = document.getElementById('tasksContainer');
+        const q = state.search.trim().toLowerCase();
+
+        const filtered = state.tasks.filter(t => {
+          if (state.filter === 'Urgent' && t.priority !== 'Urgent') return false;
+          if (state.filter !== 'all' && state.filter !== 'Urgent' && t.status !== state.filter) return false;
+          if (!q) return true;
+          const haystack = [
+            t.client, t.title, t.category, t.priority, t.status, t.paymentStatus, t.notes,
+            ...(t.checklist || []).map(c => c.text)
+          ].join(' ').toLowerCase();
+          return haystack.includes(q);
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center space-y-2">
+              <div class="text-sm font-semibold">No matching projects</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Switch filter or click "+ Add Project" to add a client task.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered.map(task => {
+          const p = getTaskProgress(task);
+          const isUrgent = task.priority === 'Urgent' && task.status !== 'Done';
+          const countdown = getCountdownLabel(task.dueDate);
+
+          const paymentBadge = task.paymentStatus === 'Full Paid'
+            ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/35">Full Paid</span>`
+            : task.dues > 0
+              ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-500 border border-orange-500/35 tabular-nums">Due ${formatCurrency(task.dues)}</span>`
+              : `<span class="text-xs px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(task.paymentStatus)}</span>`;
+
+          const priorityBadge = task.priority === 'Urgent'
+            ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full orange-gradient text-white">URGENT · DO FAST</span>`
+            : task.priority === 'High'
+              ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-500 border border-orange-500/30">High</span>`
+              : `<span class="text-xs px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">Normal</span>`;
+
+          const checklistHtml = (task.checklist || []).map((item, idx) => `
+            <label class="flex items-start gap-2 text-xs cursor-pointer">
+              <input
+                type="checkbox"
+                data-action="toggle-check"
+                data-id="${escapeHtml(task.id)}"
+                data-idx="${idx}"
+                ${item.done ? 'checked' : ''}
+                class="mt-0.5 accent-orange-500 cursor-pointer"
+              />
+              <span class="${item.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'} leading-snug">
+                ${escapeHtml(item.text)}
+              </span>
+            </label>
+          `).join('');
+
+          return `
+            <article id="card-${escapeHtml(task.id)}" class="bg-[var(--card)] border border-[var(--border)] ${isUrgent ? 'urgent-border' : ''} rounded-2xl p-4 flex flex-col justify-between gap-3.5 min-w-0 shadow-sm">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0 space-y-1">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-xs font-bold uppercase tracking-wide text-orange-500">${escapeHtml(task.client)}</span>
+                      ${priorityBadge}
+                      ${paymentBadge}
+                    </div>
+                    <h3 class="text-sm font-bold leading-snug">${escapeHtml(task.title)}</h3>
+                  </div>
+
+                  <select
+                    data-action="change-status"
+                    data-id="${escapeHtml(task.id)}"
+                    class="text-xs font-semibold rounded-lg px-2 py-1 border border-orange-500/45 bg-[var(--content)] text-[var(--foreground)] cursor-pointer shrink-0"
+                  >
+                    <option value="Pending" ${task.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                    <option value="In Progress" ${task.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                    <option value="Done" ${task.status === 'Done' ? 'selected' : ''}>Done</option>
+                  </select>
+                </div>
+
+                <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-2.5 space-y-1.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-medium text-[var(--muted-foreground)]">Progress (${p.done}/${p.total})</span>
+                    <span class="font-bold tabular-nums text-orange-500">${p.pct}%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] overflow-hidden">
+                    <div class="h-full rounded-full ${p.pct === 100 ? 'bg-emerald-500' : 'orange-bar-fill'} transition-all duration-300" style="width: ${p.pct}%;"></div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-2 space-y-1">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-[var(--muted-foreground)]">Due Date</span>
+                      <span class="font-semibold ${countdown.tone === 'error' ? 'text-[var(--error)]' : 'text-orange-500'}">${escapeHtml(countdown.text)}</span>
+                    </div>
+                    <input
+                      type="date"
+                      value="${escapeHtml(task.dueDate || '')}"
+                      data-action="change-date"
+                      data-id="${escapeHtml(task.id)}"
+                      class="w-full text-xs bg-[var(--card)] border border-[var(--border)] rounded px-1.5 py-1 text-[var(--foreground)]"
+                    />
+                  </div>
+                  <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-2 flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-[var(--muted-foreground)]">Sec Counter</span>
+                      ${task.dues > 0 ? `<button type="button" data-action="mark-paid" data-id="${escapeHtml(task.id)}" class="text-xs underline text-emerald-500 font-semibold cursor-pointer">Mark Paid</button>` : ''}
+                    </div>
+                    <div class="font-mono text-sm font-bold tabular-nums text-orange-500">
+                      ${formatDuration(task.loggedSeconds)} <span class="text-xs font-normal text-[var(--muted-foreground)]">(${task.loggedSeconds || 0}s)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  ${checklistHtml}
+                </div>
+
+                ${task.notes ? `<p class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] rounded-xl p-2.5 leading-relaxed border-l-2 border-orange-500">${escapeHtml(task.notes)}</p>` : ''}
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--card-border)]">
+                <button
+                  type="button"
+                  data-action="focus-timer"
+                  data-id="${escapeHtml(task.id)}"
+                  class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-orange-500/45 bg-orange-500/10 text-orange-500 hover:bg-orange-500/20 cursor-pointer"
+                >
+                  Start Sec Timer
+                </button>
+                <div class="flex items-center gap-3">
+                  <button type="button" data-action="edit-task" data-id="${escapeHtml(task.id)}" class="text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Edit</button>
+                  <button type="button" data-action="delete-task" data-id="${escapeHtml(task.id)}" class="text-xs font-medium text-[var(--error)] hover:opacity-80 cursor-pointer">Delete</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderMarkdownPreview() {
+        document.getElementById('notionMarkdownPreview').textContent = generateNotionMarkdown();
+      }
+
+      function renderAll() {
+        renderKPIs();
+        renderFilters();
+        renderTasks();
+        syncTimerUI();
+        renderMarkdownPreview();
+        document.getElementById('toggle24h').textContent = state.use24h ? '24H' : '12H';
+      }
+
+      function openModal(task) {
+        const modal = document.getElementById('taskModal');
+        if (task) {
+          document.getElementById('modalTitle').textContent = 'Edit Project';
+          document.getElementById('editTaskId').value = task.id;
+          document.getElementById('fClient').value = task.client;
+          document.getElementById('fPriority').value = task.priority || 'Normal';
+          document.getElementById('fTitle').value = task.title;
+          document.getElementById('fStatus').value = task.status;
+          document.getElementById('fPayment').value = task.paymentStatus || 'Pending';
+          document.getElementById('fDues').value = task.dues || 0;
+          document.getElementById('fCategory').value = task.category || 'Wedding Album';
+          document.getElementById('fDueDate').value = task.dueDate || '';
+          document.getElementById('fChecklist').value = (task.checklist || [])
+            .map(c => `${c.done ? '[x] ' : ''}${c.text}`).join('\n');
+          document.getElementById('fNotes').value = task.notes || '';
+        } else {
+          document.getElementById('modalTitle').textContent = 'Add New Project';
+          document.getElementById('editTaskId').value = '';
+          document.getElementById('taskForm').reset();
+          document.getElementById('fDues').value = 0;
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('taskModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        applyTheme();
+        saveState();
+      });
+
+      document.getElementById('toggle24h').addEventListener('click', () => {
+        state.use24h = !state.use24h;
+        saveState();
+        updateClock();
+        document.getElementById('toggle24h').textContent = state.use24h ? '24H' : '12H';
+      });
+
+      document.getElementById('currencyToggle').addEventListener('click', () => {
+        const list = ['৳', '₹', '$'];
+        state.currency = list[(list.indexOf(state.currency) + 1) % list.length];
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('clientLimitInput').addEventListener('change', (e) => {
+        state.clientLimit = Math.max(1, Math.min(50, parseInt(e.target.value, 10) || 5));
+        saveState();
+        renderKPIs();
+      });
+
+      document.getElementById('modeStopwatch').addEventListener('click', () => {
+        timerMode = 'stopwatch';
+        syncTimerUI();
+      });
+
+      document.getElementById('modeCountdown').addEventListener('click', () => {
+        timerMode = 'countdown';
+        if (timerRemaining <= 0) timerRemaining = SPRINT_SECONDS;
+        syncTimerUI();
+      });
+
+      document.getElementById('timerTaskSelect').addEventListener('change', (e) => {
+        selectedTimerTaskId = e.target.value;
+        syncTimerUI();
+      });
+
+      document.getElementById('timerStartPause').addEventListener('click', startPauseTimer);
+      document.getElementById('timerLog').addEventListener('click', logTimerToTask);
+      document.getElementById('timerReset').addEventListener('click', resetTimer);
+
+      document.getElementById('jumpUrgentBtn').addEventListener('click', () => {
+        state.filter = 'all';
+        renderFilters();
+        renderTasks();
+        const el = document.getElementById('card-souvik-vai');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          renderFilters();
+          renderTasks();
+        });
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderTasks();
+      });
+
+      document.getElementById('openAddModal').addEventListener('click', () => openModal(null));
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+      document.getElementById('taskModal').addEventListener('click', (e) => {
+        if (e.target.id === 'taskModal') closeModal();
+      });
+
+      document.getElementById('taskForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editTaskId').value;
+        const checklistLines = document.getElementById('fChecklist').value
+          .split('\n')
+          .map(l => l.trim())
+          .filter(Boolean)
+          .map(line => {
+            if (/^\[x\]\s*/i.test(line)) {
+              return { text: line.replace(/^\[x\]\s*/i, ''), done: true };
+            }
+            return { text: line.replace(/^\[\s*\]\s*/, ''), done: false };
+          });
+
+        const payStatus = document.getElementById('fPayment').value;
+        const duesVal = payStatus === 'Full Paid' ? 0 : Math.max(0, Number(document.getElementById('fDues').value) || 0);
+
+        const payload = {
+          client: document.getElementById('fClient').value.trim(),
+          priority: document.getElementById('fPriority').value,
+          title: document.getElementById('fTitle').value.trim(),
+          status: document.getElementById('fStatus').value,
+          paymentStatus: payStatus,
+          dues: duesVal,
+          category: document.getElementById('fCategory').value,
+          dueDate: document.getElementById('fDueDate').value,
+          checklist: checklistLines,
+          notes: document.getElementById('fNotes').value.trim()
+        };
+
+        if (editId) {
+          const idx = state.tasks.findIndex(t => t.id === editId);
+          if (idx !== -1) state.tasks[idx] = { ...state.tasks[idx], ...payload };
+          showToast(`Updated ${payload.client}`);
+        } else {
+          const newTask = { id: 'proj-' + Date.now(), loggedSeconds: 0, ...payload };
+          state.tasks.unshift(newTask);
+          selectedTimerTaskId = newTask.id;
+          showToast(`Added ${payload.client}`);
+        }
+
+        saveState();
+        closeModal();
+        renderAll();
+      });
+
+      const tasksContainer = document.getElementById('tasksContainer');
+
+      tasksContainer.addEventListener('change', (e) => {
+        const action = e.target.dataset.action;
+        const id = e.target.dataset.id;
+        const task = state.tasks.find(t => t.id === id);
+        if (!task) return;
+
+        if (action === 'toggle-check') {
+          const idx = Number(e.target.dataset.idx);
+          if (task.checklist && task.checklist[idx]) {
+            task.checklist[idx].done = e.target.checked;
+            const allDone = task.checklist.length > 0 && task.checklist.every(c => c.done);
+            if (allDone && task.dues === 0) task.status = 'Done';
+            else if (task.checklist.some(c => c.done) && task.status === 'Pending') task.status = 'In Progress';
+          }
+          saveState();
+          renderAll();
+        } else if (action === 'change-status') {
+          task.status = e.target.value;
+          saveState();
+          renderAll();
+        } else if (action === 'change-date') {
+          task.dueDate = e.target.value;
+          saveState();
+          renderAll();
+        }
+      });
+
+      tasksContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        const task = state.tasks.find(t => t.id === id);
+        if (!task) return;
+
+        if (action === 'mark-paid') {
+          task.dues = 0;
+          task.paymentStatus = 'Full Paid';
+          (task.checklist || []).forEach(c => {
+            if (/due|payment|10k/i.test(c.text)) c.done = true;
+          });
+          saveState();
+          renderAll();
+          showToast(`${task.client} marked Full Paid`);
+        } else if (action === 'focus-timer') {
+          selectedTimerTaskId = task.id;
+          syncTimerUI();
+          if (!timerRunning) startPauseTimer();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (action === 'edit-task') {
+          openModal(task);
+        } else if (action === 'delete-task') {
+          state.tasks = state.tasks.filter(t => t.id !== id);
+          saveState();
+          renderAll();
+          showToast(`Deleted ${task.client}`);
+        }
+      });
+
+      document.getElementById('copyNotionBtn').addEventListener('click', async () => {
+        const md = generateNotionMarkdown();
+        try {
+          await navigator.clipboard.writeText(md);
+          showToast('Copied Notion Dashboard! Paste directly into Notion.');
+        } catch (err) {
+          document.getElementById('notionMarkdownPreview').classList.remove('hidden');
+          document.getElementById('togglePreviewBtn').textContent = 'Hide Notion Markdown';
+          showToast('Opened Notion Markdown below for copy.');
+        }
+      });
+
+      document.getElementById('copyFormulaBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(NOTION_PROGRESS_FORMULA);
+          showToast('Copied Notion Orange Progress Bar Formula!');
+        } catch (err) {
+          showToast('Formula: ' + NOTION_PROGRESS_FORMULA);
+        }
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const csv = generateNotionCSV();
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'spine-studio-notion-dashboard.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded spine-studio-notion-dashboard.csv');
+      });
+
+      document.getElementById('togglePreviewBtn').addEventListener('click', () => {
+        const pre = document.getElementById('notionMarkdownPreview');
+        const hidden = pre.classList.toggle('hidden');
+        document.getElementById('togglePreviewBtn').textContent = hidden ? 'Show Notion Markdown' : 'Hide Notion Markdown';
+      });
+
+      document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        state.tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+        state.filter = 'all';
+        state.search = '';
+        document.getElementById('searchInput').value = '';
+        saveState();
+        renderAll();
+        showToast('Restored SPINE Studio default projects');
+      });
+
+      loadState();
+      renderAll();
+      updateClock();
+      setInterval(updateClock, 1000);
+    })();
+  </script>
+</body>
+</html>
