@@ -244,7 +244,7 @@
       animation: warmGlow 2.4s ease-in-out infinite;
     }
 
-    /* Meta 3D Media Buying Studio & 3D Cart */
+    /* SPINE Services Studio & 3D Cart */
     .meta3d-stage {
       perspective: 1100px;
     }
@@ -346,13 +346,17 @@
           <button id="toggle24h" type="button" class="text-xs px-1.5 py-0.5 rounded border border-orange-500/35 text-orange-500 font-semibold cursor-pointer">12H</button>
         </div>
 
+        <button id="notifSoundToggleBtn" type="button" class="text-xs font-bold px-3 py-2 rounded-xl border border-emerald-500/45 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 cursor-pointer whitespace-nowrap" title="Fiverr-style pop sound on new client messages, video markers & quotations">
+          🔔 Pop Sound: ON
+        </button>
+
         <button id="themeToggleBtn" type="button" class="text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500 cursor-pointer">
           Dark
         </button>
       </div>
     </header>
 
-    <!-- STUDIO PAGE NAVIGATION BAR (CRM · CALM GRAMOPHONE · SERVICES & 3D ORDER STUDIO) -->
+    <!-- STUDIO PAGE NAVIGATION BAR (CRM · CALM GRAMOPHONE · NEW ORDER & SERVICES) -->
     <nav id="studioPageNav" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
       <div class="flex items-center gap-1.5 flex-wrap">
         <button id="navPageCrm" data-page="crm" type="button" class="page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl grad-orange text-white cursor-pointer flex items-center gap-1.5 shadow-sm">
@@ -360,10 +364,10 @@
           <span id="navQuotesBadge" class="hidden px-1.5 py-0.2 rounded-full bg-white text-orange-600 text-[10px] font-extrabold">0</span>
         </button>
         <button id="navPageMusic" data-page="music" type="button" class="page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 cursor-pointer flex items-center gap-1.5">
-          <span>🎵 Calm Gramophone</span>
+          <span>🎵 Bangla Calm Gramophone</span>
         </button>
         <button id="navPageServices" data-page="services" type="button" class="page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 cursor-pointer flex items-center gap-1.5">
-          <span>🎬 Services &amp; 3D Order Studio</span>
+          <span>🎬 New Order &amp; Services</span>
         </button>
       </div>
 
@@ -689,10 +693,52 @@
           <span id="crmQuotesCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35">0 pending</span>
         </div>
         <button id="openServicesFromInboxBtn" type="button" class="text-xs font-bold px-3 py-1 rounded-lg border border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 cursor-pointer">
-          🎬 Open Services &amp; 3D Cart Page
+          🎬 Open New Order &amp; Services Page
         </button>
       </div>
       <div id="crmQuotationsList" class="space-y-3"></div>
+    </section>
+
+    <!-- 7C. ORDER PAGE BILLBOARD ADS MANAGER (CRM → ORDER PAGE TOP VIDEO/BANNER ADS · SAVED PERMANENTLY) -->
+    <section id="crmBillboardSection" class="bg-[var(--card)] border-2 border-rose-500/40 rounded-2xl p-4 space-y-3.5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-rose text-white">📺 ORDER PAGE BILLBOARD ADS</span>
+          <h2 class="text-sm font-bold">Upload Work Showcase Video / Banner Ads (Always Running on Order Page Top)</h2>
+          <span id="crmBillboardCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/35">0 live ads</span>
+        </div>
+        <button id="previewBillboardOrderBtn" type="button" class="text-xs font-bold px-3 py-1 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer shadow-sm">
+          👁 Preview Live Billboard
+        </button>
+      </div>
+
+      <form id="crmBillboardForm" class="bg-[var(--content)] border border-rose-500/30 rounded-xl p-3.5 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <input id="bbAdTitle" type="text" required placeholder="Ad Headline (e.g. 4K Real Estate & Wedding Showreel 2026)" class="sm:col-span-5 text-xs bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2" />
+          <input id="bbAdTagline" type="text" placeholder="Short subtitle / offer (e.g. Book Your Shoot Today — Dhaka & Outside Dhaka)" class="sm:col-span-4 text-xs bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2" />
+          <select id="bbAdBadge" class="sm:col-span-3 text-xs font-bold bg-[var(--card)] border border-[var(--border)] rounded-xl px-2.5 py-2">
+            <option value="NOW SHOWING">🎬 NOW SHOWING</option>
+            <option value="STUDIO SHOWREEL">✨ STUDIO SHOWREEL</option>
+            <option value="FEATURED AD">🔥 FEATURED AD</option>
+            <option value="NEW OFFER">⚡ NEW OFFER</option>
+          </select>
+        </div>
+
+        <input id="bbAdFileInput" type="file" accept="video/*,image/*" class="hidden" />
+        <div id="bbAdDropzone" class="dropzone-box rounded-xl bg-[var(--card)] px-3 py-3.5 text-center space-y-1 cursor-pointer">
+          <div class="text-xs font-bold text-rose-500">🎬 Drag &amp; Drop Video Ad (MP4/MOV) or Banner Image Here (or Click to Browse)</div>
+          <div id="bbAdFileLabel" class="text-[11px] text-[var(--muted-foreground)]">Saved permanently to your Order Page Top Billboard — plays automatically for every client!</div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="bbAdUrlInput" type="url" placeholder="Or paste direct MP4 video / image banner URL (optional)..." class="flex-1 min-w-[200px] text-xs bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2" />
+          <button type="submit" class="text-xs font-extrabold px-4 py-2 rounded-xl grad-rose text-white hover:opacity-90 cursor-pointer shadow-sm whitespace-nowrap">
+            📺 Save &amp; Publish to Order Page Billboard
+          </button>
+        </div>
+      </form>
+
+      <div id="crmBillboardList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
 
     <!-- 8. NOTION CRM SYNC & EXPORT PANEL (TEAL THEME) -->
@@ -728,17 +774,17 @@
 
     </div><!-- /#crmDashboardPage -->
 
-    <!-- ==================== PAGE 2: CALM WORK-PROGRESS GRAMOPHONE MUSIC PLAYER ==================== -->
+    <!-- ==================== PAGE 2: CALM GRAMOPHONE PLAYER — RELAXATION, CALM & MEDITATION ==================== -->
     <div id="gramophonePage" class="hidden space-y-4">
       <section class="bg-[var(--card)] border-2 border-amber-500/45 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-orange text-white">🎵 RELAXATION LOUNGE</span>
-              <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">Work Progress Calm Music · Vintage Gramophone</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-orange text-white">🎵 CALM · RELAXATION · MEDITATION</span>
+              <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">Work Progress Calm Music · Bangla Instrumental &amp; 432Hz Meditation</span>
             </div>
-            <h2 class="text-lg sm:text-xl font-extrabold mt-1">SPINE Studio Calm Gramophone Player</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Keep calm lo-fi vinyl &amp; ambient studio chords playing softly in the background even when you switch back to Studio CRM.</p>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-1">Calm Gramophone Player — Relaxation &amp; Meditation</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Deep 432Hz meditation bowls, soothing ocean breath pads, and Bangla Banshi flute &amp; Sitar calm instrumentals — keeps playing softly while you work in Studio CRM.</p>
           </div>
           <div class="flex items-center gap-2">
             <span id="gramoStatusPill" class="text-xs font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">⏸ Paused</span>
@@ -746,96 +792,38 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <!-- Left: Animated Vintage Brass Gramophone SVG -->
+          <!-- Left: User's Uploaded Vintage Brass Gramophone Artwork + Floating Animated Music Notes -->
           <div class="lg:col-span-5 flex flex-col items-center justify-center bg-[var(--content)] border-2 border-amber-500/35 rounded-2xl p-5 space-y-3">
             <div id="gramoVisual" class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
-              <svg viewBox="0 0 260 260" class="w-full h-full" aria-label="Animated vintage gramophone playing calm music">
-                <defs>
-                  <linearGradient id="brassHorn" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#fde68a" />
-                    <stop offset="45%" stop-color="#f59e0b" />
-                    <stop offset="100%" stop-color="#b45309" />
-                  </linearGradient>
-                  <linearGradient id="woodBase" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#9a3412" />
-                    <stop offset="100%" stop-color="#431407" />
-                  </linearGradient>
-                  <radialGradient id="vinylGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#292524" />
-                    <stop offset="68%" stop-color="#0c0a09" />
-                    <stop offset="100%" stop-color="#1c1917" />
-                  </radialGradient>
-                </defs>
-
-                <!-- Floating Music Notes (animated when playing) -->
-                <text x="165" y="54" fill="#f97316" font-size="18" font-weight="bold" class="gramo-note gramo-note-1">♪</text>
-                <text x="192" y="76" fill="#f59e0b" font-size="22" font-weight="bold" class="gramo-note gramo-note-2">♫</text>
-                <text x="148" y="38" fill="#fb923c" font-size="16" font-weight="bold" class="gramo-note gramo-note-3">♩</text>
-
-                <!-- Brass Gramophone Horn -->
-                <g class="gramo-horn">
-                  <path d="M168 145 C182 126 186 105 162 84 C144 68 122 54 114 34 L196 98 C176 112 172 130 168 145 Z" fill="url(#brassHorn)" stroke="#92400e" stroke-width="2" />
-                  <ellipse cx="155" cy="66" rx="46" ry="20" transform="rotate(38 155 66)" fill="#78350f" stroke="#fbbf24" stroke-width="3" />
-                  <ellipse cx="155" cy="66" rx="34" ry="12" transform="rotate(38 155 66)" fill="#451a03" opacity="0.85" />
-                  <path d="M160 154 C174 148 180 138 176 122" fill="none" stroke="#d97706" stroke-width="7" stroke-linecap="round" />
-                </g>
-
-                <!-- Mahogany Wooden Cabinet Base -->
-                <rect x="34" y="168" width="192" height="58" rx="12" fill="url(#woodBase)" stroke="#f59e0b" stroke-width="2" />
-                <rect x="44" y="176" width="172" height="42" rx="8" fill="#7c2d12" opacity="0.55" />
-                <!-- Brass Crank Handle -->
-                <path d="M226 196 L242 196 L242 212" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="242" cy="214" r="5" fill="#fbbf24" />
-                <!-- SPINE Brass Plaque -->
-                <rect x="96" y="189" width="68" height="18" rx="4" fill="#fbbf24" opacity="0.92" />
-                <text x="130" y="201" text-anchor="middle" fill="#451a03" font-size="9" font-weight="bold" letter-spacing="1.5">SPINE FM</text>
-
-                <!-- Spinning Vinyl Platter (Tilted 3D Illusion) -->
-                <g transform="translate(116, 152) scale(1, 0.42)">
-                  <circle cx="0" cy="0" r="76" fill="#78716c" />
-                  <g class="gramo-vinyl">
-                    <circle cx="0" cy="0" r="71" fill="url(#vinylGrad)" stroke="#44403c" stroke-width="2" />
-                    <circle cx="0" cy="0" r="58" fill="none" stroke="#57534e" stroke-width="1" stroke-dasharray="14 8" opacity="0.6" />
-                    <circle cx="0" cy="0" r="45" fill="none" stroke="#57534e" stroke-width="1" stroke-dasharray="10 6" opacity="0.6" />
-                    <circle cx="0" cy="0" r="33" fill="none" stroke="#57534e" stroke-width="1" opacity="0.55" />
-                    <!-- Orange Studio Vinyl Label -->
-                    <circle cx="0" cy="0" r="22" fill="#ea580c" />
-                    <circle cx="0" cy="0" r="14" fill="#fb923c" />
-                    <circle cx="0" cy="0" r="4.5" fill="#fef3c7" />
-                    <!-- Shine notch so rotation is super clear -->
-                    <line x1="25" y1="0" x2="66" y2="0" stroke="#fbbf24" stroke-width="2.5" opacity="0.55" stroke-linecap="round" />
-                  </g>
-                </g>
-
-                <!-- Tonearm (pivots onto vinyl when playing) -->
-                <g class="gramo-arm">
-                  <circle cx="192" cy="142" r="9" fill="#d97706" stroke="#fef3c7" stroke-width="2" />
-                  <line x1="192" y1="142" x2="140" y2="152" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" />
-                  <rect x="131" y="147" width="12" height="9" rx="2" fill="#f97316" />
-                </g>
-              </svg>
+              <!-- Warm Glowing Ambient Halo Behind Brass Gramophone -->
+              <div class="gramo-horn absolute inset-4 rounded-full bg-gradient-to-tr from-amber-500/20 via-orange-400/15 to-transparent blur-xl pointer-events-none"></div>
+              <img id="gramoPhotoImg" src="data:image/webp;base64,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" alt="Vintage Brass Gramophone playing classic vinyl record" class="gramo-horn relative z-10 w-full h-full object-contain drop-shadow-xl select-none" />
+              <!-- Floating Music Notes rising from the brass horn when playing -->
+              <span class="gramo-note gramo-note-1 absolute top-4 left-8 z-20 text-2xl font-extrabold text-orange-500 pointer-events-none">♪</span>
+              <span class="gramo-note gramo-note-2 absolute top-12 left-2 z-20 text-3xl font-extrabold text-amber-500 pointer-events-none">♫</span>
+              <span class="gramo-note gramo-note-3 absolute top-1 left-16 z-20 text-xl font-extrabold text-orange-400 pointer-events-none">♩</span>
             </div>
 
             <!-- Play / Pause & Transport Controls -->
             <div class="flex items-center justify-center gap-2.5 flex-wrap">
               <button id="gramoPrevBtn" type="button" class="text-xs font-bold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-amber-500 cursor-pointer">⏮ Prev</button>
-              <button id="gramoPlayPauseBtn" type="button" class="text-sm font-extrabold px-6 py-2.5 rounded-xl grad-orange text-white hover:opacity-90 cursor-pointer shadow-md">▶ Play Calm Music</button>
+              <button id="gramoPlayPauseBtn" type="button" class="text-sm font-extrabold px-6 py-2.5 rounded-xl grad-orange text-white hover:opacity-90 cursor-pointer shadow-md">▶ Play Bangla Calm</button>
               <button id="gramoNextBtn" type="button" class="text-xs font-bold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-amber-500 cursor-pointer">Next ⏭</button>
             </div>
 
             <div class="text-center">
-              <div id="gramoNowTitle" class="text-sm font-extrabold text-orange-500">1. Late Night Edit — Warm Lo-Fi Vinyl</div>
-              <div id="gramoNowDesc" class="text-xs text-[var(--muted-foreground)]">Soft Rhodes chords + gentle warm studio pulse for deep editing flow</div>
+              <div id="gramoNowTitle" class="text-sm font-extrabold text-orange-500">1. Bangla Banshi Flute &amp; Tanpura (Raag Yaman)</div>
+              <div id="gramoNowDesc" class="text-xs text-[var(--muted-foreground)]">Peaceful Bengal bamboo flute melodies over a warm soothing tanpura drone</div>
             </div>
           </div>
 
           <!-- Right: Track Selector, Soundscape Mixers & Custom Audio Drag-and-Drop -->
           <div class="lg:col-span-7 space-y-4 min-w-0">
-            <!-- Calm Studio Tracks -->
+            <!-- Bangla Instrumental & Calm Studio Tracks -->
             <div class="bg-[var(--content)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Select Work Progress Calm Mood</span>
-                <span class="text-xs text-[var(--muted-foreground)]">100% Built-in Studio Synth · No Ads</span>
+              <div class="flex items-center justify-between flex-wrap gap-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Bangla Instrumental &amp; Studio Relaxation</span>
+                <span class="text-xs text-[var(--muted-foreground)]">100% Built-in · Works Offline</span>
               </div>
               <div id="gramoTrackList" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <!-- Populated by JS -->
@@ -844,7 +832,7 @@
 
             <!-- Volume & Ambience Mixer -->
             <div class="bg-[var(--content)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
-              <div class="text-xs font-bold uppercase tracking-wider text-orange-500">Gramophone Warmth &amp; Focus Mixer</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-orange-500">Gramophone Warmth &amp; Relaxation Mixer</div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
                 <label class="block space-y-1">
                   <span class="text-xs font-semibold flex justify-between"><span>🔊 Master Volume</span><span id="gramoVolLabel" class="font-mono text-orange-500">55%</span></span>
@@ -855,24 +843,24 @@
                   <input id="gramoCrackleToggle" type="checkbox" checked class="w-4 h-4 accent-amber-500 cursor-pointer" />
                 </label>
                 <label class="flex items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2.5 cursor-pointer">
-                  <span class="text-xs font-bold">🌧️ Soft Rain</span>
+                  <span class="text-xs font-bold">🌧️ Monsoon Rain</span>
                   <input id="gramoRainToggle" type="checkbox" class="w-4 h-4 accent-sky-500 cursor-pointer" />
                 </label>
               </div>
             </div>
 
-            <!-- Drag & Drop Your Own MP3/Audio Track onto the Gramophone -->
+            <!-- Drag & Drop Your Own Bangla MP3/Audio Track onto the Gramophone -->
             <div id="gramoCustomDropzone" class="dropzone-box bg-[var(--content)] rounded-2xl p-4 text-center space-y-2 cursor-pointer">
               <input id="gramoCustomFileInput" type="file" accept="audio/*" class="hidden" />
-              <div class="text-xs font-bold text-orange-500">💿 Drag &amp; Drop Your Own MP3 / Audio Track Here (or Click to Browse)</div>
-              <p id="gramoCustomFileLabel" class="text-xs text-[var(--muted-foreground)]">Spin any personal relaxing track directly on the SPINE Gramophone turntable.</p>
+              <div class="text-xs font-bold text-orange-500">💿 Drag &amp; Drop Any Bangla Instrumental MP3 / Audio Here (or Click to Browse)</div>
+              <p id="gramoCustomFileLabel" class="text-xs text-[var(--muted-foreground)]">Spin any favorite Bangla flute, sitar, or Rabindra instrumental directly on your gramophone.</p>
             </div>
           </div>
         </div>
       </section>
     </div><!-- /#gramophonePage -->
 
-    <!-- ==================== PAGE 3: NEW CLIENT SERVICES & META 3D MEDIA BUYING WEBSITE ==================== -->
+    <!-- ==================== PAGE 3: NEW CLIENT ORDER, BILLBOARD ADS, SERVICES & CREATIVE CREW ==================== -->
     <div id="servicesStorePage" class="hidden space-y-5">
       <!-- Standalone Client Mode Top Banner (shown when ?page=services is opened directly) -->
       <div id="servicesStandaloneBar" class="hidden bg-[var(--card)] border-2 border-orange-500/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
@@ -881,8 +869,8 @@
             <img id="servicesLogoImg" alt="SPINE Creative Studio Logo" class="h-8 sm:h-9 w-auto object-contain" />
           </div>
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-orange-500">SPINE Creative Studio · Meta 3D Media Buying</span>
-            <h1 class="text-base sm:text-lg font-extrabold leading-tight">Order a New Video, Shoot or Camera Rental</h1>
+            <span class="text-xs font-bold uppercase tracking-wider text-orange-500">SPINE Creative Studio · Official Production Booking</span>
+            <h1 class="text-base sm:text-lg font-extrabold leading-tight">Order a New Video, Shoot, Camera Rental or Hire Crew</h1>
           </div>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -892,49 +880,50 @@
         </div>
       </div>
 
-      <!-- Meta 3D Hero Strip -->
-      <section class="relative overflow-hidden rounded-2xl border-2 border-orange-500/45 bg-gradient-to-br from-stone-950 via-orange-950/90 to-indigo-950 text-white p-5 sm:p-6 shadow-md">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-          <div class="lg:col-span-8 space-y-2">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold grad-orange text-white">META 3D MEDIA BUYING STUDIO</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/10 border border-white/20 text-orange-200">Drag &amp; Drop into 3D Cart → Instant Invoice</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Build Your Custom Video &amp; Production Package</h2>
-            <p class="text-xs sm:text-sm text-orange-100/85 leading-relaxed max-w-2xl">
-              Drag any creative service button or studio showcase item below and drop it into the <strong>3D Cart</strong> on the right. Your itemized <strong>Invoice</strong> generates automatically — add your shooting date, time, event date, venue (Dhaka or Outside Dhaka), and submit for manual review confirmation.
-            </p>
+      <!-- TOP LIVE MEDIA BILLBOARD ADS SCREEN (SAVED VIDEO & BANNER ADS PUBLISHED FROM CRM) -->
+      <section id="orderPageBillboardScreen" class="relative overflow-hidden rounded-2xl border-2 border-orange-500/60 bg-stone-950 text-white shadow-xl">
+        <!-- Populated dynamically from saved CRM Billboard Ads (with sleek default showcase reel) -->
+      </section>
+
+      <!-- Studio Contact & Order Guide Ribbon -->
+      <section class="bg-[var(--card)] border border-orange-500/35 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="space-y-0.5 min-w-0 flex-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold grad-orange text-white">SPINE CREATIVE STUDIO</span>
+            <span class="text-xs font-semibold text-orange-500">Drag Services or Creative Crew into the 3D Cart → Instant Invoice</span>
           </div>
-          <div class="lg:col-span-4 bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-3.5 space-y-2">
-            <div class="text-xs font-bold uppercase tracking-wider text-orange-300">Creative Head · Direct Contact</div>
-            <div class="text-sm font-extrabold">Manon Khan — Creative Head</div>
-            <div class="text-xs text-orange-100 font-mono">WhatsApp: +08801741955718</div>
-            <div class="flex items-center gap-2 flex-wrap pt-1">
-              <a href="https://wa.me/8801741955718?text=Hello%20Manon%20Khan%2C%20I%20am%20interested%20in%20SPINE%20Creative%20Studio%20services." target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3 py-1.5 rounded-xl grad-green text-white hover:opacity-90 shadow-sm">
-                💬 Chat on WhatsApp
-              </a>
-              <button id="servicesCopyLinkBtn2" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 cursor-pointer">
-                🔗 Share Page Link
-              </button>
-            </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Drop your desired production services and crew into the 3D Cart on the right, pick your shooting date, time, venue (Dhaka / Outside Dhaka), and submit for manual review.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap shrink-0">
+          <div class="text-right hidden sm:block leading-tight">
+            <div class="text-xs font-extrabold">Manon Khan — Creative Head</div>
+            <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400">WhatsApp: +08801741955718</div>
           </div>
+          <a href="https://wa.me/8801741955718?text=Hello%20Manon%20Khan%2C%20I%20am%20interested%20in%20SPINE%20Creative%20Studio%20services." target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3.5 py-2 rounded-xl grad-green text-white hover:opacity-90 shadow-sm whitespace-nowrap">
+            💬 WhatsApp
+          </a>
+          <button id="servicesCopyLinkBtn2" type="button" class="text-xs font-bold px-3 py-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 cursor-pointer whitespace-nowrap">
+            🔗 Share Order Page
+          </button>
         </div>
       </section>
 
-      <!-- Main 12-Col Meta 3D Storefront + Persistent 3D Cart & Invoice -->
+      <!-- Main 12-Col Storefront + Persistent 3D Cart & Invoice -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-        <!-- LEFT 7 COLS: BUTTON-SIZE DRAGGABLE CREATIVE SERVICES + MEDIA SHOWCASE + BOOKING FORM -->
+        <!-- LEFT 7 COLS: CREATIVE SERVICES + HIRE CREATIVE CREW + WORK SHOWCASE + BOOKING FORM -->
         <div class="lg:col-span-7 space-y-5 min-w-0">
 
-          <!-- 1. Compact Button-Size Draggable Creative Services -->
+          <!-- 1. All Creative Services -->
           <section class="bg-[var(--card)] border-2 border-orange-500/35 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-orange-500">Step 1 · Drag &amp; Drop Services</span>
                 <h3 class="text-base font-extrabold">All Creative Services (Drag to 3D Cart or Click +)</h3>
               </div>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-400 border border-orange-500/30">Button-Size 3D Cards</span>
+              <span class="text-xs text-[var(--muted-foreground)] font-medium">Drag &amp; drop to build invoice</span>
             </div>
 
             <div id="servicesButtonGrid" class="meta3d-stage grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -942,14 +931,73 @@
             </div>
           </section>
 
-          <!-- 2. SPINE Creative Studio Media Showcase (Draggable Production Reels / Packages) -->
+          <!-- 2. HIRE CREATIVE WORKING CREW (12 SPECIALIZED ROLES — DRAG TO CART OR CLICK + HIRE) -->
+          <section class="bg-[var(--card)] border-2 border-purple-500/35 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-500">👥 Hire Creative Working Crew</span>
+                <h3 class="text-base font-extrabold">Book Dedicated Production Crew (Drag to 3D Cart or + Hire)</h3>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30">12 Specialist Roles</span>
+            </div>
+
+            <div id="hireCrewGrid" class="meta3d-stage grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+
+          <!-- 2B. INTERNATIONAL REMOTE EDITING SERVICE ($5 – $20 / HOUR · WORLDWIDE) -->
+          <section class="bg-[var(--card)] border-2 border-sky-500/45 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold grad-blue text-white">🌍 INTERNATIONAL EDITING SERVICE</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/35">$5 – $20 / Hour</span>
+                </div>
+                <h3 class="text-base font-extrabold mt-1">Remote Video Editing — From Anywhere in the World</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">
+                  Send raw footage via Google Drive, Dropbox or WeTransfer from USA, UK, Europe, Canada, Australia, Middle East or anywhere worldwide. Drag any hourly editing tier into the 3D Cart or customize your hours below.
+                </p>
+              </div>
+            </div>
+
+            <!-- 4 Draggable Hourly International Editing Cards ($5, $10, $15, $20 / hr) -->
+            <div id="intlEditingGrid" class="meta3d-stage grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Custom Hourly Rate ($5-$20/hr) & Hours Quick Builder -->
+            <div class="bg-[var(--content)] border border-sky-500/35 rounded-xl p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-extrabold text-sky-600 dark:text-sky-400">⚡ Custom International Hourly Editing Calculator</span>
+                <span id="intlCustomTotalPill" class="font-mono font-extrabold text-sm text-orange-500 tabular-nums">$100 (10 hrs × $10/hr)</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+                <label class="sm:col-span-5 block space-y-1">
+                  <span class="text-[11px] font-semibold flex justify-between"><span>Hourly Tier ($5 – $20)</span><span id="intlRateLabel" class="font-mono font-bold text-sky-600 dark:text-sky-400">$10 / hr</span></span>
+                  <input id="intlRateRange" type="range" min="5" max="20" step="1" value="10" class="w-full accent-sky-500 cursor-pointer" />
+                </label>
+                <label class="sm:col-span-3 block space-y-1">
+                  <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">Est. Hours</span>
+                  <input id="intlHoursInput" type="number" min="1" max="200" value="10" class="w-full text-xs font-bold tabular-nums bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
+                </label>
+                <div class="sm:col-span-4 pt-3.5 sm:pt-4">
+                  <button id="intlAddCustomBtn" type="button" class="w-full text-xs font-extrabold px-3 py-2 rounded-xl grad-blue text-white hover:opacity-90 cursor-pointer shadow-sm whitespace-nowrap">
+                    + Drop to 3D Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. SPINE Creative Studio Work Showcase (Draggable Production Reels / Packages) -->
           <section class="bg-[var(--card)] border-2 border-indigo-500/35 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">SPINE Media Showcase · Meta 3D</span>
-                <h3 class="text-base font-extrabold">Drag Directly From Our Studio Media Show to Cart</h3>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">SPINE Work Showcase</span>
+                <h3 class="text-base font-extrabold">Drag Directly From Our Studio Showcase to Cart</h3>
               </div>
-              <span class="text-xs text-[var(--muted-foreground)]">Pick a production look &amp; drop in 3D Cart</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Pick a production package &amp; drop in 3D Cart</span>
             </div>
 
             <div id="servicesMediaShowGrid" class="meta3d-stage grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -957,68 +1005,72 @@
             </div>
           </section>
 
-          <!-- 3. Clean & Clear Shooting / Event Details & Quotation Submission Form -->
+          <!-- 4. Clean & Clear Shooting / Event / Remote Editing Details & Quotation Submission Form -->
           <section class="bg-[var(--card)] border-2 border-emerald-500/35 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
             <div class="pb-2 border-b border-[var(--border)]">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Step 2 · Event &amp; Shooting Schedule</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Step 2 · Schedule &amp; Booking Details</span>
               <h3 class="text-base font-extrabold">Complete Project Details &amp; Submit Quotation</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Enter your shooting date, time, event date, venue, and Dhaka / Outside Dhaka selection. Manon Khan will confirm after manual review soon.</p>
+              <p class="text-xs text-[var(--muted-foreground)]">Enter your shooting/delivery date, time, venue (or Remote Worldwide for international editing), and submit. Manon Khan will confirm after manual review soon.</p>
             </div>
 
             <form id="quotationBookingForm" class="space-y-3.5">
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <label class="block space-y-1">
                   <span class="text-xs font-semibold text-[var(--muted-foreground)]">Your Name *</span>
-                  <input id="qClientName" type="text" required placeholder="e.g. Tariq Hasan" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+                  <input id="qClientName" type="text" required placeholder="e.g. Tariq Hasan / Alex Smith" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
                 </label>
                 <label class="block space-y-1">
                   <span class="text-xs font-semibold text-[var(--muted-foreground)]">Phone / WhatsApp *</span>
-                  <input id="qClientPhone" type="tel" required placeholder="+8801XXXXXXXXX" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+                  <input id="qClientPhone" type="tel" required placeholder="+880 / +1 / +44..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
                 </label>
                 <label class="block space-y-1">
-                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">Company / Brand</span>
-                  <input id="qClientCompany" type="text" placeholder="Optional" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">Company / Country</span>
+                  <input id="qClientCompany" type="text" placeholder="Optional (e.g. UK / USA / Brand)" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
                 </label>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <label class="block space-y-1">
-                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">📅 Shooting Date *</span>
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">📅 Shooting / Start Date *</span>
                   <input id="qShootDate" type="date" required class="w-full text-xs bg-[var(--content)] border border-orange-500/35 rounded-xl px-3 py-2" />
                 </label>
                 <label class="block space-y-1">
-                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">⏰ Shooting Time *</span>
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">⏰ Shooting / Kickoff Time *</span>
                   <input id="qShootTime" type="time" required value="10:00" class="w-full text-xs bg-[var(--content)] border border-orange-500/35 rounded-xl px-3 py-2" />
                 </label>
                 <label class="block space-y-1">
-                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">🎉 Event Date</span>
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">🎉 Event / Deadline Date</span>
                   <input id="qEventDate" type="date" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
                 </label>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                <label class="sm:col-span-7 block space-y-1">
-                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">📍 Venue / Shooting Address *</span>
-                  <input id="qVenue" type="text" required placeholder="e.g. Army Golf Club / Gulshan-2 / Bashundhara..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+                <label class="sm:col-span-6 block space-y-1">
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">📍 Venue / City / Remote Link *</span>
+                  <input id="qVenue" type="text" required placeholder="e.g. Army Golf Club / Gulshan-2 / Remote (London, UK)..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
                 </label>
-                <div class="sm:col-span-5 space-y-1">
+                <div class="sm:col-span-6 space-y-1">
                   <span class="text-xs font-semibold text-[var(--muted-foreground)] block">🗺️ Location Zone *</span>
-                  <div class="grid grid-cols-2 gap-1.5">
-                    <label class="flex items-center justify-center gap-1.5 text-xs font-bold px-2.5 py-2 rounded-xl border border-orange-500/45 bg-orange-500/10 cursor-pointer">
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <label class="flex items-center justify-center gap-1 text-[11px] font-bold px-2 py-2 rounded-xl border border-orange-500/45 bg-orange-500/10 cursor-pointer whitespace-nowrap">
                       <input type="radio" name="qLocationZone" value="Dhaka" checked class="accent-orange-500 cursor-pointer" />
                       <span>Dhaka</span>
                     </label>
-                    <label class="flex items-center justify-center gap-1.5 text-xs font-bold px-2.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+                    <label class="flex items-center justify-center gap-1 text-[11px] font-bold px-2 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] cursor-pointer whitespace-nowrap">
                       <input type="radio" name="qLocationZone" value="Outside Dhaka" class="accent-orange-500 cursor-pointer" />
-                      <span>Outside Dhaka</span>
+                      <span>Outside</span>
+                    </label>
+                    <label class="flex items-center justify-center gap-1 text-[11px] font-bold px-2 py-2 rounded-xl border border-sky-500/45 bg-sky-500/10 text-sky-700 dark:text-sky-300 cursor-pointer whitespace-nowrap">
+                      <input type="radio" name="qLocationZone" value="Remote Worldwide" class="accent-sky-500 cursor-pointer" />
+                      <span>🌍 Global</span>
                     </label>
                   </div>
                 </div>
               </div>
 
               <label class="block space-y-1">
-                <span class="text-xs font-semibold text-[var(--muted-foreground)]">Project Brief / Reference Notes</span>
-                <textarea id="qNotes" rows="2" placeholder="Tell us about your concept, duration, cameras needed, or special shots..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2"></textarea>
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">Project Brief / Raw Footage Link / Notes</span>
+                <textarea id="qNotes" rows="2" placeholder="Tell us about your concept, editing style, Google Drive link, duration, or cameras needed..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2"></textarea>
               </label>
 
               <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
@@ -1496,11 +1548,48 @@
         return `${String(mins).padStart(2, '0')}:${rem}`;
       }
 
-      // ==================== INDEXEDDB PERSISTENT MEDIA, UPDATES & VIDEO MARKERS ====================
+      // ==================== FIVERR-STYLE NOTIFICATION POP SOUND ====================
+      let notifSoundEnabled = true;
+      let notifAudioCtx = null;
+
+      function playFiverrPopSound() {
+        if (!notifSoundEnabled) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!notifAudioCtx) notifAudioCtx = new AC();
+          if (notifAudioCtx.state === 'suspended') notifAudioCtx.resume();
+          const now = notifAudioCtx.currentTime;
+
+          // Crisp Fiverr-style bright two-tone ascending pop chime (B5 -> E6)
+          const notes = [
+            { freq: 987.77, start: 0.00, dur: 0.14, peak: 0.22 },
+            { freq: 1318.51, start: 0.095, dur: 0.26, peak: 0.26 }
+          ];
+          notes.forEach(n => {
+            const osc = notifAudioCtx.createOscillator();
+            const gain = notifAudioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(n.freq * 0.92, now + n.start);
+            osc.frequency.exponentialRampToValueAtTime(n.freq, now + n.start + 0.025);
+            gain.gain.setValueAtTime(0.0001, now + n.start);
+            gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.014);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + n.start + n.dur);
+            osc.connect(gain);
+            gain.connect(notifAudioCtx.destination);
+            osc.start(now + n.start);
+            osc.stop(now + n.start + n.dur + 0.02);
+          });
+        } catch (e) { /* autoplay policy fallback */ }
+      }
+
+      // ==================== INDEXEDDB PERSISTENT MEDIA, UPDATES, MARKERS & BILLBOARD ADS ====================
       const MEDIA_DB_NAME = 'SPINE_CRM_MEDIA_DB';
       const MEDIA_STORE_NAME = 'client_media_v1';
       const UPDATES_STORE_NAME = 'studio_updates_v1';
       const MARKERS_STORE_NAME = 'video_markers_v1';
+      const BILLBOARD_STORE_NAME = 'billboard_ads_v1';
+      let billboardAdsEntries = [];
 
       let mediaChannel = null;
       try {
@@ -1512,7 +1601,7 @@
       function openMediaDB() {
         return new Promise((resolve, reject) => {
           if (typeof indexedDB === 'undefined') return reject(new Error('No IndexedDB'));
-          const req = indexedDB.open(MEDIA_DB_NAME, 2);
+          const req = indexedDB.open(MEDIA_DB_NAME, 3);
           req.onupgradeneeded = (e) => {
             const db = e.target.result;
             if (!db.objectStoreNames.contains(MEDIA_STORE_NAME)) {
@@ -1524,10 +1613,51 @@
             if (!db.objectStoreNames.contains(MARKERS_STORE_NAME)) {
               db.createObjectStore(MARKERS_STORE_NAME, { keyPath: 'id' });
             }
+            if (!db.objectStoreNames.contains(BILLBOARD_STORE_NAME)) {
+              db.createObjectStore(BILLBOARD_STORE_NAME, { keyPath: 'id' });
+            }
           };
           req.onsuccess = () => resolve(req.result);
           req.onerror = () => reject(req.error);
         });
+      }
+
+      async function saveBillboardAdToDB(ad) {
+        const hydrated = {
+          ...ad,
+          url: ad.url || (ad.blob ? URL.createObjectURL(ad.blob) : (ad.externalUrl || ''))
+        };
+        billboardAdsEntries = [hydrated, ...billboardAdsEntries.filter(a => a.id !== hydrated.id)];
+        try {
+          const db = await openMediaDB();
+          const tx = db.transaction(BILLBOARD_STORE_NAME, 'readwrite');
+          tx.objectStore(BILLBOARD_STORE_NAME).put({
+            id: ad.id,
+            title: ad.title,
+            tagline: ad.tagline || '',
+            badge: ad.badge || 'NOW SHOWING',
+            kind: ad.kind || 'video',
+            name: ad.name || '',
+            externalUrl: ad.externalUrl || '',
+            blob: ad.blob || null,
+            active: ad.active !== false,
+            createdAt: ad.createdAt || Date.now()
+          });
+          await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+        } catch (e) {}
+        broadcastMediaSync('BILLBOARD');
+        return hydrated;
+      }
+
+      async function deleteBillboardAdFromDB(adId) {
+        billboardAdsEntries = billboardAdsEntries.filter(a => a.id !== adId);
+        try {
+          const db = await openMediaDB();
+          const tx = db.transaction(BILLBOARD_STORE_NAME, 'readwrite');
+          tx.objectStore(BILLBOARD_STORE_NAME).delete(adId);
+          await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+        } catch (e) {}
+        broadcastMediaSync('BILLBOARD');
       }
 
       async function saveMediaEntryToDB(entry) {
@@ -1560,6 +1690,7 @@
         } catch (e) { /* memory fallback */ }
 
         broadcastMediaSync(entry.orderNo);
+        playFiverrPopSound();
         return hydrated;
       }
 
@@ -1643,6 +1774,7 @@
           await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
         } catch (e) {}
         broadcastMediaSync(marker.orderNo);
+        if (!marker.resolved) playFiverrPopSound();
         return marker;
       }
 
@@ -1662,16 +1794,20 @@
         let idbMarkers = [];
         try {
           const db = await openMediaDB();
-          const tx = db.transaction([MEDIA_STORE_NAME, UPDATES_STORE_NAME, MARKERS_STORE_NAME], 'readonly');
+          const storeList = [MEDIA_STORE_NAME, UPDATES_STORE_NAME, MARKERS_STORE_NAME];
+          if (db.objectStoreNames.contains(BILLBOARD_STORE_NAME)) storeList.push(BILLBOARD_STORE_NAME);
+          const tx = db.transaction(storeList, 'readonly');
           const getAll = (name) => new Promise((res, rej) => {
+            if (!db.objectStoreNames.contains(name)) return res([]);
             const req = tx.objectStore(name).getAll();
             req.onsuccess = () => res(req.result || []);
             req.onerror = () => rej(req.error);
           });
-          const [mediaRecs, updateRecs, markerRecs] = await Promise.all([
+          const [mediaRecs, updateRecs, markerRecs, bbRecs] = await Promise.all([
             getAll(MEDIA_STORE_NAME),
             getAll(UPDATES_STORE_NAME),
-            getAll(MARKERS_STORE_NAME)
+            getAll(MARKERS_STORE_NAME),
+            getAll(BILLBOARD_STORE_NAME)
           ]);
 
           mediaRecs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -1697,6 +1833,16 @@
                 ...f,
                 url: (prev && prev.files && prev.files[idx] && prev.files[idx].url) || (f.blob ? URL.createObjectURL(f.blob) : '')
               }))
+            };
+          });
+
+          bbRecs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          const prevBB = new Map(billboardAdsEntries.map(a => [a.id, a]));
+          billboardAdsEntries = bbRecs.map(rec => {
+            const prev = prevBB.get(rec.id);
+            return {
+              ...rec,
+              url: (prev && prev.url) || (rec.blob ? URL.createObjectURL(rec.blob) : (rec.externalUrl || ''))
             };
           });
 
@@ -3387,6 +3533,8 @@
         renderStudioMediaInbox();
         renderRevisionsFeed();
         if (typeof renderCrmQuotations === 'function') renderCrmQuotations();
+        if (typeof renderCrmBillboardManager === 'function') renderCrmBillboardManager();
+        if (typeof renderOrderPageBillboard === 'function') renderOrderPageBillboard();
         document.getElementById('notionMarkdownPreview').textContent = generateNotionMarkdown();
         document.getElementById('toggle24h').textContent = state.use24h ? '24H' : '12H';
       }
@@ -3966,58 +4114,65 @@
       if (copySrvBtn1) copySrvBtn1.addEventListener('click', copyServicesShareLink);
       if (copySrvBtn2) copySrvBtn2.addEventListener('click', copyServicesShareLink);
 
-      // ==================== CALM GRAMOPHONE WORK-PROGRESS MUSIC PLAYER (WEB AUDIO SYNTH + CUSTOM MP3) ====================
+      // ==================== CALM GRAMOPHONE PLAYER (MEDITATION · RELAXATION · BANGLA INSTRUMENTAL) ====================
       const GRAMO_TRACKS = [
         {
+          id: 'meditation-432hz',
+          title: '1. 🧘 432Hz Deep Meditation & Singing Bowl',
+          desc: 'Warm 432Hz meditation singing bowls & breathing harmonic waves for deep calm',
+          mode: 'meditation',
+          droneFreqs: [108.00, 216.00], // 432Hz harmonic root drone
+          tempoMs: 4200,
+          melody: [432.00, 324.00, 384.00, 512.00, 432.00, 288.00, 324.00, 432.00]
+        },
+        {
+          id: 'zen-ocean-calm',
+          title: '2. 🌊 Zen Breath — Peaceful Relaxation Meditation',
+          desc: 'Ultra-calm slow breathing meditation pad + soft glass chimes for zero stress',
+          mode: 'meditation',
+          droneFreqs: [130.81, 196.00],
+          tempoMs: 4800,
+          melody: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 261.63]
+        },
+        {
+          id: 'bangla-banshi-yaman',
+          title: '3. 🇧🇩 Bangla Banshi Flute & Tanpura (Raag Yaman)',
+          desc: 'Soothing Bengal bamboo flute (Banshi) phrases over a peaceful Sa-Pa tanpura drone',
+          mode: 'banshi',
+          droneFreqs: [130.81, 196.00],
+          tempoMs: 1150,
+          melody: [261.63, 293.66, 329.63, 369.99, 392.00, 369.99, 329.63, 293.66, 329.63, 392.00, 440.00, 493.88, 523.25, 493.88, 440.00, 392.00]
+        },
+        {
+          id: 'bangla-sitar-rabindra',
+          title: '4. 🎻 Bangla Sitar & Rabindra Calm (Raag Bhupali)',
+          desc: 'Warm plucked Sitar & Esraj pentatonic phrases inspired by calm Bengal evenings',
+          mode: 'sitar',
+          droneFreqs: [130.81, 196.00],
+          tempoMs: 880,
+          melody: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 392.00, 329.63, 293.66, 261.63, 329.63, 293.66, 261.63]
+        },
+        {
+          id: 'bangla-dotara-monsoon',
+          title: '5. 🌧️ Padma Monsoon — Bangla Dotara Folk Calm',
+          desc: 'Gentle Bengal river folk Dotara plucks in Raag Desh — pairs beautifully with Monsoon Rain',
+          mode: 'dotara',
+          droneFreqs: [146.83, 220.00],
+          tempoMs: 760,
+          melody: [293.66, 329.63, 392.00, 440.00, 523.25, 493.88, 440.00, 392.00, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 261.63, 293.66]
+        },
+        {
           id: 'lofi-vinyl',
-          title: '1. Late Night Edit — Warm Lo-Fi Vinyl',
-          desc: 'Soft Rhodes 7th chords + warm studio atmosphere for long editing sessions',
+          title: '6. 🎹 Late Night Edit — Warm Lo-Fi Vinyl',
+          desc: 'Soft Rhodes 7th chords + warm studio atmosphere for late-night editing sessions',
+          mode: 'chords',
           tempoMs: 3200,
           wave: 'sine',
           chords: [
-            [261.63, 329.63, 392.00, 493.88], // Cmaj7
-            [220.00, 261.63, 329.63, 392.00], // Am7
-            [174.61, 220.00, 261.63, 329.63], // Fmaj7
-            [196.00, 246.94, 293.66, 349.23]  // G7
-          ]
-        },
-        {
-          id: 'rain-piano',
-          title: '2. Warm Vinyl Rain & Calm Piano',
-          desc: 'Gentle minor-9th studio keys — peaceful & deeply relaxing while working',
-          tempoMs: 3600,
-          wave: 'triangle',
-          chords: [
-            [293.66, 349.23, 440.00, 523.25], // Dm7
-            [196.00, 246.94, 293.66, 392.00], // G6
-            [261.63, 329.63, 392.00, 493.88], // Cmaj7
-            [220.00, 261.63, 329.63, 440.00]  // Am
-          ]
-        },
-        {
-          id: 'color-ambient',
-          title: '3. Deep Color-Grade Ambient Drone',
-          desc: 'Floating low-pass cinematic warm pads for zero-distraction creative flow',
-          tempoMs: 4400,
-          wave: 'sine',
-          chords: [
-            [196.00, 293.66, 392.00, 493.88],
-            [164.81, 246.94, 329.63, 392.00],
-            [174.61, 261.63, 349.23, 440.00],
-            [146.83, 220.00, 293.66, 369.99]
-          ]
-        },
-        {
-          id: 'acoustic-breeze',
-          title: '4. Soft Studio Acoustic Breeze',
-          desc: 'Warm sunlit arpeggiated notes to keep your work progress calm & steady',
-          tempoMs: 2800,
-          wave: 'triangle',
-          chords: [
-            [246.94, 311.13, 369.99, 493.88],
-            [220.00, 277.18, 329.63, 440.00],
-            [185.00, 220.00, 277.18, 369.99],
-            [164.81, 246.94, 329.63, 415.30]
+            [261.63, 329.63, 392.00, 493.88],
+            [220.00, 261.63, 329.63, 392.00],
+            [174.61, 220.00, 261.63, 329.63],
+            [196.00, 246.94, 293.66, 349.23]
           ]
         }
       ];
@@ -4032,6 +4187,8 @@
       let gramoCrackleGain = null;
       let gramoRainNode = null;
       let gramoRainGain = null;
+      let gramoDroneOscs = [];
+      let gramoDroneGain = null;
       let gramoCustomAudioEl = null;
       let gramoCustomTrackName = '';
 
@@ -4045,7 +4202,7 @@
         gramoCtx = new AC();
         gramoMasterGain = gramoCtx.createGain();
         const vol = Number(document.getElementById('gramoVolume').value || 55) / 100;
-        gramoMasterGain.gain.value = vol * 0.45;
+        gramoMasterGain.gain.value = vol * 0.48;
         gramoMasterGain.connect(gramoCtx.destination);
 
         // Warm Vinyl Crackle Noise Buffer
@@ -4069,7 +4226,7 @@
         gramoCrackleGain.connect(gramoMasterGain);
         gramoCrackleNode.start();
 
-        // Soft Pink-ish Rain Buffer
+        // Soft Monsoon Rain Buffer
         const rainBuf = gramoCtx.createBuffer(1, bufLen, gramoCtx.sampleRate);
         const rData = rainBuf.getChannelData(0);
         let b0 = 0, b1 = 0, b2 = 0;
@@ -4094,6 +4251,34 @@
         gramoRainNode.start();
       }
 
+      function stopTanpuraDrone() {
+        gramoDroneOscs.forEach(o => { try { o.stop(); } catch (e) {} });
+        gramoDroneOscs = [];
+        if (gramoDroneGain) { try { gramoDroneGain.disconnect(); } catch (e) {} gramoDroneGain = null; }
+      }
+
+      function startTanpuraDrone(freqs) {
+        stopTanpuraDrone();
+        if (!gramoCtx || !freqs || !freqs.length) return;
+        gramoDroneGain = gramoCtx.createGain();
+        const filt = gramoCtx.createBiquadFilter();
+        filt.type = 'lowpass';
+        filt.frequency.value = 420;
+        gramoDroneGain.gain.setValueAtTime(0.0001, gramoCtx.currentTime);
+        gramoDroneGain.gain.linearRampToValueAtTime(0.09, gramoCtx.currentTime + 1.2);
+        filt.connect(gramoDroneGain);
+        gramoDroneGain.connect(gramoMasterGain);
+
+        freqs.forEach((f, idx) => {
+          const osc = gramoCtx.createOscillator();
+          osc.type = idx === 0 ? 'triangle' : 'sine';
+          osc.frequency.value = f;
+          osc.connect(filt);
+          osc.start();
+          gramoDroneOscs.push(osc);
+        });
+      }
+
       function syncGramoAmbience() {
         if (!gramoCtx || !gramoCrackleGain || !gramoRainGain) return;
         const crackleOn = gramoPlaying && document.getElementById('gramoCrackleToggle').checked;
@@ -4105,10 +4290,124 @@
       function playCalmChordStep() {
         if (!gramoPlaying || !gramoCtx || gramoCustomAudioEl) return;
         const track = GRAMO_TRACKS[gramoTrackIdx];
+        const now = gramoCtx.currentTime;
+
+        if (track.mode === 'meditation') {
+          // Deep 432Hz Tibetan Singing Bowl + warm breathing meditation pad
+          const freq = track.melody[gramoChordStep % track.melody.length];
+          gramoChordStep++;
+          const durSec = (track.tempoMs / 1000) * 1.45;
+
+          const partials = [
+            { mult: 1.0, peak: 0.13, decay: durSec },
+            { mult: 2.002, peak: 0.045, decay: durSec * 0.72 },
+            { mult: 0.5, peak: 0.08, decay: durSec * 1.05 }
+          ];
+          partials.forEach((p, idx) => {
+            const osc = gramoCtx.createOscillator();
+            const gain = gramoCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq * p.mult, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(p.peak, now + (idx === 0 ? 0.38 : 0.7));
+            gain.gain.exponentialRampToValueAtTime(0.0006, now + p.decay);
+            osc.connect(gain);
+            gain.connect(gramoMasterGain);
+            osc.start(now);
+            osc.stop(now + p.decay + 0.1);
+          });
+          return;
+        }
+
+        if (track.mode === 'banshi') {
+          // Expressive Bangla Bamboo Flute (Banshi) with soft vibrato & breathy glide
+          const freq = track.melody[gramoChordStep % track.melody.length];
+          const prevFreq = track.melody[(gramoChordStep - 1 + track.melody.length) % track.melody.length];
+          gramoChordStep++;
+          const durSec = (track.tempoMs / 1000) * 1.15;
+
+          const osc = gramoCtx.createOscillator();
+          const osc2 = gramoCtx.createOscillator();
+          const lfo = gramoCtx.createOscillator();
+          const lfoGain = gramoCtx.createGain();
+          const filter = gramoCtx.createBiquadFilter();
+          const gain = gramoCtx.createGain();
+
+          osc.type = 'sine';
+          osc2.type = 'triangle';
+          // Gentle meend (pitch slide) characteristic of Bangla banshi flute
+          osc.frequency.setValueAtTime(prevFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq, now + 0.14);
+          osc2.frequency.setValueAtTime(prevFreq * 2, now);
+          osc2.frequency.exponentialRampToValueAtTime(freq * 2, now + 0.14);
+
+          lfo.frequency.value = 4.6;
+          lfoGain.gain.value = 3.2;
+          lfo.connect(lfoGain);
+          lfoGain.connect(osc.frequency);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1150, now);
+
+          const osc2Gain = gramoCtx.createGain();
+          osc2Gain.gain.value = 0.14;
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.14, now + 0.24);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + durSec);
+
+          osc.connect(filter);
+          osc2.connect(osc2Gain);
+          osc2Gain.connect(filter);
+          filter.connect(gain);
+          gain.connect(gramoMasterGain);
+
+          osc.start(now); osc2.start(now); lfo.start(now);
+          osc.stop(now + durSec + 0.08); osc2.stop(now + durSec + 0.08); lfo.stop(now + durSec + 0.08);
+          return;
+        }
+
+        if (track.mode === 'sitar' || track.mode === 'dotara') {
+          // Plucked Bangla Sitar / Folk Dotara string resonance
+          const freq = track.melody[gramoChordStep % track.melody.length];
+          gramoChordStep++;
+          const durSec = (track.tempoMs / 1000) * 1.45;
+
+          const osc = gramoCtx.createOscillator();
+          const harm = gramoCtx.createOscillator();
+          const filter = gramoCtx.createBiquadFilter();
+          const gain = gramoCtx.createGain();
+
+          osc.type = track.mode === 'sitar' ? 'sawtooth' : 'triangle';
+          harm.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          harm.frequency.setValueAtTime(freq * 1.5, now);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(track.mode === 'sitar' ? 1900 : 1400, now);
+          filter.frequency.exponentialRampToValueAtTime(480, now + durSec);
+
+          const hGain = gramoCtx.createGain();
+          hGain.gain.value = 0.16;
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.13, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + durSec);
+
+          osc.connect(filter);
+          harm.connect(hGain);
+          hGain.connect(filter);
+          filter.connect(gain);
+          gain.connect(gramoMasterGain);
+
+          osc.start(now); harm.start(now);
+          osc.stop(now + durSec + 0.08); harm.stop(now + durSec + 0.08);
+          return;
+        }
+
+        // Default warm Rhodes Lo-Fi chords
         const chord = track.chords[gramoChordStep % track.chords.length];
         gramoChordStep++;
-
-        const now = gramoCtx.currentTime;
         const durSec = (track.tempoMs / 1000) * 1.18;
 
         chord.forEach((freq, i) => {
@@ -4116,8 +4415,7 @@
           const filter = gramoCtx.createBiquadFilter();
           const gain = gramoCtx.createGain();
 
-          osc.type = track.wave;
-          // Gentle analog vinyl warmth detune
+          osc.type = track.wave || 'sine';
           osc.frequency.setValueAtTime(freq * (1 + (Math.random() - 0.5) * 0.004), now);
           filter.type = 'lowpass';
           filter.frequency.setValueAtTime(780, now);
@@ -4150,9 +4448,9 @@
         const currentLabel = gramoCustomAudioEl ? `💿 Custom: ${gramoCustomTrackName}` : activeTrack.title;
 
         if (visEl) visEl.classList.toggle('gramo-playing', gramoPlaying);
-        if (playBtn) playBtn.textContent = gramoPlaying ? '⏸ Pause Gramophone' : '▶ Play Calm Music';
+        if (playBtn) playBtn.textContent = gramoPlaying ? '⏸ Pause Gramophone' : '▶ Play Bangla Calm';
         if (statusPill) {
-          statusPill.textContent = gramoPlaying ? '🎵 Spinning · Calm Focus ON' : '⏸ Paused';
+          statusPill.textContent = gramoPlaying ? '🎵 Spinning · Bangla Calm ON' : '⏸ Paused';
           statusPill.className = gramoPlaying
             ? 'text-xs font-bold px-3 py-1 rounded-full grad-orange text-white shadow-sm'
             : 'text-xs font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]';
@@ -4191,12 +4489,15 @@
         ensureGramoAudio();
         gramoPlaying = true;
         clearInterval(gramoChordTimer);
+        stopTanpuraDrone();
         if (gramoCustomAudioEl) {
           gramoCustomAudioEl.volume = Number(document.getElementById('gramoVolume').value || 55) / 100;
           gramoCustomAudioEl.play().catch(() => {});
         } else {
+          const track = GRAMO_TRACKS[gramoTrackIdx];
+          if (track.droneFreqs) startTanpuraDrone(track.droneFreqs);
           playCalmChordStep();
-          gramoChordTimer = setInterval(playCalmChordStep, GRAMO_TRACKS[gramoTrackIdx].tempoMs);
+          gramoChordTimer = setInterval(playCalmChordStep, track.tempoMs);
         }
         syncGramoAmbience();
         renderGramoUI();
@@ -4205,6 +4506,7 @@
       function stopGramophone() {
         gramoPlaying = false;
         clearInterval(gramoChordTimer);
+        stopTanpuraDrone();
         if (gramoCustomAudioEl) gramoCustomAudioEl.pause();
         syncGramoAmbience();
         renderGramoUI();
@@ -4239,7 +4541,7 @@
       document.getElementById('gramoVolume').addEventListener('input', (e) => {
         const v = Number(e.target.value);
         document.getElementById('gramoVolLabel').textContent = `${v}%`;
-        if (gramoMasterGain && gramoCtx) gramoMasterGain.gain.setTargetAtTime((v / 100) * 0.45, gramoCtx.currentTime, 0.05);
+        if (gramoMasterGain && gramoCtx) gramoMasterGain.gain.setTargetAtTime((v / 100) * 0.48, gramoCtx.currentTime, 0.05);
         if (gramoCustomAudioEl) gramoCustomAudioEl.volume = v / 100;
       });
       document.getElementById('gramoCrackleToggle').addEventListener('change', syncGramoAmbience);
@@ -4271,7 +4573,7 @@
       }
       renderGramoUI();
 
-      // ==================== NEW CLIENT SERVICES & META 3D MEDIA BUYING WEBSITE + 3D CART ====================
+      // ==================== NEW CLIENT ORDER, BILLBOARD ADS, SERVICES & HIRE CREATIVE CREW ====================
       const QUOTATIONS_LS_KEY = 'spine_crm_quotations_v1';
       const OUTSIDE_DHAKA_FEE = 8500;
       const CREATIVE_HEAD_WA = '8801741955718'; // +08801741955718
@@ -4286,6 +4588,22 @@
         { id: 'srv-testimonial',  icon: '🗣️', name: 'Client Testimonial',    unit: 'Video',   price: 18000, tag: 'Trust & PR',      grad: 'from-amber-500/15 to-orange-500/10 border-amber-500/40' },
         { id: 'srv-event',        icon: '✨', name: 'Event Coverage',        unit: 'Day',     price: 30000, tag: 'Multi-Cam Live',  grad: 'from-pink-500/15 to-rose-500/10 border-pink-500/40' },
         { id: 'srv-wedding',      icon: '💍', name: 'Wedding Film & Album',  unit: 'Package', price: 40000, tag: 'Signature Print', grad: 'from-teal-500/15 to-emerald-500/10 border-teal-500/40' }
+      ];
+
+      // 12 Specialized Creative Working Crew Roles (Draggable & Click-to-Hire into 3D Cart)
+      const CREATIVE_CREW_LIST = [
+        { id: 'crew-art-dir',    icon: '🎨', name: 'Art Director',       unit: 'Day',     price: 15000, tag: 'Visual Direction',  grad: 'from-purple-500/15 to-fuchsia-500/10 border-purple-500/40' },
+        { id: 'crew-cine',       icon: '🎬', name: 'Cine Crew',          unit: 'Day',     price: 18000, tag: 'DOP & Cinema Ops',  grad: 'from-indigo-500/15 to-sky-500/10 border-indigo-500/40' },
+        { id: 'crew-photo',      icon: '📸', name: 'Photographer',       unit: 'Day',     price: 12000, tag: 'Stills & Portraits', grad: 'from-sky-500/15 to-teal-500/10 border-sky-500/40' },
+        { id: 'crew-planner',    icon: '📋', name: 'Project Planner',    unit: 'Project', price: 14000, tag: 'Shoot & Schedule',  grad: 'from-emerald-500/15 to-teal-500/10 border-emerald-500/40' },
+        { id: 'crew-script',     icon: '✍️', name: 'Script Writer',      unit: 'Script',  price: 10000, tag: 'Story & Screenplay', grad: 'from-amber-500/15 to-orange-500/10 border-amber-500/40' },
+        { id: 'crew-copy',       icon: '📝', name: 'Copy Writer',        unit: 'Project', price: 8000,  tag: 'Ad & Brand Copy',   grad: 'from-orange-500/15 to-rose-500/10 border-orange-500/40' },
+        { id: 'crew-artist',     icon: '🖌️', name: 'Artist',             unit: 'Project', price: 11000, tag: 'Concept & Set Art', grad: 'from-pink-500/15 to-purple-500/10 border-pink-500/40' },
+        { id: 'crew-cartoonist', icon: '🎭', name: 'Cartoonist',         unit: 'Project', price: 10000, tag: 'Illustration & 2D', grad: 'from-rose-500/15 to-amber-500/10 border-rose-500/40' },
+        { id: 'crew-vfx',        icon: '✨', name: 'VFX Expert',         unit: 'Project', price: 22000, tag: 'CGI & Compositing', grad: 'from-violet-500/15 to-indigo-500/10 border-violet-500/40' },
+        { id: 'crew-shooting',   icon: '📹', name: 'Shooting Crew',      unit: 'Day',     price: 16000, tag: 'Field Prod Team',   grad: 'from-blue-500/15 to-cyan-500/10 border-blue-500/40' },
+        { id: 'crew-light',      icon: '💡', name: 'Light Crew',         unit: 'Day',     price: 11000, tag: 'Gaffer & Rigging',  grad: 'from-yellow-500/15 to-amber-500/10 border-yellow-500/40' },
+        { id: 'crew-ad',         icon: '📣', name: 'Assistant Director', unit: 'Day',     price: 12000, tag: 'On-Set AD Control', grad: 'from-teal-500/15 to-emerald-500/10 border-teal-500/40' }
       ];
 
       const STUDIO_MEDIA_SHOWCASE = [
@@ -4331,10 +4649,43 @@
         }
       ];
 
-      const ALL_CATALOG_ITEMS = [...STUDIO_SERVICES, ...STUDIO_MEDIA_SHOWCASE];
-      let cart3dItems = []; // { id, icon, name, unit, price, qty }
+      // International Remote Video Editing Services ($5 - $20 / Hour · Worldwide Clients)
+      const INTERNATIONAL_EDITING_SERVICES = [
+        { id: 'intl-edit-5',  icon: '✂️', name: 'Intl. Basic Cut & Social Reels',      unit: 'hr', price: 5,  currency: '$', tag: 'Reels / Shorts / Captions',   grad: 'from-sky-500/15 to-cyan-500/10 border-sky-500/40' },
+        { id: 'intl-edit-10', icon: '🎬', name: 'Intl. YouTube & Podcast Video Edit',  unit: 'hr', price: 10, currency: '$', tag: 'Pacing · B-Roll · Sound Mix', grad: 'from-blue-500/15 to-indigo-500/10 border-blue-500/40' },
+        { id: 'intl-edit-15', icon: '🎨', name: 'Intl. Pro Color Grade & Commercial',  unit: 'hr', price: 15, currency: '$', tag: 'DaVinci Cinema · Brand Ad',   grad: 'from-indigo-500/15 to-purple-500/10 border-indigo-500/40' },
+        { id: 'intl-edit-20', icon: '✨', name: 'Intl. Documentary / VFX / Cinema Cut', unit: 'hr', price: 20, currency: '$', tag: 'VFX · Motion · Priority',    grad: 'from-emerald-500/15 to-sky-500/10 border-emerald-500/40' }
+      ];
+
+      const ALL_CATALOG_ITEMS = [...STUDIO_SERVICES, ...CREATIVE_CREW_LIST, ...INTERNATIONAL_EDITING_SERVICES, ...STUDIO_MEDIA_SHOWCASE];
+      let cart3dItems = []; // { id, icon, name, unit, price, currency?, qty }
       let quotationEntries = [];
       let draftInvoiceNumber = 'SPN-QT-' + String(Math.floor(1000 + Math.random() * 9000));
+
+      function formatItemMoney(it, mult) {
+        const amt = (Number(it.price) || 0) * (mult !== undefined ? mult : 1);
+        if (it.currency === '$') return '$' + Math.round(amt).toLocaleString('en-US');
+        return formatMoney(amt);
+      }
+
+      function computeCartTotals(items, zone) {
+        let bdtSubtotal = 0;
+        let usdSubtotal = 0;
+        (items || []).forEach(it => {
+          const line = (Number(it.price) || 0) * (Number(it.qty) || 1);
+          if (it.currency === '$') usdSubtotal += line;
+          else bdtSubtotal += line;
+        });
+        const zoneFee = (zone === 'Outside Dhaka' && bdtSubtotal > 0) ? OUTSIDE_DHAKA_FEE : 0;
+        const bdtTotal = bdtSubtotal + zoneFee;
+        const subtotalLabel = (usdSubtotal > 0 && bdtSubtotal > 0)
+          ? `${formatMoney(bdtSubtotal)} + $${usdSubtotal.toLocaleString('en-US')}`
+          : (usdSubtotal > 0 ? `$${usdSubtotal.toLocaleString('en-US')} USD` : formatMoney(bdtSubtotal));
+        const grandLabel = (usdSubtotal > 0 && bdtTotal > 0)
+          ? `${formatMoney(bdtTotal)} + $${usdSubtotal.toLocaleString('en-US')}`
+          : (usdSubtotal > 0 ? `$${usdSubtotal.toLocaleString('en-US')} USD` : formatMoney(bdtTotal));
+        return { bdtSubtotal, usdSubtotal, zoneFee, bdtTotal, subtotalLabel, grandLabel };
+      }
 
       function loadQuotationsLS() {
         try {
@@ -4354,14 +4705,26 @@
         return checked ? checked.value : 'Dhaka';
       }
 
-      function addItemTo3DCart(itemId) {
-        const item = ALL_CATALOG_ITEMS.find(x => x.id === itemId);
-        if (!item) return;
-        const existing = cart3dItems.find(x => x.id === itemId);
+      function pushCustomItemTo3DCart(customItem, addQty) {
+        const qtyToAdd = Math.max(1, Number(addQty) || 1);
+        const existing = cart3dItems.find(x => x.id === customItem.id);
         if (existing) {
-          existing.qty += 1;
+          existing.qty += qtyToAdd;
         } else {
-          cart3dItems.push({ id: item.id, icon: item.icon, name: item.name, unit: item.unit, price: item.price, qty: 1 });
+          cart3dItems.push({
+            id: customItem.id,
+            icon: customItem.icon,
+            name: customItem.name,
+            unit: customItem.unit,
+            price: customItem.price,
+            currency: customItem.currency || '',
+            qty: qtyToAdd
+          });
+        }
+        // If only international USD items are in cart, auto-select Remote Worldwide
+        if (cart3dItems.length > 0 && cart3dItems.every(x => x.currency === '$')) {
+          const globalRadio = document.querySelector('input[name="qLocationZone"][value="Remote Worldwide"]');
+          if (globalRadio) globalRadio.checked = true;
         }
         render3DCartAndInvoice();
         const vessel = document.getElementById('cart3dDropzone');
@@ -4370,21 +4733,28 @@
           void vessel.offsetWidth;
           vessel.classList.add('cart3d-pop');
         }
-        showToast(`Dropped "${item.name}" into 3D Cart!`);
+        showToast(`Dropped "${customItem.name}" into 3D Cart!`);
+      }
+
+      function addItemTo3DCart(itemId) {
+        const item = ALL_CATALOG_ITEMS.find(x => x.id === itemId);
+        if (!item) return;
+        pushCustomItemTo3DCart(item, 1);
       }
 
       function buildCartSummaryText(qObj) {
-        const lines = (qObj.items || []).map((it, i) => `${i + 1}. ${it.name} x${it.qty} (${formatMoney(it.price * it.qty)})`).join('\n');
+        const lines = (qObj.items || []).map((it, i) => `${i + 1}. ${it.name} x${it.qty} ${it.unit} (${formatItemMoney(it, it.qty)})`).join('\n');
+        const totalStr = qObj.grandTotalLabel || formatMoney(qObj.grandTotal || 0);
         return [
           `Hello Manon Khan (SPINE Creative Studio),`,
           `New Quotation Request: #${qObj.quoteId}`,
           `Client: ${qObj.clientName}${qObj.company ? ' (' + qObj.company + ')' : ''} | Phone: ${qObj.phone}`,
-          `Services Dropped in Cart:`,
+          `Services / Editing / Crew in Cart:`,
           lines || 'Custom Inquiry',
-          `Shooting Date & Time: ${qObj.shootDate || 'TBD'} at ${qObj.shootTime || 'TBD'}`,
-          `Event Date: ${qObj.eventDate || 'N/A'}`,
-          `Venue: ${qObj.venue || 'TBD'} (${qObj.locationZone})`,
-          `Estimated Invoice Total: ${formatMoney(qObj.grandTotal)}`,
+          `Date & Time: ${qObj.shootDate || 'TBD'} at ${qObj.shootTime || 'TBD'}`,
+          `Event / Deadline Date: ${qObj.eventDate || 'N/A'}`,
+          `Venue / Location: ${qObj.venue || 'Remote'} (${qObj.locationZone})`,
+          `Estimated Invoice Total: ${totalStr}`,
           qObj.notes ? `Notes: ${qObj.notes}` : '',
           `Please confirm after manual review.`
         ].filter(Boolean).join('\n');
@@ -4392,6 +4762,8 @@
 
       function renderServicesCatalog() {
         const btnGrid = document.getElementById('servicesButtonGrid');
+        const crewGrid = document.getElementById('hireCrewGrid');
+        const intlGrid = document.getElementById('intlEditingGrid');
         const showGrid = document.getElementById('servicesMediaShowGrid');
         if (btnGrid) {
           btnGrid.innerHTML = STUDIO_SERVICES.map(s => `
@@ -4410,6 +4782,53 @@
               <div class="flex items-center justify-between text-[11px] pt-1.5 border-t border-[var(--border)]/60">
                 <span class="font-mono font-extrabold text-orange-600 dark:text-orange-400 tabular-nums">${formatMoney(s.price)}</span>
                 <span class="text-[var(--muted-foreground)]">/${escapeHtml(s.unit)}</span>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        if (crewGrid) {
+          crewGrid.innerHTML = CREATIVE_CREW_LIST.map(c => `
+            <div draggable="true" data-drag-service="${escapeHtml(c.id)}"
+                 class="meta3d-card relative rounded-xl border bg-gradient-to-br ${c.grad} p-3 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-1.5">
+                <span class="text-xl leading-none">${c.icon}</span>
+                <button type="button" data-add-cart="${escapeHtml(c.id)}" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg grad-purple text-white hover:opacity-90 cursor-pointer shrink-0 shadow-sm" title="Hire & Drop into 3D Cart">
+                  + Hire
+                </button>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold leading-tight">${escapeHtml(c.name)}</div>
+                <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${escapeHtml(c.tag)}</div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] pt-1.5 border-t border-[var(--border)]/60">
+                <span class="font-mono font-extrabold text-purple-600 dark:text-purple-400 tabular-nums">${formatMoney(c.price)}</span>
+                <span class="text-[var(--muted-foreground)]">/${escapeHtml(c.unit)}</span>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        if (intlGrid) {
+          intlGrid.innerHTML = INTERNATIONAL_EDITING_SERVICES.map(ed => `
+            <div draggable="true" data-drag-service="${escapeHtml(ed.id)}"
+                 class="meta3d-card relative rounded-xl border bg-gradient-to-br ${ed.grad} p-3 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-1.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xl leading-none">${ed.icon}</span>
+                  <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30">WORLDWIDE</span>
+                </div>
+                <button type="button" data-add-cart="${escapeHtml(ed.id)}" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg grad-blue text-white hover:opacity-90 cursor-pointer shrink-0 shadow-sm" title="Drop International Editing into 3D Cart">
+                  + Book
+                </button>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold leading-tight">${escapeHtml(ed.name)}</div>
+                <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${escapeHtml(ed.tag)}</div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] pt-1.5 border-t border-[var(--border)]/60">
+                <span class="font-mono font-extrabold text-sky-600 dark:text-sky-400 tabular-nums text-sm">$${ed.price} USD</span>
+                <span class="text-[var(--muted-foreground)] font-semibold">/ hour</span>
               </div>
             </div>
           `).join('');
@@ -4438,6 +4857,39 @@
         }
       }
 
+      // Wire up Custom International Hourly Calculator ($5 - $20 / hr)
+      function updateIntlCustomCalc() {
+        const rateEl = document.getElementById('intlRateRange');
+        const hrsEl = document.getElementById('intlHoursInput');
+        const rateLbl = document.getElementById('intlRateLabel');
+        const totPill = document.getElementById('intlCustomTotalPill');
+        if (!rateEl || !hrsEl) return;
+        const rate = Math.max(5, Math.min(20, Number(rateEl.value) || 10));
+        const hrs = Math.max(1, Math.min(200, Number(hrsEl.value) || 1));
+        if (rateLbl) rateLbl.textContent = `$${rate} / hr`;
+        if (totPill) totPill.textContent = `$${(rate * hrs).toLocaleString('en-US')} USD (${hrs} hr${hrs === 1 ? '' : 's'} × $${rate}/hr)`;
+      }
+      const intlRateRangeEl = document.getElementById('intlRateRange');
+      const intlHoursInputEl = document.getElementById('intlHoursInput');
+      const intlAddCustomBtnEl = document.getElementById('intlAddCustomBtn');
+      if (intlRateRangeEl) intlRateRangeEl.addEventListener('input', updateIntlCustomCalc);
+      if (intlHoursInputEl) intlHoursInputEl.addEventListener('input', updateIntlCustomCalc);
+      if (intlAddCustomBtnEl) {
+        intlAddCustomBtnEl.addEventListener('click', () => {
+          const rate = Math.max(5, Math.min(20, Number(intlRateRangeEl.value) || 10));
+          const hrs = Math.max(1, Math.min(200, Number(intlHoursInputEl.value) || 1));
+          pushCustomItemTo3DCart({
+            id: `intl-custom-${rate}`,
+            icon: '🌍',
+            name: `Intl. Remote Editing ($${rate}/hr Tier)`,
+            unit: 'hr',
+            price: rate,
+            currency: '$'
+          }, hrs);
+        });
+      }
+      updateIntlCustomCalc();
+
       function render3DCartAndInvoice() {
         const countBadge = document.getElementById('cart3dCountBadge');
         const emptyPrompt = document.getElementById('cart3dEmptyPrompt');
@@ -4450,10 +4902,8 @@
         const waBtn = document.getElementById('cartWhatsappQuickBtn');
 
         const totalQty = cart3dItems.reduce((s, it) => s + it.qty, 0);
-        const subtotal = cart3dItems.reduce((s, it) => s + (it.price * it.qty), 0);
         const zone = getSelectedLocationZone();
-        const zoneFee = (zone === 'Outside Dhaka' && cart3dItems.length > 0) ? OUTSIDE_DHAKA_FEE : 0;
-        const grandTotal = subtotal + zoneFee;
+        const totals = computeCartTotals(cart3dItems, zone);
 
         if (countBadge) countBadge.textContent = String(totalQty);
         if (invNoEl) invNoEl.textContent = `Draft #${draftInvoiceNumber} · ${new Date().toLocaleDateString()}`;
@@ -4461,31 +4911,35 @@
         if (emptyPrompt) emptyPrompt.classList.toggle('hidden', cart3dItems.length > 0);
         if (listEl) {
           listEl.innerHTML = cart3dItems.map(it => `
-            <div class="flex items-center justify-between gap-2 bg-[var(--content)] border border-orange-500/30 rounded-xl px-2.5 py-2 text-xs">
+            <div class="flex items-center justify-between gap-2 bg-[var(--content)] border ${it.currency === '$' ? 'border-sky-500/40' : 'border-orange-500/30'} rounded-xl px-2.5 py-2 text-xs">
               <div class="min-w-0 flex-1">
                 <div class="font-bold truncate">${it.icon} ${escapeHtml(it.name)}</div>
-                <div class="text-[11px] text-[var(--muted-foreground)] font-mono tabular-nums">${formatMoney(it.price)} / ${escapeHtml(it.unit)}</div>
+                <div class="text-[11px] text-[var(--muted-foreground)] font-mono tabular-nums">${formatItemMoney(it, 1)} / ${escapeHtml(it.unit)}</div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button type="button" data-cart-dec="${escapeHtml(it.id)}" class="w-6 h-6 rounded-lg border border-[var(--border)] bg-[var(--card)] font-bold cursor-pointer">−</button>
-                <span class="w-5 text-center font-bold tabular-nums">${it.qty}</span>
+                <span class="w-6 text-center font-bold tabular-nums">${it.qty}</span>
                 <button type="button" data-cart-inc="${escapeHtml(it.id)}" class="w-6 h-6 rounded-lg border border-[var(--border)] bg-[var(--card)] font-bold cursor-pointer">+</button>
-                <span class="font-mono font-bold text-orange-500 w-16 text-right tabular-nums">${formatMoney(it.price * it.qty)}</span>
+                <span class="font-mono font-bold ${it.currency === '$' ? 'text-sky-600 dark:text-sky-400' : 'text-orange-500'} w-16 text-right tabular-nums">${formatItemMoney(it, it.qty)}</span>
                 <button type="button" data-cart-rm="${escapeHtml(it.id)}" class="text-rose-500 font-bold px-1 cursor-pointer">✕</button>
               </div>
             </div>
           `).join('');
         }
 
-        if (subEl) subEl.textContent = formatMoney(subtotal);
-        if (zoneLblEl) zoneLblEl.textContent = zone === 'Outside Dhaka' ? 'Outside Dhaka Logistics' : 'Location: Inside Dhaka';
+        if (subEl) subEl.textContent = totals.subtotalLabel;
+        if (zoneLblEl) {
+          zoneLblEl.textContent = zone === 'Remote Worldwide'
+            ? '🌍 Remote Worldwide (Online Delivery)'
+            : (zone === 'Outside Dhaka' ? 'Outside Dhaka Logistics' : 'Location: Inside Dhaka');
+        }
         if (zoneCostEl) {
-          zoneCostEl.textContent = zoneFee > 0 ? `+${formatMoney(zoneFee)}` : 'Included';
-          zoneCostEl.className = zoneFee > 0
+          zoneCostEl.textContent = totals.zoneFee > 0 ? `+${formatMoney(totals.zoneFee)}` : (zone === 'Remote Worldwide' ? '$0 Online' : 'Included');
+          zoneCostEl.className = totals.zoneFee > 0
             ? 'font-bold tabular-nums text-amber-600 dark:text-amber-400'
             : 'font-bold tabular-nums text-emerald-600 dark:text-emerald-400';
         }
-        if (totalEl) totalEl.textContent = formatMoney(grandTotal);
+        if (totalEl) totalEl.textContent = totals.grandLabel;
 
         if (waBtn) {
           const quickMsg = buildCartSummaryText({
@@ -4499,7 +4953,8 @@
             eventDate: (document.getElementById('qEventDate') && document.getElementById('qEventDate').value) || '',
             venue: (document.getElementById('qVenue') && document.getElementById('qVenue').value.trim()) || '',
             locationZone: zone,
-            grandTotal,
+            grandTotal: totals.bdtTotal || totals.usdSubtotal,
+            grandTotalLabel: totals.grandLabel,
             notes: (document.getElementById('qNotes') && document.getElementById('qNotes').value.trim()) || ''
           });
           waBtn.href = `https://wa.me/${CREATIVE_HEAD_WA}?text=${encodeURIComponent(quickMsg)}`;
@@ -4578,13 +5033,14 @@
         const win = window.open('', '_blank', 'width=800,height=900');
         if (!win) { window.print(); return; }
         const logoSrc = (document.getElementById('spineLogoImg') && document.getElementById('spineLogoImg').src) || '';
+        const totals = computeCartTotals(qObj.items || [], qObj.locationZone || 'Dhaka');
         const rowsHtml = (qObj.items || []).map((it, idx) => `
           <tr>
             <td style="padding:8px;border-bottom:1px solid #fed7aa;">${idx + 1}</td>
             <td style="padding:8px;border-bottom:1px solid #fed7aa;font-weight:700;">${escapeHtml(it.name)}</td>
             <td style="padding:8px;border-bottom:1px solid #fed7aa;text-align:center;">${it.qty} ${escapeHtml(it.unit)}</td>
-            <td style="padding:8px;border-bottom:1px solid #fed7aa;text-align:right;">${formatMoney(it.price)}</td>
-            <td style="padding:8px;border-bottom:1px solid #fed7aa;text-align:right;font-weight:700;">${formatMoney(it.price * it.qty)}</td>
+            <td style="padding:8px;border-bottom:1px solid #fed7aa;text-align:right;">${formatItemMoney(it, 1)}</td>
+            <td style="padding:8px;border-bottom:1px solid #fed7aa;text-align:right;font-weight:700;">${formatItemMoney(it, it.qty)}</td>
           </tr>
         `).join('');
         win.document.write(`
@@ -4604,14 +5060,14 @@
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;font-size:13px;background:#fff4eb;padding:12px;border-radius:10px;">
-            <div><strong>Client:</strong> ${escapeHtml(qObj.clientName || 'Draft Client')}<br/><strong>Phone:</strong> ${escapeHtml(qObj.phone || '—')}<br/><strong>Company:</strong> ${escapeHtml(qObj.company || '—')}</div>
-            <div><strong>Shooting:</strong> ${escapeHtml(qObj.shootDate || 'TBD')} · ${escapeHtml(qObj.shootTime || 'TBD')}<br/><strong>Event Date:</strong> ${escapeHtml(qObj.eventDate || '—')}<br/><strong>Venue:</strong> ${escapeHtml(qObj.venue || 'TBD')} (${escapeHtml(qObj.locationZone || 'Dhaka')})</div>
+            <div><strong>Client:</strong> ${escapeHtml(qObj.clientName || 'Draft Client')}<br/><strong>Phone:</strong> ${escapeHtml(qObj.phone || '—')}<br/><strong>Company/Country:</strong> ${escapeHtml(qObj.company || '—')}</div>
+            <div><strong>Start / Shoot:</strong> ${escapeHtml(qObj.shootDate || 'TBD')} · ${escapeHtml(qObj.shootTime || 'TBD')}<br/><strong>Event / Deadline:</strong> ${escapeHtml(qObj.eventDate || '—')}<br/><strong>Location:</strong> ${escapeHtml(qObj.venue || 'Remote')} (${escapeHtml(qObj.locationZone || 'Dhaka')})</div>
           </div>
-          <table><thead><tr><th>#</th><th>Creative Service</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Total</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="5" style="padding:12px;text-align:center;">No items selected</td></tr>'}</tbody></table>
+          <table><thead><tr><th>#</th><th>Creative Service / Editing</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Total</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="5" style="padding:12px;text-align:center;">No items selected</td></tr>'}</tbody></table>
           <div style="text-align:right;font-size:14px;line-height:1.8;">
-            <div>Subtotal: <strong>${formatMoney(qObj.subtotal || 0)}</strong></div>
-            <div>Location (${escapeHtml(qObj.locationZone || 'Dhaka')}): <strong>${qObj.zoneFee > 0 ? '+' + formatMoney(qObj.zoneFee) : 'Included'}</strong></div>
-            <div style="font-size:18px;color:#ea580c;font-weight:800;margin-top:4px;">Estimated Total: ${formatMoney(qObj.grandTotal || 0)}</div>
+            <div>Subtotal: <strong>${totals.subtotalLabel}</strong></div>
+            <div>Location (${escapeHtml(qObj.locationZone || 'Dhaka')}): <strong>${totals.zoneFee > 0 ? '+' + formatMoney(totals.zoneFee) : (qObj.locationZone === 'Remote Worldwide' ? '$0 Online' : 'Included')}</strong></div>
+            <div style="font-size:18px;color:#ea580c;font-weight:800;margin-top:4px;">Estimated Total: ${totals.grandLabel}</div>
           </div>
           <div style="margin-top:20px;padding-top:12px;border-top:1px solid #fed7aa;font-size:12px;color:#57534e;">
             <strong>Contact Creative Head:</strong> Manon Khan · WhatsApp: +08801741955718<br/>
@@ -4625,9 +5081,8 @@
       const printInvBtn = document.getElementById('printInvoiceBtn');
       if (printInvBtn) {
         printInvBtn.addEventListener('click', () => {
-          const subtotal = cart3dItems.reduce((s, it) => s + (it.price * it.qty), 0);
           const zone = getSelectedLocationZone();
-          const zoneFee = (zone === 'Outside Dhaka' && cart3dItems.length > 0) ? OUTSIDE_DHAKA_FEE : 0;
+          const totals = computeCartTotals(cart3dItems, zone);
           openPrintableInvoice({
             quoteId: draftInvoiceNumber,
             clientName: document.getElementById('qClientName').value.trim() || 'Prospective Client',
@@ -4639,9 +5094,10 @@
             venue: document.getElementById('qVenue').value.trim(),
             locationZone: zone,
             items: cart3dItems,
-            subtotal,
-            zoneFee,
-            grandTotal: subtotal + zoneFee,
+            subtotal: totals.bdtSubtotal || totals.usdSubtotal,
+            zoneFee: totals.zoneFee,
+            grandTotal: totals.bdtTotal || totals.usdSubtotal,
+            grandTotalLabel: totals.grandLabel,
             submittedAt: new Date().toLocaleString()
           });
         });
@@ -4657,10 +5113,8 @@
             if (cartBox) cartBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
           }
-          const subtotal = cart3dItems.reduce((s, it) => s + (it.price * it.qty), 0);
           const zone = getSelectedLocationZone();
-          const zoneFee = zone === 'Outside Dhaka' ? OUTSIDE_DHAKA_FEE : 0;
-          const grandTotal = subtotal + zoneFee;
+          const totals = computeCartTotals(cart3dItems, zone);
 
           const quoteObj = {
             id: 'qt-' + Date.now(),
@@ -4675,9 +5129,10 @@
             locationZone: zone,
             notes: document.getElementById('qNotes').value.trim(),
             items: JSON.parse(JSON.stringify(cart3dItems)),
-            subtotal,
-            zoneFee,
-            grandTotal,
+            subtotal: totals.bdtSubtotal || totals.usdSubtotal,
+            zoneFee: totals.zoneFee,
+            grandTotal: totals.bdtTotal || totals.usdSubtotal,
+            grandTotalLabel: totals.grandLabel,
             status: 'Pending Manual Review',
             submittedAt: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
             createdAt: Date.now()
@@ -4686,6 +5141,7 @@
           quotationEntries.unshift(quoteObj);
           saveQuotationsLS();
           renderCrmQuotations();
+          playFiverrPopSound();
 
           const waText = buildCartSummaryText(quoteObj);
           const waHref = `https://wa.me/${CREATIVE_HEAD_WA}?text=${encodeURIComponent(waText)}`;
@@ -4699,7 +5155,7 @@
               </div>
               <div class="text-sm font-extrabold">Thank you, ${escapeHtml(quoteObj.clientName)}! Your quotation message has been sent to SPINE Studio CRM.</div>
               <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                <strong>Manon Khan (Creative Head)</strong> will review your shooting schedule (<strong>${escapeHtml(quoteObj.shootDate)} at ${escapeHtml(quoteObj.shootTime)}</strong> · ${escapeHtml(quoteObj.venue)}, <strong>${escapeHtml(quoteObj.locationZone)}</strong>) and confirm manually soon. Estimated Invoice Total: <strong class="text-orange-500">${formatMoney(quoteObj.grandTotal)}</strong>.
+                <strong>Manon Khan (Creative Head)</strong> will review your booking (<strong>${escapeHtml(quoteObj.shootDate)} at ${escapeHtml(quoteObj.shootTime)}</strong> · ${escapeHtml(quoteObj.venue)}, <strong>${escapeHtml(quoteObj.locationZone)}</strong>) and confirm manually soon. Estimated Invoice Total: <strong class="text-orange-500">${escapeHtml(quoteObj.grandTotalLabel)}</strong>.
               </p>
               <div class="flex flex-wrap items-center gap-2 pt-1">
                 <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-4 py-2 rounded-xl grad-green text-white hover:opacity-90 shadow-sm">
@@ -4746,7 +5202,7 @@
           listEl.innerHTML = `
             <div class="bg-[var(--content)] border border-dashed border-amber-500/35 rounded-xl p-4 text-center space-y-1">
               <div class="text-xs font-bold text-amber-600 dark:text-amber-400">No new client quotations yet</div>
-              <p class="text-xs text-[var(--muted-foreground)]">When a new client drops services into the <strong>3D Cart</strong> on your <strong>Services &amp; 3D Order Studio</strong> page and submits their shooting date &amp; venue, their quotation &amp; invoice will appear right here for your manual review!</p>
+              <p class="text-xs text-[var(--muted-foreground)]">When a new client drops services, crew, or International ($5-$20/hr) editing into the <strong>3D Cart</strong> and submits their booking, their quotation &amp; invoice will appear right here for your manual review!</p>
             </div>
           `;
           return;
@@ -4754,11 +5210,12 @@
 
         listEl.innerHTML = quotationEntries.map(q => {
           const isConfirmed = q.status === 'Confirmed';
+          const qTotalDisplay = q.grandTotalLabel || formatMoney(q.grandTotal || 0);
           const itemsTags = (q.items || []).map(it =>
-            `<span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-[var(--card)] border border-orange-500/30">${it.icon || '🎬'} ${escapeHtml(it.name)} ×${it.qty}</span>`
+            `<span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-[var(--card)] border ${it.currency === '$' ? 'border-sky-500/40 text-sky-600 dark:text-sky-400' : 'border-orange-500/30'}">${it.icon || '🎬'} ${escapeHtml(it.name)} ×${it.qty}${it.unit === 'hr' ? 'h' : ''}</span>`
           ).join('');
           const cleanClientWa = String(q.phone || '').replace(/[^\d]/g, '');
-          const replyMsg = encodeURIComponent(`Hello ${q.clientName}, this is Manon Khan (Creative Head, SPINE Creative Studio). We reviewed your quotation #${q.quoteId} (${formatMoney(q.grandTotal)}) for ${q.shootDate} at ${q.venue}. Let's confirm your booking!`);
+          const replyMsg = encodeURIComponent(`Hello ${q.clientName}, this is Manon Khan (Creative Head, SPINE Creative Studio). We reviewed your quotation #${q.quoteId} (${qTotalDisplay}) for ${q.shootDate} (${q.venue}). Let's confirm your booking!`);
           return `
             <div class="bg-[var(--content)] border ${isConfirmed ? 'border-emerald-500/40' : 'border-amber-500/45'} rounded-xl p-3.5 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -4770,7 +5227,7 @@
                   <span class="px-2 py-0.5 rounded-full font-bold ${isConfirmed ? 'grad-green text-white' : 'bg-amber-500 text-white'}">${escapeHtml(q.status)}</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="font-mono font-extrabold text-orange-500 text-sm">${formatMoney(q.grandTotal)}</span>
+                  <span class="font-mono font-extrabold text-orange-500 text-sm">${escapeHtml(qTotalDisplay)}</span>
                   <span class="text-[var(--muted-foreground)]">${escapeHtml(q.submittedAt || '')}</span>
                 </div>
               </div>
@@ -4863,16 +5320,321 @@
         });
       }
 
+      // ==================== CRM -> ORDER PAGE MEDIA BILLBOARD ADS ENGINE (SAVED PERMANENTLY) ====================
+      let bbStagedFile = null;
+      let bbCurrentIndex = 0;
+      let bbMuted = true;
+      let bbRotateTimer = null;
+
+      function renderCrmBillboardManager() {
+        const listEl = document.getElementById('crmBillboardList');
+        const badgeEl = document.getElementById('crmBillboardCountBadge');
+        const activeAds = billboardAdsEntries.filter(a => a.active !== false);
+        if (badgeEl) badgeEl.textContent = `${activeAds.length} live · ${billboardAdsEntries.length} saved`;
+        if (!listEl) return;
+
+        if (billboardAdsEntries.length === 0) {
+          listEl.innerHTML = `
+            <div class="col-span-full bg-[var(--content)] border border-dashed border-rose-500/35 rounded-xl p-4 text-center text-xs text-[var(--muted-foreground)]">
+              No custom video/banner ads uploaded yet — the Order Page is currently showing the default SPINE Creative Studio promo billboard. Upload your showreel video or banner ad above to play it permanently at the top of the Order Page!
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = billboardAdsEntries.map(ad => {
+          const isActive = ad.active !== false;
+          const mediaPreview = ad.kind === 'video' && ad.url
+            ? `<video src="${ad.url}" controls muted playsinline class="w-full h-36 object-cover rounded-lg bg-black border border-[var(--border)]"></video>`
+            : (ad.url ? `<img src="${ad.url}" alt="${escapeHtml(ad.title)}" class="w-full h-36 object-cover rounded-lg border border-[var(--border)]" />` : '');
+          return `
+            <div class="bg-[var(--content)] border ${isActive ? 'border-rose-500/45' : 'border-[var(--border)] opacity-70'} rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isActive ? 'grad-rose text-white' : 'bg-stone-500 text-white'}">${escapeHtml(ad.badge || 'NOW SHOWING')}</span>
+                  <span class="font-bold truncate">${escapeHtml(ad.title)}</span>
+                </div>
+                <span class="text-[11px] font-bold ${isActive ? 'text-emerald-500' : 'text-[var(--muted-foreground)]'} shrink-0">${isActive ? '● LIVE' : 'Paused'}</span>
+              </div>
+              ${mediaPreview}
+              ${ad.tagline ? `<div class="text-[11px] text-[var(--muted-foreground)] truncate">${escapeHtml(ad.tagline)}</div>` : ''}
+              <div class="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border)] text-xs">
+                <button type="button" data-bb-toggle="${escapeHtml(ad.id)}" class="font-bold text-indigo-500 hover:underline cursor-pointer">
+                  ${isActive ? 'Pause Ad' : 'Resume Live'}
+                </button>
+                <button type="button" data-bb-del="${escapeHtml(ad.id)}" class="font-bold text-rose-500 hover:underline cursor-pointer">Delete Ad</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderOrderPageBillboard() {
+        const screenEl = document.getElementById('orderPageBillboardScreen');
+        if (!screenEl) return;
+        clearInterval(bbRotateTimer);
+
+        const activeAds = billboardAdsEntries.filter(a => a.active !== false && a.url);
+        if (activeAds.length === 0) {
+          // Sleek default Cinema Billboard when no custom video/image ad is uploaded yet
+          screenEl.innerHTML = `
+            <div class="relative bg-gradient-to-br from-stone-950 via-orange-950/90 to-indigo-950 p-5 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/15">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold grad-rose text-white">
+                    <span class="w-2 h-2 rounded-full bg-white pulse-dot"></span>
+                    LIVE WORK SHOWCASE BILLBOARD
+                  </span>
+                  <span class="text-xs font-semibold text-orange-200">SPINE Creative Studio · Cinema · Documentary · Commercials</span>
+                </div>
+                <span class="text-[11px] font-mono text-orange-300/90">Upload video/banner ads in CRM → Runs here always</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                <div class="md:col-span-8 space-y-2">
+                  <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">Cinematic Video Production, Documentary, Real Estate PR &amp; Full Creative Crew</h2>
+                  <p class="text-xs sm:text-sm text-orange-100/85 leading-relaxed">
+                    From 4K corporate documentaries and drone real estate films to dedicated Art Directors, Cine Crews &amp; VFX Experts — drop what you need into the 3D Cart below for an instant quotation invoice.
+                  </p>
+                </div>
+                <div class="md:col-span-4 flex flex-col gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-xl p-3.5">
+                  <div class="text-xs font-extrabold text-orange-300 uppercase">SPINE Showreel Highlights</div>
+                  <div class="text-xs text-white/90">🎬 4K Documentary · 🏢 Real Estate Drone · 📷 Cinema Camera Rental · 👥 12 Creative Crew Roles</div>
+                  <button type="button" data-bb-quick-drop="show-doc-4k" class="text-xs font-extrabold px-3 py-2 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer shadow-sm mt-1">
+                    + Drop Featured 4K Reel Pack to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (bbCurrentIndex >= activeAds.length) bbCurrentIndex = 0;
+        const ad = activeAds[bbCurrentIndex];
+
+        screenEl.innerHTML = `
+          <div class="relative w-full bg-black">
+            <!-- Top Billboard Live Strip -->
+            <div class="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold grad-rose text-white shadow">
+                  <span class="w-2 h-2 rounded-full bg-white pulse-dot"></span>
+                  ${escapeHtml(ad.badge || 'NOW SHOWING')}
+                </span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-black/70 text-orange-300 border border-orange-500/40">
+                  SPINE Studio Billboard (${bbCurrentIndex + 1}/${activeAds.length})
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5 pointer-events-auto">
+                ${ad.kind === 'video' ? `
+                  <button type="button" id="bbMuteToggleBtn" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-black/75 text-white border border-white/25 hover:bg-orange-600 cursor-pointer">
+                    ${bbMuted ? '🔇 Unmute Ad' : '🔊 Sound ON'}
+                  </button>
+                ` : ''}
+                ${activeAds.length > 1 ? `
+                  <button type="button" id="bbPrevSlideBtn" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-black/75 text-white border border-white/25 hover:bg-orange-600 cursor-pointer">◀</button>
+                  <button type="button" id="bbNextSlideBtn" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-black/75 text-white border border-white/25 hover:bg-orange-600 cursor-pointer">▶</button>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Main Media Ad Stage (Video Auto-Play Loop OR Full Banner Image) -->
+            ${ad.kind === 'video' ? `
+              <video id="bbActiveVideo" src="${ad.url}" autoplay ${bbMuted ? 'muted' : ''} loop playsinline class="w-full h-[240px] sm:h-[320px] md:h-[360px] object-cover block bg-black"></video>
+            ` : `
+              <img src="${ad.url}" alt="${escapeHtml(ad.title)}" class="w-full h-[240px] sm:h-[320px] md:h-[360px] object-cover block bg-black" />
+            `}
+
+            <!-- Bottom Billboard Headline Overlay -->
+            <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-4 sm:p-5 flex flex-wrap items-end justify-between gap-3">
+              <div class="space-y-1 max-w-2xl">
+                <h2 class="text-base sm:text-xl font-extrabold text-white leading-tight">${escapeHtml(ad.title)}</h2>
+                ${ad.tagline ? `<p class="text-xs sm:text-sm text-orange-100/90">${escapeHtml(ad.tagline)}</p>` : ''}
+              </div>
+              ${activeAds.length > 1 ? `
+                <div class="flex items-center gap-1.5">
+                  ${activeAds.map((_, i) => `
+                    <button type="button" data-bb-dot="${i}" class="h-2 rounded-full transition-all cursor-pointer ${i === bbCurrentIndex ? 'w-6 bg-orange-500' : 'w-2 bg-white/45 hover:bg-white'}"></button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+
+        const muteBtn = document.getElementById('bbMuteToggleBtn');
+        if (muteBtn) {
+          muteBtn.addEventListener('click', () => {
+            bbMuted = !bbMuted;
+            const v = document.getElementById('bbActiveVideo');
+            if (v) v.muted = bbMuted;
+            muteBtn.textContent = bbMuted ? '🔇 Unmute Ad' : '🔊 Sound ON';
+          });
+        }
+        const prevBtn = document.getElementById('bbPrevSlideBtn');
+        const nextBtn = document.getElementById('bbNextSlideBtn');
+        if (prevBtn) prevBtn.addEventListener('click', () => { bbCurrentIndex = (bbCurrentIndex - 1 + activeAds.length) % activeAds.length; renderOrderPageBillboard(); });
+        if (nextBtn) nextBtn.addEventListener('click', () => { bbCurrentIndex = (bbCurrentIndex + 1) % activeAds.length; renderOrderPageBillboard(); });
+
+        screenEl.querySelectorAll('[data-bb-dot]').forEach(dot => {
+          dot.addEventListener('click', () => { bbCurrentIndex = Number(dot.dataset.bbDot); renderOrderPageBillboard(); });
+        });
+
+        // Auto-rotate banner image ads every 7 seconds when multiple ads are live
+        if (activeAds.length > 1 && ad.kind !== 'video') {
+          bbRotateTimer = setInterval(() => {
+            bbCurrentIndex = (bbCurrentIndex + 1) % activeAds.length;
+            renderOrderPageBillboard();
+          }, 7000);
+        }
+      }
+
+      // Billboard Screen Quick Drop button (on default banner)
+      const bbScreenEl = document.getElementById('orderPageBillboardScreen');
+      if (bbScreenEl) {
+        bbScreenEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-bb-quick-drop]');
+          if (btn) addItemTo3DCart(btn.dataset.bbQuickDrop);
+        });
+      }
+
+      // CRM Billboard Ads Form + Drag & Drop Uploader
+      const bbDropEl = document.getElementById('bbAdDropzone');
+      const bbFileIn = document.getElementById('bbAdFileInput');
+      const bbFileLbl = document.getElementById('bbAdFileLabel');
+
+      function setStagedBillboardFile(file) {
+        if (!file) return;
+        const kind = (file.type || '').startsWith('video/') || /\.(mp4|mov|webm|mkv|m4v)$/i.test(file.name) ? 'video' : 'image';
+        bbStagedFile = { file, kind, name: file.name };
+        if (bbFileLbl) bbFileLbl.textContent = `Ready to publish (${kind.toUpperCase()}): ${file.name} (${formatFileSize(file.size)})`;
+      }
+
+      if (bbDropEl && bbFileIn) {
+        bbDropEl.addEventListener('click', () => bbFileIn.click());
+        bbFileIn.addEventListener('change', (e) => { if (e.target.files[0]) setStagedBillboardFile(e.target.files[0]); e.target.value = ''; });
+        bbDropEl.addEventListener('dragover', (e) => { e.preventDefault(); bbDropEl.classList.add('dropzone-active'); });
+        bbDropEl.addEventListener('dragleave', () => bbDropEl.classList.remove('dropzone-active'));
+        bbDropEl.addEventListener('drop', (e) => {
+          e.preventDefault();
+          bbDropEl.classList.remove('dropzone-active');
+          if (e.dataTransfer && e.dataTransfer.files[0]) setStagedBillboardFile(e.dataTransfer.files[0]);
+        });
+      }
+
+      const bbFormEl = document.getElementById('crmBillboardForm');
+      if (bbFormEl) {
+        bbFormEl.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const title = document.getElementById('bbAdTitle').value.trim();
+          const tagline = document.getElementById('bbAdTagline').value.trim();
+          const badge = document.getElementById('bbAdBadge').value;
+          const extUrl = document.getElementById('bbAdUrlInput').value.trim();
+
+          if (!bbStagedFile && !extUrl) {
+            showToast('Please drag & drop a Video/Banner Image or paste a URL first!');
+            return;
+          }
+
+          const inferredKind = bbStagedFile
+            ? bbStagedFile.kind
+            : (/\.(mp4|mov|webm|m4v)(\?|$)/i.test(extUrl) ? 'video' : 'image');
+
+          const adEntry = {
+            id: 'bb-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+            title,
+            tagline,
+            badge,
+            kind: inferredKind,
+            name: bbStagedFile ? bbStagedFile.name : title,
+            blob: bbStagedFile ? bbStagedFile.file : null,
+            externalUrl: extUrl,
+            active: true,
+            createdAt: Date.now()
+          };
+
+          await saveBillboardAdToDB(adEntry);
+          bbStagedFile = null;
+          bbCurrentIndex = 0;
+          bbFormEl.reset();
+          if (bbFileLbl) bbFileLbl.textContent = 'Saved permanently to your Order Page Top Billboard — plays automatically for every client!';
+          renderCrmBillboardManager();
+          renderOrderPageBillboard();
+          showToast(`Published "${title}" to Order Page Top Billboard (saved permanently)!`);
+        });
+      }
+
+      const previewBbBtn = document.getElementById('previewBillboardOrderBtn');
+      if (previewBbBtn) previewBbBtn.addEventListener('click', () => switchStudioPage('services', false));
+
+      const crmBbListEl = document.getElementById('crmBillboardList');
+      if (crmBbListEl) {
+        crmBbListEl.addEventListener('click', async (e) => {
+          const tog = e.target.closest('[data-bb-toggle]');
+          if (tog) {
+            const ad = billboardAdsEntries.find(x => x.id === tog.dataset.bbToggle);
+            if (ad) {
+              ad.active = ad.active === false;
+              await saveBillboardAdToDB(ad);
+              renderCrmBillboardManager();
+              renderOrderPageBillboard();
+              showToast(ad.active ? `Billboard ad "${ad.title}" is now LIVE!` : `Paused billboard ad "${ad.title}".`);
+            }
+            return;
+          }
+          const del = e.target.closest('[data-bb-del]');
+          if (del) {
+            await deleteBillboardAdFromDB(del.dataset.bbDel);
+            bbCurrentIndex = 0;
+            renderCrmBillboardManager();
+            renderOrderPageBillboard();
+            showToast('Deleted billboard ad.');
+          }
+        });
+      }
+
+      // Fiverr-Style Notification Pop Sound Toggle Button
+      const notifSoundBtn = document.getElementById('notifSoundToggleBtn');
+      if (notifSoundBtn) {
+        notifSoundBtn.addEventListener('click', () => {
+          notifSoundEnabled = !notifSoundEnabled;
+          notifSoundBtn.textContent = notifSoundEnabled ? '🔔 Pop Sound: ON' : '🔕 Pop Sound: OFF';
+          notifSoundBtn.className = notifSoundEnabled
+            ? 'text-xs font-bold px-3 py-2 rounded-xl border border-emerald-500/45 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 cursor-pointer whitespace-nowrap'
+            : 'text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] cursor-pointer whitespace-nowrap';
+          if (notifSoundEnabled) {
+            playFiverrPopSound();
+            showToast('Fiverr-style notification pop sound enabled!');
+          }
+        });
+      }
+
       renderServicesCatalog();
       render3DCartAndInvoice();
 
+      let lastKnownCounts = { media: 0, markers: 0, quotes: 0 };
+      function syncNotificationCounts(triggerPop) {
+        const curMedia = receivedMediaEntries.length;
+        const curMarkers = videoMarkerEntries.length;
+        const curQuotes = quotationEntries.length;
+        if (triggerPop && (curMedia > lastKnownCounts.media || curMarkers > lastKnownCounts.markers || curQuotes > lastKnownCounts.quotes)) {
+          playFiverrPopSound();
+        }
+        lastKnownCounts = { media: curMedia, markers: curMarkers, quotes: curQuotes };
+      }
+
       async function handleCrossTabSync(notifyToast) {
         await loadAllMediaFromDB();
+        loadQuotationsLS();
         if (activeClientPortalOrder) {
           openClientPortalView(activeClientPortalOrder, isPreviewingClientFromStudio);
         } else {
           renderAll();
-          if (notifyToast) showToast('Live update received (New media, quotation or video marker)!');
+          if (notifyToast) {
+            playFiverrPopSound();
+            showToast('🔔 New message / update received!');
+          }
+          syncNotificationCounts(false);
         }
       }
 
@@ -4911,6 +5673,8 @@
       }
 
       loadAllMediaFromDB().then(() => {
+        loadQuotationsLS();
+        syncNotificationCounts(false);
         if (!activeClientPortalOrder) renderAll();
       });
       if (!activeClientPortalOrder) renderAll();
