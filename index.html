@@ -3,37 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPINE Creative Studio — Workflow & Timer Dashboard</title>
-  <link rel="icon" type="image/png" href="./Spine_.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
+  <title>SPINE Creative Studio — Order Management CRM</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style id="spineBaseStyles">
     :root {
-      --background: #fffaf5;
+      --background: #f8fafc;
       --card: #ffffff;
-      --content: #fff4eb;
-      --border: #fed7aa;
-      --card-border: #ffedd5;
-      --foreground: #1c1917;
-      --muted-foreground: #78716c;
-      --placeholder: #a8a29e;
-      --code-foreground: #292524;
+      --content: #f1f5f9;
+      --border: #e2e8f0;
+      --card-border: #eef2f6;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --code-foreground: #1e293b;
       --error: #dc2626;
-      --success: #16a34a;
-      --warning: #ea580c;
+      --success: #10b981;
+      --warning: #f97316;
     }
 
     html.dark {
-      --background: #141210;
-      --card: #1d1916;
-      --content: #26201c;
-      --border: #3d3128;
-      --card-border: #2e2620;
-      --foreground: #fafaf9;
-      --muted-foreground: #a8a29e;
-      --placeholder: #78716c;
+      --background: #0f1115;
+      --card: #171a21;
+      --content: #1e222b;
+      --border: #2c3240;
+      --card-border: #242936;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
       --code-foreground: #fed7aa;
       --error: #f87171;
-      --success: #4ade80;
+      --success: #34d399;
       --warning: #fb923c;
     }
 
@@ -44,260 +43,550 @@
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .analog-hand { transform-origin: 50px 50px; }
 
-    @keyframes pulseOrange {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45); }
-      50% { box-shadow: 0 0 0 6px rgba(249, 115, 22, 0); }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
     }
-    .pulse-orange { animation: pulseOrange 1.6s infinite; }
+    .pulse-dot { animation: pulseDot 1.3s infinite; }
 
-    .orange-gradient {
-      background: linear-gradient(135deg, #ea580c 0%, #f97316 55%, #fb923c 100%);
+    /* Animated Shine Sweep inside Progress Bars */
+    @keyframes progressShine {
+      0% { transform: translateX(-120%) skewX(-22deg); }
+      100% { transform: translateX(320%) skewX(-22deg); }
     }
-    .orange-bar-fill {
-      background: linear-gradient(90deg, #ea580c 0%, #f97316 65%, #fb923c 100%);
+    @keyframes stripeFlow {
+      0% { background-position: 0 0; }
+      100% { background-position: 36px 0; }
     }
-    .urgent-border {
-      border-color: rgba(234, 88, 12, 0.8) !important;
-      box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.25);
+    .progress-fill-shine {
+      position: relative;
+      overflow: hidden;
+      background-size: 200% 100%;
     }
+    .progress-fill-shine::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.16) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.16) 50%,
+        rgba(255, 255, 255, 0.16) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 18px 18px;
+      animation: stripeFlow 1.2s linear infinite;
+    }
+    .progress-fill-shine::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 42%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: progressShine 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* PC Editor Character Animations (2 scenes) */
+    @keyframes headBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(1.8px) rotate(1.5deg); }
+    }
+    @keyframes handTypeL {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.4px); }
+    }
+    @keyframes handTypeR {
+      0%, 100% { transform: translateY(-2.4px); }
+      50% { transform: translateY(0px); }
+    }
+    @keyframes playheadSlide {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(36px); }
+    }
+    @keyframes eqBar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    @keyframes spinGear {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(0px); opacity: 0.75; }
+      100% { transform: translateY(-7px); opacity: 0; }
+    }
+    @keyframes screenGlow {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
+    }
+    @keyframes cursorMove {
+      0%, 100% { transform: translate(0px, 0px); }
+      33% { transform: translate(14px, -4px); }
+      66% { transform: translate(22px, 5px); }
+    }
+
+    .anim-head { transform-box: fill-box; transform-origin: center; animation: headBob 2.2s ease-in-out infinite; }
+    .anim-head-slow { transform-box: fill-box; transform-origin: center; animation: headBob 2.7s ease-in-out infinite; }
+    .anim-hand-l { animation: handTypeL 0.45s ease-in-out infinite; }
+    .anim-hand-r { animation: handTypeR 0.45s ease-in-out infinite; }
+    .anim-playhead { animation: playheadSlide 2.6s linear infinite; }
+    .anim-eq-1 { transform-box: fill-box; transform-origin: bottom; animation: eqBar 0.7s ease-in-out infinite; }
+    .anim-eq-2 { transform-box: fill-box; transform-origin: bottom; animation: eqBar 0.55s ease-in-out infinite 0.15s; }
+    .anim-eq-3 { transform-box: fill-box; transform-origin: bottom; animation: eqBar 0.8s ease-in-out infinite 0.3s; }
+    .anim-gear { transform-box: fill-box; transform-origin: center; animation: spinGear 5s linear infinite; }
+    .anim-steam-1 { animation: steamRise 1.8s ease-out infinite; }
+    .anim-steam-2 { animation: steamRise 1.8s ease-out infinite 0.7s; }
+    .anim-glow { animation: screenGlow 2s ease-in-out infinite; }
+    .anim-cursor { animation: cursorMove 3s ease-in-out infinite; }
+
+    /* Distinct section gradients */
+    .grad-orange { background: linear-gradient(135deg, #ea580c 0%, #f97316 55%, #fb923c 100%); }
+    .grad-purple { background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%); }
+    .grad-blue   { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); }
+    .grad-green  { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+    .grad-rose   { background: linear-gradient(135deg, #e11d48 0%, #f97316 100%); }
+    .grad-teal   { background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%); }
+
+    .bar-orange { background: linear-gradient(90deg, #ea580c 0%, #f97316 55%, #fb923c 100%); }
+    .bar-purple { background: linear-gradient(90deg, #7c3aed 0%, #a855f7 100%); }
+    .bar-green  { background: linear-gradient(90deg, #059669 0%, #10b981 100%); }
+    .bar-rose   { background: linear-gradient(90deg, #e11d48 0%, #f97316 100%); }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0 transition-colors duration-200">
-  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
 
-    <!-- Top Brand Ribbon with SPINE Logo -->
-    <div class="bg-[var(--card)] border border-orange-500/40 rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+  <!-- ==================== CLIENT PORTAL VIEW (SHOWN WHEN ?client= LINK IS OPENED) ==================== -->
+  <div id="clientPortalRoot" class="hidden max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5 min-w-0">
+  </div>
+
+  <!-- ==================== STUDIO ADMIN CRM VIEW ==================== -->
+  <div id="studioCrmRoot" class="max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-5 space-y-4 min-w-0">
+
+    <!-- 1. TOP BRAND HEADER + STUDIO LIVE CLOCK (ORANGE THEME) -->
+    <header class="bg-[var(--card)] border-2 border-orange-500/40 rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
       <div class="flex items-center gap-3 min-w-0">
         <div class="bg-white rounded-xl px-3 py-1.5 border border-orange-500/25 shrink-0 flex items-center shadow-sm">
           <img
-            src="./Spine_.png"
+            id="spineLogoImg"
+            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAACICAMAAAD9CIHRAAAAYFBMVEWbm5v0IBo0NDQ0NDR+fn41NTWWlpbxXhaQkJA1NTWQkJD////nPSznPSznPSz/V1d/AACqVQC/Pz2qVVXoQC3//wB/fwDtQC7uQC8AAADoPS01NTU7Ozv0QS9VVVWVlZVCmO05AAAAIHRSTlMRDJ9dAybdEp3KXAFkm8wCAgMEA1cBAo/dAP38Cv4D9/Rw/gYAAAy+SURBVHja7Z2JkrMoEIBR8TZxktmLGTTv/5ZL4wUKCl4xu1C1W/NH7chn0xdgEPHI1x+3n4Pa/VYQ9g2uEeQR71ZVR4H+qaqb50gDaBL/HIeZo77H5MuBRt79WM6M9M37y4FGxdGcGemCxA707QTQN1I60D/HN7DSDvQZoH9iF3g40A60A+1AO9AOtAN9UnjnQK+pEzXNafRRoFu696aZl0r/cSm4OWhgfL8VhefF3vCfok0/jh1lY9BVxSDHq4e/q5IagWa6fCs45NIrNXrM2xc01QGH2QA0U2ZOuSwdsCNBVz+AOS4d5ENBM6PBCD8d5YNBV3eH+QzQMIEdO8yHg64K4qagzgBdOHU+BXTh6hOngHaczwGt49zmf1bNUdaCrm4Kzt7j+Vj3JeeMjZrWukOU2ovTS9sPNIvrJvn2owlAvLlih6aep+Fi2Ght1GN8xKPbdONC02r0pFD/gDw8Lm4WZeihsXB8q/kwUC8aBIHmUBj4oe03Bn5Aj9ZoFkDL8TMoZXy7282rLBgiGvhmLQhCqlevXp/D9Pc3VT8B/5e10FKX2UWp8sGFvn0LlKCre/nwRibWu/1sWUStmMrivTdtaRCGc6gZZzjNVx1qOP+moTXo399g+p3h74rmkxopIw5JoR8c886Ts9T2XlMYyVgL2teArkkwdNYa9OTpUDsF6VqgAs0GuuS+SrJ1CbVqcnaNYjDUOlb0VwvaH3pLbUH/7gPaV9rokYWON3OeA50uNlmriS1o0UYF5jrdgR5f0oFOzRu30ArQzEKLUL62c54BnS52GFMWMqQCqw2gLRziEmib0aGJOphCPwU/WHrbV6pvAN17enEU2oP2O4eIdwNtbvCbPGBqOqRNVN9kh60XG0HXVESt9mlLGh2kdg7xeI2u7mJOyBzhQWvv7DQauhXMWdpF0xHYOcQTQEvVpJLsscVFFd5ZgoauhzOWdhE0DbqL64vYaE8I7uJdFHoPjeZ9DPVmmurFdXFaa6YvotGVZKK/d1Fo0GiPbAbNuhZojQfVxyR9QNz84WN8CdBiWeJLodDVmlZM5x5XgO576as1WlM46kGHnUOk1wBdChZ6HHLAQke5FQZNtRl8DWjcGY9QAVqbzHSge9NjAul40GIUPXaFzXKafQr/a0AL3aeTCh2FguCsRvdlDwOHeAboUpi2GiWFACwu2/aEZlT5V83LrAQdtKMfK8r+wbwzFPLnC2i06Au9kYmu9lx/sAp0X/Sj6qqzPw+a4No3zFuOBy0EYg/iVVLssOfc30rQJNUYae7plkAzUIYO8WjQUnQ38oVV8X7QQ/WytkxYQrlquATqcNBiDvecgC7fDVpb0zEFTQ0d4vGghUP/RdCDQwzJdUF7z88HTXBoUsg7AbQnhNF/VHIu83bQRDPDZAG6j1xmWZ0KehR1jCrV7wHdqiPdALqeKZm8B/S41ME9ZbnYzGLttaA1GYeVRg8O8RqgifennBlW98JM6PPbOwQ07TPDegPonuKMQzwX9KTsz/d1LpaQ2i2Jh2i0ttZhA1rIW+qLgJ5MGBrURPl7Mr0l1GtA95MslJBNoPFi3nKy6SDxytdkMtbe/GrddaDTuXq0hUYvOsRzQZN49QxLxTeCxruCnsvqLEEvOsRl0OGeoMstiw1gk+L3jqB7Nr5iCZ4t6MEhUrwONNkT9LQibafVMzptC7oe1huo0FiDXijkLYIOlxq1Av1Nio2z3/EuoOtulTPv+y6g5x3iEujlFlqBZtnhlnlwluLo0hdj0HWz/yRIZ1cqrtBowSEeADq102hYe7dljaP+9a9WGk2DpbW3K0AP0Oh0jGwGPdGHBdAwn7VpNamuPtKCXjR1YRD4vnj/lOwFes4hbgUdWDpDsnV9tFal1+1QoLrwdRXoGYe4BNoP5jbdBCGxB80+eP69YWeFRqVXgIaVG9Yr/udBDw6x3je8q1eAhq1rTKnXZi6aeRlr0P5s31aC1i71WARNZ5pyY6QBaL77rbj9rNr7ppsusAKdNnv+6t1Ba2e2Tk7BhSiP4S5ud5MspZrkh57eGQYGLWzXZByg0cJSD3oJ0CzM45lH3L1DMJ6+TLD5B3salYmRDuc2SkyH+NKCl9Wg+5kt2SG+DTSwfpq9kdErTIx0q9E1XWi12U7w9aBrpUN8J+im9hHHjziOu9cJyq8XZEcfpfen0SqFtZOzB2i0yiG+G7SRRj88MRrUeMPrgBbyFvJRoEf1EU3KciHQzCO2ecvgcD8C9NP7NNDD7hj6UaAlI/0JoKczWx8C+uM0ejKz5UzHMaAnDtE5w4NAj5d6fALo+MvTb+K/LOjRzNYbQHuPZ/kwb7Bs5vZRCYvSIZ4P2n7t+fi9Ex8Cepg8CZl6nw7a41U7q/ZjUVS6Emhp7ePZoD1S3G33Iy/vA78oaHFmi54LGuKHre9Tmi38Xwu0UMgLTwUd7/H6GW9uKutiGi0u9TgRNOyc3fzeKt3vkV0StOgQTwT93EGhtTuMrglayBBP3ZV128NyeJ8EenCIwXmg4+2gd1oSdibovmSafhDoPRY5ng26d4j+juujmRB0rw4zHVUVazPL62q0tLxu1QKaUWuWSqOiOsoZVrrQ7tqgSR2mi6AtF7P5lKBYVGk5vPPiTUt273ObWEL7Vw1vAk3tpe33tl1I6xEphGB5uv2tWq3ON4PNQsG+oJXifJuVOrKZni4n76dirJcOIkj/epyTXVnFmhehgzzY/hYv+Xaf7mo6/Fqr0XZ7qOb2bNF0HWkECWC/qK4a/QyvB7U7y21vfEMn/CjA4obO/Tg3771Ti/O1b8RbylvUl9FgVUN8BaMXx836o+m0VHfQqHmwQ9loizK73T1/FCLUi1MuCzcRGJI9GwKSpVh/HpXxS/tf9vgqzX7Qc99flNlbnP576JqGugCDNyVUC42O4/Jh+NO0O/9wj15cTXcWuF6jXTuhOdAOtAPtmgPtQDvQDoED7UC75kA70A60aw60A+2aA/0/AI0Rkn6HKs9z+YS8afJnqjPEk2b/UkkczmL3k5uIzuUbmMiZ9PKtoDWCUP4uFcJbVGZBKHqrRiOUIUSFf46ePUa8yb2QxkB3ArTuIzz8JajqjET5fuQvx+JNddfhQfLw1YN+iOJxIxWT/H2gs+gFLcq4yJzgBD6IEtTeFCaoOeOV9cqG2FXJcAfNCRH/f8IvgxMagcNfNUleXChIjFqJ427kOU6GQ7lCNCZJBGJAMGruKCdJc1qSCXYDTkPdP7Kk7eSbQGPEbjFjLWkxsg6wHiUJkO5B80+SZADN+4/6WVWcweHmrKy9uyRqTofLo05yhHOdRIFPwu6nfTgK0ZiLBobw3HD3bXBCxO86bwVFnQx2UsYkMKnseI7fARq0IkKieeM6BAMNQKIOdDK5jCuYdA/1KxLP6ECzFvFnAhcJ7DV+sPnikaXG4ukM9GsKurmIjZSkvTJvT+sebHc8syWHdnE7DU/BWnLQ8E/pNiPMmmAR4ejrhXqLxy7AIAp3ggTQ3MwQxC9CpNPoCEkSxTuKRONL+Hnt6XOgMzDT0J+sGWgSaD4G2uPI0k6jfRS6Hc2iSjHQrKORqNGRgkYkWdhc7oMAunuafGBgMq/R3CglWHK1zXNZ0mh+M9yGECSDbnWn5sM2etmq9D4anfVDTQINLrJ7Ak0/hXii9W9waW4AGpwgH7CZiF6WKBggsErgs/Aa0Djv72oAXQ/Xo/ZWztdowZIKoLlbaTvRaORLssmNdXl1/VwADeMmITUG259rJMoPn92BMMCtNDrr/MkAmo9bIjnSq4CGQAh3n/N+QmCCBIMDvelH6QLodpCgnisH3UjMlY6DgYmGh2gNOh+DRu8GjVs/NbXRgimbWFToKQ/OXhESsmEt6LZ7SWf052007xmLDqI+NbUxHbxDI2c4BB1v1OgMjCUW8rde/V6i6YjQUCnoB/4rElKYedAgoYmmBRuN1bUHJkT6fgXoKGPRMMIT0OzTqPtayRnygIj9hVEkhP9nJiw8HEIYI1mjcx5f171FjWpa1wj3wyDjrkx0h3OgWQeZ1X2NwDORmioPeEkBiAo0P0cGXUOkMgSdQnhXcyvHo0lQrJycD5pnHk3ClfWZIfQR89C/ViYsTVhCiKR2s6B5ZjZSUe0tZb3oXAkadf8EITkRExaUDXUCMY7OUdtL9Hq9JWFpDB6UCJKoNdZ5h4/fU58wR9AS1OcfmCW6uFEUE40GKFEumo5WIlYlLAkUJjKdM+Tf++LnoAE0F8cDw/6GxBQc8RRcEntyUWkot6B2xCFesxnKRrwENGCp+1oOi08HUnBdggVLkoleR3ZCI4kjX9xVf8TIUaxgQdqRtefkQkgI4jIkPNwkEscQF5sg+yLsv7hiyAHGzZ+3AAAAAElFTkSuQmCC"
             alt="SPINE Creative Studio Logo"
-            class="h-8 sm:h-10 w-auto object-contain"
+            class="h-8 sm:h-9 w-auto object-contain"
           />
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">Workflow &amp; Timer Dashboard</h1>
-          <p class="text-xs text-[var(--muted-foreground)] truncate">Orange Edition · Notion Live Embed &amp; Progress Tracker</p>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">Order Management CRM</h1>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-400 border border-orange-500/30">Studio + Client Portal</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">Live Clock · Per-Project Timers · Express Add-Ons · Revisions</p>
         </div>
       </div>
 
+      <!-- Compact Live Studio Clock + Sec Counter + Theme Toggle -->
       <div class="flex items-center gap-2 flex-wrap">
-        <button id="jumpUrgentBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-orange-500/15 text-orange-500 border border-orange-500/40 hover:bg-orange-500/25 cursor-pointer flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-orange-500 pulse-orange inline-block"></span>
-          <span>Urgent: Souvik Vai Album</span>
-        </button>
-        <button id="themeToggleBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500 cursor-pointer">
-          Dark Mode
+        <div class="flex items-center gap-2 bg-[var(--content)] border border-orange-500/35 rounded-xl px-3 py-1.5">
+          <svg viewBox="0 0 100 100" class="w-8 h-8 shrink-0" aria-label="Studio analog clock">
+            <circle cx="50" cy="50" r="45" fill="var(--card)" stroke="#f97316" stroke-width="4" />
+            <line id="hourHand" class="analog-hand" x1="50" y1="50" x2="50" y2="27" stroke="var(--foreground)" stroke-width="5" stroke-linecap="round" />
+            <line id="minuteHand" class="analog-hand" x1="50" y1="50" x2="50" y2="17" stroke="var(--foreground)" stroke-width="3.5" stroke-linecap="round" />
+            <line id="secondHand" class="analog-hand" x1="50" y1="56" x2="50" y2="13" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="50" cy="50" r="4" fill="#ea580c" />
+          </svg>
+          <div class="leading-tight">
+            <div class="flex items-center gap-1.5">
+              <span id="digitalHM" class="text-sm sm:text-base font-bold tabular-nums">--:--</span>
+              <span id="digitalSecBadge" class="text-xs font-mono font-bold px-1.5 py-0.5 rounded grad-orange text-white tabular-nums">00s</span>
+              <span id="digitalPeriod" class="text-xs font-semibold text-[var(--muted-foreground)]">AM</span>
+            </div>
+            <div id="digitalDate" class="text-xs text-[var(--muted-foreground)]">Loading...</div>
+          </div>
+          <button id="toggle24h" type="button" class="text-xs px-1.5 py-0.5 rounded border border-orange-500/35 text-orange-500 font-semibold cursor-pointer">12H</button>
+        </div>
+
+        <button id="themeToggleBtn" type="button" class="text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500 cursor-pointer">
+          Dark
         </button>
       </div>
-    </div>
-
-    <!-- Top Row: Live Studio Clock with SEC Counter + Active Timer -->
-    <header class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-      <!-- Live Clock + Big Seconds Counter Card -->
-      <section class="lg:col-span-5 bg-[var(--card)] border border-orange-500/35 rounded-2xl p-4 flex items-center gap-4 min-w-0 shadow-sm">
-        <div class="shrink-0 w-20 h-20 sm:w-24 sm:h-24">
-          <svg viewBox="0 0 100 100" class="w-full h-full" aria-label="Analog studio clock">
-            <circle cx="50" cy="50" r="46" fill="var(--content)" stroke="#f97316" stroke-width="2.5" stroke-opacity="0.7" />
-            <g stroke="#f97316" stroke-width="2.2" stroke-linecap="round">
-              <line x1="50" y1="9" x2="50" y2="15" />
-              <line x1="91" y1="50" x2="85" y2="50" />
-              <line x1="50" y1="91" x2="50" y2="85" />
-              <line x1="9" y1="50" x2="15" y2="50" />
-            </g>
-            <g stroke="var(--border)" stroke-width="1.5" stroke-linecap="round">
-              <line x1="70.5" y1="14.5" x2="68" y2="18.8" />
-              <line x1="85.5" y1="29.5" x2="81.2" y2="32" />
-              <line x1="85.5" y1="70.5" x2="81.2" y2="68" />
-              <line x1="70.5" y1="85.5" x2="68" y2="81.2" />
-              <line x1="29.5" y1="85.5" x2="32" y2="81.2" />
-              <line x1="14.5" y1="70.5" x2="18.8" y2="68" />
-              <line x1="14.5" y1="29.5" x2="18.8" y2="32" />
-              <line x1="29.5" y1="14.5" x2="32" y2="18.8" />
-            </g>
-            <line id="hourHand" class="analog-hand" x1="50" y1="50" x2="50" y2="26" stroke="var(--foreground)" stroke-width="3.5" stroke-linecap="round" />
-            <line id="minuteHand" class="analog-hand" x1="50" y1="50" x2="50" y2="17" stroke="var(--foreground)" stroke-width="2.5" stroke-linecap="round" />
-            <line id="secondHand" class="analog-hand" x1="50" y1="54" x2="50" y2="13" stroke="#f97316" stroke-width="1.8" stroke-linecap="round" />
-            <circle cx="50" cy="50" r="3.4" fill="#ea580c" />
-          </svg>
-        </div>
-
-        <div class="min-w-0 flex-1 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold uppercase tracking-wider text-orange-500">Live Clock &amp; Sec Counter</span>
-            <button id="toggle24h" type="button" class="text-xs px-2 py-0.5 rounded-md border border-orange-500/40 bg-orange-500/10 text-orange-500 hover:bg-orange-500/20 cursor-pointer font-medium">
-              12H
-            </button>
-          </div>
-          <div class="flex items-baseline gap-2 flex-wrap">
-            <span id="digitalHM" class="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums leading-none">--:--</span>
-            <span id="digitalSecBadge" class="inline-flex items-center px-2 py-0.5 rounded-lg orange-gradient text-white font-mono font-bold text-base sm:text-lg tabular-nums">00s</span>
-            <span id="digitalPeriod" class="text-xs font-semibold text-[var(--muted-foreground)]">AM</span>
-          </div>
-          <div id="digitalDate" class="text-xs text-[var(--muted-foreground)] truncate">Loading date...</div>
-        </div>
-      </section>
-
-      <!-- Active Project Timer (Stopwatch + Countdown + Live Sec Counter) -->
-      <section class="lg:col-span-7 bg-[var(--card)] border border-orange-500/35 rounded-2xl p-4 flex flex-col justify-between gap-3 min-w-0 shadow-sm">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div class="min-w-0 space-y-1">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-xs font-semibold uppercase tracking-wider text-orange-500">Project Work Timer</span>
-              <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--content)] p-0.5 text-xs">
-                <button id="modeStopwatch" type="button" class="px-2 py-0.5 rounded-md font-medium cursor-pointer">Stopwatch</button>
-                <button id="modeCountdown" type="button" class="px-2 py-0.5 rounded-md font-medium cursor-pointer">Sprint (25m)</button>
-              </div>
-            </div>
-            <div id="timerTaskLabel" class="text-sm font-semibold truncate">Souvik Vai — Album Delivery</div>
-          </div>
-
-          <div class="text-right shrink-0">
-            <div id="timerDisplay" class="text-2xl sm:text-3xl font-mono font-bold tabular-nums text-orange-500 leading-none">00:00:00</div>
-            <div class="text-xs font-mono text-[var(--muted-foreground)] mt-1 tabular-nums">
-              SEC COUNTER: <span id="secCounterTotal" class="font-bold text-orange-500">0 sec</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--card-border)]">
-          <select id="timerTaskSelect" class="text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 min-w-0 flex-1 max-w-xs">
-          </select>
-          <div class="flex items-center gap-2 shrink-0 flex-wrap">
-            <button id="timerStartPause" type="button" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg orange-gradient text-white hover:opacity-90 cursor-pointer">
-              Start Timer
-            </button>
-            <button id="timerLog" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-orange-500/45 bg-orange-500/10 text-orange-500 hover:bg-orange-500/20 cursor-pointer">
-              Log Time
-            </button>
-            <button id="timerReset" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
-              Reset
-            </button>
-          </div>
-        </div>
-      </section>
     </header>
 
-    <!-- Overall Workflow Progress Bar + KPI Strip -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-orange-500">Overall Studio Progress</span>
-          <div id="overallProgressSub" class="text-xs text-[var(--muted-foreground)]">0 of 0 deliverables completed across active projects</div>
-        </div>
-        <div id="overallProgressPct" class="text-xl font-bold tabular-nums text-orange-500">0%</div>
-      </div>
-      <div class="w-full h-3 rounded-full bg-[var(--content)] border border-[var(--card-border)] overflow-hidden">
-        <div id="overallProgressBar" class="h-full rounded-full orange-bar-fill transition-all duration-300" style="width: 0%;"></div>
-      </div>
-
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1 min-w-0">
-          <div class="text-xs text-[var(--muted-foreground)]">Active Projects</div>
-          <div id="kpiActive" class="text-lg font-bold tabular-nums">4</div>
-          <div id="kpiUrgentCount" class="text-xs font-medium text-orange-500">1 urgent priority</div>
-        </div>
-
-        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1 min-w-0">
-          <div class="flex items-center justify-between gap-1">
-            <span class="text-xs text-[var(--muted-foreground)]">Pending Dues</span>
-            <button id="currencyToggle" type="button" class="text-xs px-1.5 py-0.5 rounded border border-orange-500/40 bg-orange-500/10 text-orange-500 font-semibold cursor-pointer">
-              ৳
-            </button>
+    <!-- 2. WORK IN PROGRESS TOP SHOWCASE: 2 ANIMATED PC EDITORS + SHINING PROGRESS BAR (ORANGE ZONE) -->
+    <section class="bg-[var(--card)] border-2 border-orange-500/40 rounded-2xl p-4 space-y-3.5 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <!-- Left: Pipeline Progress with Animated Shine -->
+        <div class="lg:col-span-6 space-y-2.5 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold grad-orange text-white">
+              <span class="w-1.5 h-1.5 rounded-full bg-white pulse-dot"></span>
+              WORK IN PROGRESS
+            </span>
+            <h2 class="text-sm sm:text-base font-bold">SPINE Active Studio Pipeline</h2>
           </div>
-          <div id="kpiDues" class="text-lg font-bold tabular-nums text-orange-500">৳10,000</div>
-          <div id="kpiPaidCount" class="text-xs text-[var(--muted-foreground)]">1 project full paid</div>
-        </div>
 
-        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1 min-w-0">
-          <div class="text-xs text-[var(--muted-foreground)]">Total Seconds Logged</div>
-          <div id="kpiTotalSec" class="text-lg font-bold font-mono tabular-nums text-orange-500">0s</div>
-          <div id="kpiTotalHMS" class="text-xs text-[var(--muted-foreground)] font-mono tabular-nums">00:00:00</div>
-        </div>
-
-        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1 min-w-0">
-          <div class="flex items-center justify-between gap-1">
-            <span class="text-xs text-[var(--muted-foreground)]">Client Slot Limit</span>
-            <input id="clientLimitInput" type="number" min="1" max="50" value="5" class="w-11 text-center bg-[var(--card)] border border-[var(--border)] rounded px-1 py-0.5 text-xs tabular-nums" />
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span id="pipelineSummaryText" class="text-[var(--muted-foreground)] font-medium">0/0 deliverables completed</span>
+              <span id="pipelinePctText" class="text-base font-extrabold text-orange-500 tabular-nums">0%</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-[var(--content)] border border-orange-500/25 overflow-hidden">
+              <div id="pipelineBar" class="h-full rounded-full bar-orange progress-fill-shine transition-all duration-500" style="width: 15%;"></div>
+            </div>
           </div>
-          <div id="kpiClients" class="text-lg font-bold tabular-nums">4 / 5</div>
-          <div id="kpiClientStatus" class="text-xs font-medium">1 slot open</div>
+
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Editors actively working on <strong class="text-[var(--foreground)]">Souvik Vai (Urgent)</strong>, <strong class="text-[var(--foreground)]">DOS Event Edit</strong>, <strong class="text-[var(--foreground)]">Interior House</strong> &amp; <strong class="text-[var(--foreground)]">Rabbani &amp; Nelima</strong>.
+          </p>
+        </div>
+
+        <!-- Right: 2 Animated PC Editor Working Scenes -->
+        <div class="lg:col-span-6 grid grid-cols-2 gap-3">
+          <!-- Animation 1: Video Editor on PC -->
+          <div class="bg-[var(--content)] border border-orange-500/30 rounded-xl p-2.5 flex items-center gap-2.5 min-w-0">
+            <svg viewBox="0 0 110 82" class="w-20 h-16 sm:w-24 sm:h-[72px] shrink-0" aria-label="Video editor working on PC animation">
+              <!-- Desk -->
+              <rect x="6" y="66" width="98" height="6" rx="3" fill="#ea580c" opacity="0.28" />
+              <!-- Monitor Stand -->
+              <rect x="66" y="56" width="8" height="10" rx="2" fill="#64748b" />
+              <rect x="58" y="63" width="24" height="4" rx="2" fill="#475569" />
+              <!-- PC Monitor -->
+              <rect x="44" y="16" width="52" height="40" rx="5" fill="#1e293b" stroke="#f97316" stroke-width="2" />
+              <!-- Timeline Screen Content -->
+              <g class="anim-glow">
+                <rect x="48" y="21" width="44" height="15" rx="2" fill="#0f172a" />
+                <!-- Video preview icon + equalizer bars -->
+                <polygon points="56,25 56,32 63,28.5" fill="#fb923c" />
+                <rect class="anim-eq-1" x="72" y="24" width="3" height="9" rx="1" fill="#f97316" />
+                <rect class="anim-eq-2" x="77" y="23" width="3" height="10" rx="1" fill="#fb923c" />
+                <rect class="anim-eq-3" x="82" y="25" width="3" height="8" rx="1" fill="#38bdf8" />
+                <!-- Timeline tracks -->
+                <rect x="48" y="39" width="16" height="4" rx="1.5" fill="#f97316" />
+                <rect x="66" y="39" width="20" height="4" rx="1.5" fill="#fb923c" />
+                <rect x="48" y="46" width="24" height="4" rx="1.5" fill="#a855f7" />
+                <rect x="74" y="46" width="16" height="4" rx="1.5" fill="#10b981" />
+                <!-- Moving Playhead -->
+                <g class="anim-playhead">
+                  <line x1="50" y1="37" x2="50" y2="52" stroke="#ffffff" stroke-width="1.5" />
+                  <polygon points="48,36 52,36 50,39" fill="#ffffff" />
+                </g>
+              </g>
+              <!-- Video Editor Character -->
+              <g>
+                <!-- Body -->
+                <path d="M12,66 C12,50 38,50 38,66 Z" fill="#f97316" />
+                <!-- Head with Headphones -->
+                <g class="anim-head">
+                  <circle cx="25" cy="36" r="10.5" fill="#fdba74" />
+                  <path d="M15,34 C15,24 35,24 35,34 C32,29 18,29 15,34 Z" fill="#1e293b" />
+                  <!-- Headphones arc -->
+                  <path d="M13.5,35 C13.5,22 36.5,22 36.5,35" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" />
+                  <rect x="12" y="32" width="4" height="8" rx="2" fill="#ea580c" />
+                  <rect x="34" y="32" width="4" height="8" rx="2" fill="#ea580c" />
+                  <!-- Eyes looking at monitor -->
+                  <circle cx="27.5" cy="36" r="1.3" fill="#0f172a" />
+                  <circle cx="31.5" cy="36" r="1.3" fill="#0f172a" />
+                </g>
+                <!-- Animated Typing Hands -->
+                <circle class="anim-hand-l" cx="35" cy="61" r="3.2" fill="#fdba74" />
+                <circle class="anim-hand-r" cx="43" cy="61" r="3.2" fill="#fdba74" />
+                <!-- Keyboard -->
+                <rect x="33" y="63.5" width="18" height="3" rx="1.5" fill="#475569" />
+              </g>
+            </svg>
+            <div class="min-w-0 space-y-0.5">
+              <div class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-orange-500 pulse-dot"></span>
+                <span class="text-xs font-bold text-orange-500 truncate">Video Editor</span>
+              </div>
+              <div class="text-xs font-semibold truncate">Editing on PC</div>
+              <div class="text-xs text-[var(--muted-foreground)] truncate">Timeline Active</div>
+            </div>
+          </div>
+
+          <!-- Animation 2: Album Designer / Photo Editor on PC -->
+          <div class="bg-[var(--content)] border border-purple-500/30 rounded-xl p-2.5 flex items-center gap-2.5 min-w-0">
+            <svg viewBox="0 0 110 82" class="w-20 h-16 sm:w-24 sm:h-[72px] shrink-0" aria-label="Album designer working on PC animation">
+              <!-- Desk -->
+              <rect x="6" y="66" width="98" height="6" rx="3" fill="#8b5cf6" opacity="0.28" />
+              <!-- Coffee Mug + Rising Steam -->
+              <rect x="92" y="57" width="8" height="9" rx="2" fill="#f97316" />
+              <path class="anim-steam-1" d="M94,54 Q93,50 95,48" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round" />
+              <path class="anim-steam-2" d="M98,54 Q99,50 97,48" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round" />
+              <!-- Monitor Stand -->
+              <rect x="61" y="56" width="8" height="10" rx="2" fill="#64748b" />
+              <rect x="53" y="63" width="24" height="4" rx="2" fill="#475569" />
+              <!-- Design PC Monitor -->
+              <rect x="41" y="16" width="48" height="40" rx="5" fill="#1e293b" stroke="#8b5cf6" stroke-width="2" />
+              <g class="anim-glow">
+                <!-- Album Page Spread inside Screen -->
+                <rect x="46" y="21" width="18" height="24" rx="2" fill="#fff7ed" />
+                <rect x="65" y="21" width="18" height="24" rx="2" fill="#fff7ed" />
+                <rect x="48" y="24" width="14" height="10" rx="1.5" fill="#f97316" />
+                <rect x="48" y="36" width="14" height="6" rx="1" fill="#cbd5e1" />
+                <rect x="67" y="24" width="14" height="18" rx="1.5" fill="#a855f7" />
+                <!-- Moving Design Cursor -->
+                <polygon class="anim-cursor" points="54,28 54,36 57,33 61,34" fill="#0ea5e9" stroke="#ffffff" stroke-width="0.8" />
+                <!-- Render progress strip at bottom of screen -->
+                <rect x="46" y="48" width="37" height="3.5" rx="1.5" fill="#334155" />
+                <rect x="46" y="48" width="26" height="3.5" rx="1.5" fill="#10b981" />
+              </g>
+              <!-- Spinning Render Gear -->
+              <g class="anim-gear">
+                <circle cx="91" cy="21" r="6" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="3 2" />
+                <circle cx="91" cy="21" r="2.2" fill="#f97316" />
+              </g>
+              <!-- Album Designer Character -->
+              <g>
+                <path d="M10,66 C10,50 36,50 36,66 Z" fill="#8b5cf6" />
+                <g class="anim-head-slow">
+                  <circle cx="23" cy="36" r="10.5" fill="#fed7aa" />
+                  <path d="M13,34 C13,24 33,24 33,34 C29,28 17,28 13,34 Z" fill="#334155" />
+                  <!-- Glasses -->
+                  <rect x="23" y="34" width="5" height="4" rx="1.2" fill="none" stroke="#0f172a" stroke-width="1.3" />
+                  <rect x="29" y="34" width="4.5" height="4" rx="1.2" fill="none" stroke="#0f172a" stroke-width="1.3" />
+                </g>
+                <circle class="anim-hand-r" cx="33" cy="61" r="3.2" fill="#fed7aa" />
+                <circle class="anim-hand-l" cx="41" cy="61" r="3.2" fill="#fed7aa" />
+                <rect x="31" y="63.5" width="17" height="3" rx="1.5" fill="#475569" />
+              </g>
+            </svg>
+            <div class="min-w-0 space-y-0.5">
+              <div class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-500 pulse-dot"></span>
+                <span class="text-xs font-bold text-purple-500 truncate">Album Designer</span>
+              </div>
+              <div class="text-xs font-semibold truncate">Designing on PC</div>
+              <div class="text-xs text-[var(--muted-foreground)] truncate">Rendering Layout</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fiverr-style Color-Coded Filter Tabs + Search + Add Order -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--card-border)]">
+        <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5">
+          <button data-filter="In Progress" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">🟠 In Progress (<span id="cntInProgress">4</span>)</button>
+          <button data-filter="In Revision" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">🟣 Client Revision (<span id="cntRevision">0</span>)</button>
+          <button data-filter="Urgent" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">🔴 Urgent (<span id="cntUrgent">1</span>)</button>
+          <button data-filter="Delivered" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">🟢 Delivered (<span id="cntDelivered">0</span>)</button>
+          <button data-filter="all" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">All Orders (<span id="cntAll">4</span>)</button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <input id="searchInput" type="search" placeholder="Search client, order #, revision..." class="text-xs bg-[var(--content)] text-[var(--foreground)] placeholder-[var(--placeholder)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 w-44 sm:w-56" />
+          <button id="openAddModal" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer">
+            + New Order
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- Action Bar & Filters -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-3 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-0.5">
-          <button data-filter="all" class="filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">All</button>
-          <button data-filter="Urgent" class="filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">Urgent</button>
-          <button data-filter="In Progress" class="filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">In Progress</button>
-          <button data-filter="Pending" class="filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">Pending</button>
-          <button data-filter="Done" class="filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">Done</button>
+    <!-- 3. MULTI-COLOR CRM KPI STRIP (NO PENDING DUES — REPLACED WITH CLIENT SHARE PORTAL) -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      <!-- Orange: In Progress -->
+      <div class="bg-[var(--card)] border-t-4 border-t-orange-500 border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-orange-600 dark:text-orange-400">In Progress</span>
+          <span class="w-2 h-2 rounded-full bg-orange-500 pulse-dot"></span>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="openAddModal" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg orange-gradient text-white hover:opacity-90 cursor-pointer">
-            + Add Project
-          </button>
-          <button id="copyNotionBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-orange-500/45 bg-orange-500/10 text-orange-500 hover:bg-orange-500/20 cursor-pointer">
-            Copy Notion Dashboard
-          </button>
-          <button id="exportCsvBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500 cursor-pointer">
-            Notion CSV
-          </button>
-        </div>
+        <div id="kpiInProgress" class="text-2xl font-bold tabular-nums">4</div>
+        <div id="kpiOverallPct" class="text-xs text-[var(--muted-foreground)]">Overall: 0% done</div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
-        <input id="searchInput" type="search" placeholder="Search DOS, Interior House, Rabbani & Nelima, Souvik Vai..." class="text-xs bg-[var(--content)] text-[var(--foreground)] placeholder-[var(--placeholder)] border border-[var(--border)] rounded-lg px-3 py-1.5 w-full sm:w-80" />
-        <div class="flex items-center gap-3 text-xs">
-          <span id="toastMsg" class="hidden font-semibold text-orange-500"></span>
-          <button id="resetDemoBtn" type="button" class="text-xs text-[var(--muted-foreground)] underline hover:text-[var(--foreground)] cursor-pointer">
-            Reset Defaults
-          </button>
+      <!-- Rose: Urgent -->
+      <div class="bg-[var(--card)] border-t-4 border-t-rose-500 border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-rose-600 dark:text-rose-400">Urgent Fast-Track</span>
+          <span class="text-xs font-bold text-rose-500">FAST</span>
         </div>
+        <div id="kpiUrgent" class="text-2xl font-bold tabular-nums text-rose-500">1</div>
+        <div class="text-xs text-[var(--muted-foreground)] truncate">Souvik Vai (Long-time)</div>
+      </div>
+
+      <!-- Purple: Client Revisions -->
+      <div class="bg-[var(--card)] border-t-4 border-t-purple-500 border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-purple-600 dark:text-purple-400">Client Revisions</span>
+          <span class="text-xs font-bold text-purple-500">REV</span>
+        </div>
+        <div id="kpiRevisions" class="text-2xl font-bold tabular-nums text-purple-500">1</div>
+        <div id="kpiRevProjects" class="text-xs text-[var(--muted-foreground)]">0 in revision</div>
+      </div>
+
+      <!-- Sky Blue: Client Portal Links -->
+      <div class="bg-[var(--card)] border-t-4 border-t-sky-500 border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-sky-600 dark:text-sky-400">Client End Links</span>
+          <span class="text-xs font-bold text-sky-500">LIVE</span>
+        </div>
+        <div id="kpiShareReady" class="text-2xl font-bold tabular-nums text-sky-500">4</div>
+        <div class="text-xs text-[var(--muted-foreground)] truncate">Click "Share Client" below</div>
+      </div>
+
+      <!-- Emerald: Active Studio Timers -->
+      <div class="col-span-2 lg:col-span-1 bg-[var(--card)] border-t-4 border-t-emerald-500 border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-emerald-600 dark:text-emerald-400">Total Timer</span>
+          <span id="activeTimersBadge" class="text-xs font-semibold text-emerald-500">0 running</span>
+        </div>
+        <div id="kpiTotalTime" class="text-xl font-mono font-bold tabular-nums text-emerald-500">00:00:00</div>
+        <div id="kpiTotalSec" class="text-xs font-mono text-[var(--muted-foreground)] tabular-nums">0 sec logged</div>
       </div>
     </section>
 
-    <!-- Active Project Cards Grid -->
-    <main id="tasksContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    </main>
+    <!-- 4. FIVERR-STYLE ORDER MANAGEMENT LIST VIEW (FULL WIDTH — NO ADD-ON ON HOME PAGE) -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm">
+      <div class="hidden lg:grid lg:grid-cols-12 gap-3 px-4 py-2.5 bg-[var(--content)] border-b border-[var(--border)] text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+        <div class="col-span-3">Order &amp; Client</div>
+        <div class="col-span-2">Progress Bar</div>
+        <div class="col-span-3">Project Clock Timer &amp; Deadline</div>
+        <div class="col-span-2">Status &amp; Revisions</div>
+        <div class="col-span-2 text-right">Client Portal &amp; Actions</div>
+      </div>
 
-    <!-- Notion Dashboard Export & Formula Helper -->
-    <section class="bg-[var(--card)] border border-orange-500/35 rounded-2xl p-4 space-y-3 shadow-sm">
+      <div id="ordersListContainer" class="divide-y divide-[var(--border)]">
+      </div>
+    </section>
+
+    <!-- 5. STUDIO CLIENT MEDIA INBOX (RECEIVED IMAGES, AUDIO & VIDEOS — SKY BLUE THEME) -->
+    <section class="bg-[var(--card)] border-2 border-sky-500/40 rounded-2xl p-4 space-y-3 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-sm font-bold flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-sm bg-orange-500 inline-block"></span>
-            Notion Project Dashboard Kit (Orange Progress Bar + Sec Counter)
-          </h2>
-          <p class="text-xs text-[var(--muted-foreground)]">Paste the Notion Markdown directly into a Notion page, import the CSV into a Notion Database, or copy the Notion 2.0 Orange Progress Bar Formula.</p>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-blue text-white">📥 CLIENT MEDIA INBOX</span>
+          <h2 class="text-sm font-bold">Received Images, Audio &amp; Videos from Clients</h2>
+          <span id="studioMediaCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/35">0 files</span>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
-          <button id="copyFormulaBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-orange-500/45 bg-orange-500/10 text-orange-500 hover:bg-orange-500/20 cursor-pointer">
-            Copy Notion Progress Formula
-          </button>
-          <button id="togglePreviewBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
-            Show Notion Markdown
+          <select id="studioMediaFilterOrder" class="text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-2.5 py-1">
+            <option value="all">All Projects</option>
+          </select>
+          <button id="refreshMediaInboxBtn" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400 hover:bg-sky-500/20 cursor-pointer">
+            ↻ Refresh
           </button>
         </div>
       </div>
+
+      <div id="studioMediaInboxGrid" class="space-y-3">
+      </div>
+    </section>
+
+    <!-- 6. CLIENT REVISIONS TRACKER PANEL (PURPLE THEME) -->
+    <section class="bg-[var(--card)] border-2 border-purple-500/35 rounded-2xl p-4 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-purple text-white">CLIENT REVISIONS</span>
+          <h2 class="text-sm font-bold">Revision Queue &amp; Client Feedback</h2>
+        </div>
+        <span class="text-xs text-purple-500 font-semibold">Click "+ Rev" on any order to log a revision request</span>
+      </div>
+      <div id="revisionsFeed" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+      </div>
+    </section>
+
+    <!-- 7. NOTION CRM SYNC & EXPORT PANEL (TEAL THEME) -->
+    <section class="bg-[var(--card)] border-2 border-teal-500/35 rounded-2xl p-4 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-teal text-white">NOTION CRM SYNC</span>
+          <h2 class="text-sm font-bold">Export Orders, Timers, Revisions &amp; Progress Bars to Notion</h2>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="copyNotionBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-teal text-white hover:opacity-90 cursor-pointer">
+            Copy Notion Dashboard
+          </button>
+          <button id="exportCsvBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-teal-500/45 bg-teal-500/10 text-teal-600 dark:text-teal-400 hover:bg-teal-500/20 cursor-pointer">
+            Download Notion CSV
+          </button>
+          <button id="copyFormulaBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+            Copy Progress Formula
+          </button>
+          <button id="togglePreviewBtn" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">
+            Preview
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="toastMsg" class="font-semibold text-teal-600 dark:text-teal-400">Ready — media sent from any Client Share Page appears in your Client Media Inbox above!</span>
+        <button id="resetDemoBtn" type="button" class="underline text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Reset Default Orders</button>
+      </div>
+
       <pre id="notionMarkdownPreview" class="hidden text-xs font-mono bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 overflow-x-auto whitespace-pre text-[var(--code-foreground)]"></pre>
     </section>
   </div>
 
-  <!-- Add / Edit Project Modal -->
-  <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.6);">
-    <div class="bg-[var(--card)] border border-orange-500/45 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 space-y-4">
-      <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
-        <h3 id="modalTitle" class="text-base font-bold text-orange-500">Add New Project</h3>
-        <button id="closeModalBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Close</button>
+  <!-- FULL-SCREEN IMAGE LIGHTBOX MODAL -->
+  <div id="imageLightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.85);">
+    <div class="relative max-w-4xl w-full flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between text-white text-xs">
+        <span id="lightboxCaption" class="font-bold truncate">Image Preview</span>
+        <div class="flex items-center gap-2">
+          <a id="lightboxDownload" download class="px-3 py-1.5 rounded-lg grad-blue text-white font-bold cursor-pointer">⬇ Download</a>
+          <button id="closeLightboxBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold cursor-pointer">Close ✕</button>
+        </div>
+      </div>
+      <img id="lightboxImg" src="" alt="Full preview" class="max-h-[82vh] max-w-full rounded-xl object-contain border border-white/20" />
+    </div>
+  </div>
+
+  <!-- CLIENT SHARE LINK MODAL (SKY BLUE THEME) -->
+  <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.6);">
+    <div class="bg-[var(--card)] border-2 border-sky-500/50 rounded-2xl w-full max-w-lg p-5 space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-500">Client End Live Portal</span>
+          <h3 id="shareModalTitle" class="text-base font-bold">Share Link</h3>
+        </div>
+        <button id="closeShareModalBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Close</button>
       </div>
 
-      <form id="taskForm" class="space-y-3">
-        <input type="hidden" id="editTaskId" />
+      <div class="space-y-3">
+        <label class="block space-y-1">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)]">Your Hosted Live Site URL (GitHub Pages)</span>
+          <input id="shareBaseUrl" type="url" value="https://manonkhan.github.io/spine-workflow-dashboard/" class="w-full text-xs font-mono bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2" />
+        </label>
+
+        <label class="block space-y-1">
+          <span class="text-xs font-semibold text-sky-500">Client Tracking Link (Send this to your client!)</span>
+          <textarea id="shareFullLink" rows="3" readonly class="w-full text-xs font-mono bg-[var(--content)] border border-sky-500/40 rounded-lg px-3 py-2 select-all"></textarea>
+        </label>
+
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          Your client sees only their project, the <strong>1-Day Rapid Delivery (+15%)</strong> add-on sidebar, animated PC editor, progress bar, and <strong>Image / Audio / Video</strong> uploader. Media sent appears directly in your Studio <strong>Client Media Inbox</strong>.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+          <button id="previewClientBtn" type="button" class="text-xs font-bold px-3.5 py-2 rounded-lg border border-sky-500/50 bg-sky-500/10 text-sky-600 dark:text-sky-400 hover:bg-sky-500/20 cursor-pointer">
+            Preview Client View Now
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="copyClientLinkBtn" type="button" class="text-xs font-bold px-4 py-2 rounded-lg grad-blue text-white hover:opacity-90 cursor-pointer">
+              Copy Client Link
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT ORDER MODAL (NO PENDING DUES) -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.6);">
+    <div class="bg-[var(--card)] border-2 border-orange-500/50 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+        <h3 id="modalTitle" class="text-base font-bold text-orange-500">New Client Order</h3>
+        <button id="closeModalBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Close</button>
+      </div>
+
+      <form id="orderForm" class="space-y-3">
+        <input type="hidden" id="editOrderId" />
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label class="block space-y-1">
@@ -307,7 +596,7 @@
           <label class="block space-y-1">
             <span class="text-xs text-[var(--muted-foreground)]">Priority</span>
             <select id="fPriority" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
-              <option value="Urgent">Urgent (Fast Now)</option>
+              <option value="Urgent">Urgent (Do Fast Now)</option>
               <option value="High">High</option>
               <option value="Normal" selected>Normal</option>
             </select>
@@ -315,63 +604,81 @@
         </div>
 
         <label class="block space-y-1">
-          <span class="text-xs text-[var(--muted-foreground)]">Project Title *</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Project / Order Title *</span>
           <input id="fTitle" type="text" required placeholder="e.g. Album Delivery" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2" />
         </label>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <label class="block space-y-1">
-            <span class="text-xs text-[var(--muted-foreground)]">Status</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Order Status</span>
             <select id="fStatus" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
-              <option value="Pending">Pending</option>
               <option value="In Progress">In Progress</option>
-              <option value="Done">Done</option>
+              <option value="In Revision">In Revision</option>
+              <option value="Delivered">Delivered</option>
             </select>
           </label>
           <label class="block space-y-1">
-            <span class="text-xs text-[var(--muted-foreground)]">Payment Status</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Payment Badge</span>
             <select id="fPayment" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
-              <option value="Pending">Pending</option>
-              <option value="Partial">Partial Due</option>
+              <option value="Active Order">Active Order</option>
               <option value="Full Paid">Full Paid</option>
             </select>
           </label>
           <label class="block space-y-1">
-            <span class="text-xs text-[var(--muted-foreground)]">Pending Dues</span>
-            <input id="fDues" type="number" min="0" step="100" value="0" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2 tabular-nums" />
+            <span class="text-xs text-[var(--muted-foreground)]">Project Price (for 15% Add-On)</span>
+            <input id="fPrice" type="number" min="0" step="500" value="20000" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2 tabular-nums" />
           </label>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label class="block space-y-1">
             <span class="text-xs text-[var(--muted-foreground)]">Category</span>
-            <select id="fCategory" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
-              <option value="Wedding Album">Wedding Album</option>
-              <option value="Event Video">Event Video</option>
-              <option value="Interior & Video">Interior &amp; Video</option>
-              <option value="Commercial">Commercial</option>
-              <option value="Other">Other</option>
-            </select>
+            <input id="fCategory" type="text" value="Wedding Album" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2" />
           </label>
           <label class="block space-y-1">
-            <span class="text-xs text-[var(--muted-foreground)]">Target / Due Date</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Delivery Deadline</span>
             <input id="fDueDate" type="date" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2" />
           </label>
         </div>
 
         <label class="block space-y-1">
-          <span class="text-xs text-[var(--muted-foreground)]">Deliverables (one per line; prefix [x] if done)</span>
-          <textarea id="fChecklist" rows="3" placeholder="[x] Step done&#10;Next deliverable" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2 font-mono"></textarea>
+          <span class="text-xs text-[var(--muted-foreground)]">Tasks Checklist (one per line; prefix [x] if done)</span>
+          <textarea id="fChecklist" rows="3" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2 font-mono"></textarea>
         </label>
 
         <label class="block space-y-1">
-          <span class="text-xs text-[var(--muted-foreground)]">Notes</span>
-          <textarea id="fNotes" rows="2" placeholder="Client notes or delivery reminders..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2"></textarea>
+          <span class="text-xs text-[var(--muted-foreground)]">Client-Visible Notes</span>
+          <textarea id="fNotes" rows="2" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2"></textarea>
         </label>
 
-        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
-          <button id="cancelModalBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Cancel</button>
-          <button type="submit" class="text-xs font-semibold px-4 py-1.5 rounded-lg orange-gradient text-white hover:opacity-90 cursor-pointer">Save Project</button>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border)]">
+          <button id="cancelModalBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Cancel</button>
+          <button type="submit" class="text-xs font-bold px-4 py-1.5 rounded-lg grad-orange text-white cursor-pointer">Save Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD CLIENT REVISION MODAL (PURPLE THEME) -->
+  <div id="revisionModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.6);">
+    <div class="bg-[var(--card)] border-2 border-purple-500/50 rounded-2xl w-full max-w-md p-5 space-y-3">
+      <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+        <h3 id="revModalTitle" class="text-base font-bold text-purple-500">Log Client Revision</h3>
+        <button id="closeRevModalBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Close</button>
+      </div>
+      <form id="revisionForm" class="space-y-3">
+        <input type="hidden" id="revOrderId" />
+        <label class="block space-y-1">
+          <span class="text-xs text-[var(--muted-foreground)]">What did the client request to revise? *</span>
+          <textarea id="revNoteInput" rows="3" required placeholder="e.g. Change cover photo, adjust color grading on intro, swap page 12..." class="w-full text-xs bg-[var(--content)] border border-purple-500/40 rounded-lg px-3 py-2"></textarea>
+        </label>
+        <label class="flex items-center gap-2 text-xs cursor-pointer">
+          <input id="revSetStatus" type="checkbox" checked class="accent-purple-600" />
+          <span>Move order status to <strong>In Revision</strong></span>
+        </label>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border)]">
+          <button id="cancelRevModalBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Cancel</button>
+          <button type="submit" class="text-xs font-bold px-4 py-1.5 rounded-lg grad-purple text-white cursor-pointer">Add Revision</button>
         </div>
       </form>
     </div>
@@ -379,82 +686,110 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'spine_workflow_orange_live_v1';
+      const STORAGE_KEY = 'spine_fiverr_crm_v3';
+      const DEFAULT_HOST_URL = 'https://manonkhan.github.io/spine-workflow-dashboard/';
 
-      const DEFAULT_TASKS = [
+      function plusDaysISO(days) {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        return d.toISOString().slice(0, 10);
+      }
+
+      const DEFAULT_ORDERS = [
         {
           id: 'souvik-vai',
+          orderNo: 'SPN-101',
           client: 'Souvik Vai',
-          title: 'Album Delivery (Long-Time Project — Urgent)',
+          title: 'Album Delivery (Long-Time Project — Fast Now)',
           category: 'Wedding Album',
           priority: 'Urgent',
           status: 'In Progress',
-          paymentStatus: 'Pending',
-          dueDate: '',
-          dues: 0,
+          paymentStatus: 'Active Order',
+          price: 25000,
+          expressDelivery: false,
+          dueDate: plusDaysISO(2),
           loggedSeconds: 0,
+          timerRunning: false,
+          expanded: true,
+          revisions: [
+            { text: 'Long-time project — priority fast album delivery requested', date: new Date().toLocaleDateString(), resolved: false }
+          ],
           checklist: [
-            { text: 'Finalize photo selection for album', done: false },
-            { text: 'Complete wedding album design & proofing', done: false },
-            { text: 'Print & quality check album', done: false },
+            { text: 'Finalize photo selection for album', done: true },
+            { text: 'Complete album design & layout', done: false },
+            { text: 'Print & quality check', done: false },
             { text: 'Fast delivery to Souvik Vai', done: false }
           ],
-          notes: 'Long-time pending project — TOP PRIORITY. Needs to be completed and delivered fast now.'
+          notes: 'Long-time pending project — TOP PRIORITY. Our studio team is actively finalizing your album for fast delivery.'
         },
         {
           id: 'dos-event',
+          orderNo: 'SPN-102',
           client: 'DOS',
           title: 'Event Video Editing',
           category: 'Event Video',
           priority: 'High',
           status: 'In Progress',
-          paymentStatus: 'Pending',
-          dueDate: '',
-          dues: 0,
+          paymentStatus: 'Active Order',
+          price: 30000,
+          expressDelivery: false,
+          dueDate: plusDaysISO(5),
           loggedSeconds: 0,
+          timerRunning: false,
+          expanded: false,
+          revisions: [],
           checklist: [
-            { text: 'Ingest & sync DOS event footage', done: false },
+            { text: 'Ingest & sync DOS event footage', done: true },
             { text: 'Full event video editing & audio mix', done: false },
-            { text: 'Color grading, final export & delivery', done: false }
+            { text: 'Color grade, final export & delivery', done: false }
           ],
-          notes: 'DOS Asset Limited — Golf Club full event video editing.'
+          notes: 'DOS Asset Limited — Golf Club full event video editing currently on our editing PC.'
         },
         {
           id: 'interior-house',
+          orderNo: 'SPN-103',
           client: 'Interior House',
           title: 'Album Printed Delivery & Gazipur Land Video',
           category: 'Interior & Video',
           priority: 'High',
           status: 'In Progress',
-          paymentStatus: 'Partial',
-          dueDate: '',
-          dues: 10000,
+          paymentStatus: 'Active Order',
+          price: 35000,
+          expressDelivery: false,
+          dueDate: plusDaysISO(4),
           loggedSeconds: 0,
+          timerRunning: false,
+          expanded: false,
+          revisions: [],
           checklist: [
             { text: 'Interior House video completed', done: true },
             { text: 'Album & photo frame printed delivery', done: false },
-            { text: 'Gazipur land video shoot & edit', done: false },
-            { text: 'Collect pending dues (10K)', done: false }
+            { text: 'Gazipur land video shoot & edit', done: false }
           ],
-          notes: 'Interior House video done. Album printed delivery, Gazipur land video, and 10K dues pending.'
+          notes: 'Interior House video is complete. Printed album delivery & Gazipur land video are in progress.'
         },
         {
           id: 'rabbani-nelima',
+          orderNo: 'SPN-104',
           client: 'Rabbani & Nelima',
           title: 'Album Delivery',
           category: 'Wedding Album',
           priority: 'Normal',
           status: 'In Progress',
           paymentStatus: 'Full Paid',
-          dueDate: '',
-          dues: 0,
+          price: 20000,
+          expressDelivery: false,
+          dueDate: plusDaysISO(3),
           loggedSeconds: 0,
+          timerRunning: false,
+          expanded: false,
+          revisions: [],
           checklist: [
-            { text: 'Full payment received (Full Paid)', done: true },
-            { text: 'Album print & final binding check', done: false },
-            { text: 'Handover album delivery to Rabbani & Nelima', done: false }
+            { text: 'Full payment confirmed (Full Paid)', done: true },
+            { text: 'Final album print & binding check', done: false },
+            { text: 'Deliver wedding album to Rabbani & Nelima', done: false }
           ],
-          notes: 'Rabbani & Nelima album delivery — Full Paid.'
+          notes: 'Rabbani & Nelima wedding album delivery — Full Paid. Final checks underway.'
         }
       ];
 
@@ -462,26 +797,252 @@
         'let(p, round(prop("Progress (%)") / 10), repeat("🟧", p) + repeat("⬜", 10 - p) + " " + format(prop("Progress (%)")) + "%")';
 
       let state = {
-        tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
-        clientLimit: 5,
+        orders: JSON.parse(JSON.stringify(DEFAULT_ORDERS)),
         currency: '৳',
         use24h: false,
         darkMode: false,
-        filter: 'all',
-        search: ''
+        filter: 'In Progress',
+        search: '',
+        shareBaseUrl: DEFAULT_HOST_URL
       };
 
-      let timerMode = 'stopwatch';
-      const SPRINT_SECONDS = 25 * 60;
-      let timerRunning = false;
-      let timerElapsed = 0;
-      let timerRemaining = SPRINT_SECONDS;
-      let timerInterval = null;
-      let selectedTimerTaskId = DEFAULT_TASKS[0].id;
+      let activeShareOrderId = null;
+      let activeClientPortalOrder = null;
+      let isPreviewingClientFromStudio = false;
+      let receivedMediaEntries = []; // Loaded from IndexedDB + live session
+
+      function formatMoney(amount, cur) {
+        return (cur || state.currency || '৳') + Math.round(Number(amount) || 0).toLocaleString('en-IN');
+      }
+
+      function formatFileSize(bytes) {
+        const b = Number(bytes) || 0;
+        if (b < 1024) return `${b} B`;
+        if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
+        return `${(b / (1024 * 1024)).toFixed(1)} MB`;
+      }
+
+      // ==================== INDEXEDDB PERSISTENT MEDIA STORE (IMAGES, AUDIO, VIDEOS) ====================
+      const MEDIA_DB_NAME = 'SPINE_CRM_MEDIA_DB';
+      const MEDIA_STORE_NAME = 'client_media_v1';
+      let mediaChannel = null;
+      try {
+        if (typeof BroadcastChannel !== 'undefined') {
+          mediaChannel = new BroadcastChannel('spine_crm_media_sync');
+        }
+      } catch (e) { /* ignore */ }
+
+      function openMediaDB() {
+        return new Promise((resolve, reject) => {
+          if (typeof indexedDB === 'undefined') return reject(new Error('No IndexedDB'));
+          const req = indexedDB.open(MEDIA_DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(MEDIA_STORE_NAME)) {
+              db.createObjectStore(MEDIA_STORE_NAME, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveMediaEntryToDB(entry) {
+        // Hydrate object URLs for immediate display
+        const hydrated = {
+          ...entry,
+          files: (entry.files || []).map(f => ({
+            ...f,
+            url: f.url || (f.blob ? URL.createObjectURL(f.blob) : '')
+          }))
+        };
+        receivedMediaEntries = [hydrated, ...receivedMediaEntries.filter(e => e.id !== hydrated.id)];
+
+        try {
+          const db = await openMediaDB();
+          const tx = db.transaction(MEDIA_STORE_NAME, 'readwrite');
+          const store = tx.objectStore(MEDIA_STORE_NAME);
+          const dbRecord = {
+            id: entry.id,
+            orderNo: entry.orderNo,
+            client: entry.client,
+            projectTitle: entry.projectTitle,
+            text: entry.text,
+            link: entry.link,
+            time: entry.time,
+            createdAt: entry.createdAt,
+            files: (entry.files || []).map(f => ({
+              kind: f.kind,
+              name: f.name,
+              size: f.size,
+              type: f.type || '',
+              blob: f.blob || null
+            }))
+          };
+          store.put(dbRecord);
+          await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+        } catch (e) { /* keep in memory if IndexedDB blocked */ }
+
+        if (mediaChannel) {
+          try { mediaChannel.postMessage({ type: 'NEW_MEDIA', orderNo: entry.orderNo }); } catch (e) {}
+        }
+        return hydrated;
+      }
+
+      async function loadAllMediaFromDB() {
+        try {
+          const db = await openMediaDB();
+          const tx = db.transaction(MEDIA_STORE_NAME, 'readonly');
+          const store = tx.objectStore(MEDIA_STORE_NAME);
+          const records = await new Promise((res, rej) => {
+            const req = store.getAll();
+            req.onsuccess = () => res(req.result || []);
+            req.onerror = () => rej(req.error);
+          });
+          records.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          // Merge with any in-memory entries not yet in DB
+          const existingMap = new Map(receivedMediaEntries.map(e => [e.id, e]));
+          receivedMediaEntries = records.map(rec => {
+            const prev = existingMap.get(rec.id);
+            return {
+              ...rec,
+              files: (rec.files || []).map((f, idx) => ({
+                ...f,
+                url: (prev && prev.files && prev.files[idx] && prev.files[idx].url) || (f.blob ? URL.createObjectURL(f.blob) : '')
+              }))
+            };
+          });
+        } catch (e) { /* fallback to in-memory receivedMediaEntries */ }
+        return receivedMediaEntries;
+      }
+
+      async function deleteMediaEntryFromDB(entryId) {
+        receivedMediaEntries = receivedMediaEntries.filter(e => e.id !== entryId);
+        try {
+          const db = await openMediaDB();
+          const tx = db.transaction(MEDIA_STORE_NAME, 'readwrite');
+          tx.objectStore(MEDIA_STORE_NAME).delete(entryId);
+          await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+        } catch (e) { /* ignore */ }
+        if (mediaChannel) {
+          try { mediaChannel.postMessage({ type: 'DEL_MEDIA' }); } catch (e) {}
+        }
+      }
+
+      function renderSharedMediaCard(item, opts) {
+        const removableIdx = opts && typeof opts.removableIdx === 'number' ? opts.removableIdx : null;
+        const showDownload = !!(opts && opts.showDownload);
+        const badgeColors = {
+          image: 'bg-sky-500 text-white',
+          audio: 'bg-emerald-500 text-white',
+          video: 'bg-orange-500 text-white'
+        };
+        let preview = '';
+        if (item.kind === 'image' && item.url) {
+          preview = `<img src="${item.url}" alt="${escapeHtml(item.name)}" data-lightbox-src="${item.url}" data-lightbox-name="${escapeHtml(item.name)}" class="w-full max-h-52 object-cover rounded-lg border border-[var(--border)] cursor-zoom-in hover:opacity-95 transition-opacity" />`;
+        } else if (item.kind === 'audio' && item.url) {
+          preview = `<audio controls src="${item.url}" class="w-full h-9"></audio>`;
+        } else if (item.kind === 'video' && item.url) {
+          preview = `<video controls playsinline src="${item.url}" class="w-full max-h-56 rounded-lg border border-[var(--border)] bg-black"></video>`;
+        } else {
+          preview = `<div class="text-xs text-[var(--muted-foreground)] italic">Media file attached (${escapeHtml(item.name)})</div>`;
+        }
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 space-y-2 min-w-0">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="px-1.5 py-0.5 rounded font-bold uppercase text-xs ${badgeColors[item.kind] || 'bg-purple-500 text-white'}">${escapeHtml(item.kind)}</span>
+                <span class="font-semibold truncate">${escapeHtml(item.name)}</span>
+                <span class="text-[var(--muted-foreground)] shrink-0">${escapeHtml(formatFileSize(item.size))}</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                ${showDownload && item.url ? `<a href="${item.url}" download="${escapeHtml(item.name)}" class="text-xs font-bold text-sky-500 px-1.5 py-0.5 rounded hover:bg-sky-500/10" title="Download file">⬇</a>` : ''}
+                ${removableIdx !== null ? `<button type="button" data-remove-staged="${removableIdx}" class="text-xs font-bold text-rose-500 px-1.5 py-0.5 rounded hover:bg-rose-500/10 cursor-pointer">✕</button>` : ''}
+              </div>
+            </div>
+            ${preview}
+          </div>
+        `;
+      }
+
+      function openImageLightbox(src, caption) {
+        const lb = document.getElementById('imageLightbox');
+        document.getElementById('lightboxImg').src = src;
+        document.getElementById('lightboxCaption').textContent = caption || 'Image Preview';
+        const dl = document.getElementById('lightboxDownload');
+        dl.href = src;
+        dl.setAttribute('download', caption || 'spine-image.png');
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
+      }
+
+      function closeImageLightbox() {
+        const lb = document.getElementById('imageLightbox');
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+      }
+
+      // UTF-8 safe base64 encode/decode for Client Portal URLs
+      function encodeClientPayload(order) {
+        const compact = {
+          o: order.orderNo,
+          c: order.client,
+          t: order.title,
+          cat: order.category,
+          p: order.priority,
+          s: order.status,
+          pay: order.paymentStatus,
+          pr: order.price || 0,
+          ex: order.expressDelivery ? 1 : 0,
+          cur: state.currency || '৳',
+          d: order.dueDate,
+          sec: order.loggedSeconds || 0,
+          n: order.notes || '',
+          ch: (order.checklist || []).map(x => [x.text, x.done ? 1 : 0]),
+          rv: (order.revisions || []).map(r => [r.text, r.date || '', r.resolved ? 1 : 0])
+        };
+        const json = JSON.stringify(compact);
+        const bytes = new TextEncoder().encode(json);
+        let bin = '';
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodeClientPayload(str) {
+        try {
+          let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          const bin = atob(b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const compact = JSON.parse(new TextDecoder().decode(bytes));
+          if (compact.cur) state.currency = compact.cur;
+          return {
+            id: 'client-portal',
+            orderNo: compact.o || 'SPN',
+            client: compact.c || 'Client',
+            title: compact.t || 'Project',
+            category: compact.cat || 'Studio Project',
+            priority: compact.p || 'Normal',
+            status: compact.s || 'In Progress',
+            paymentStatus: compact.pay || 'Active Order',
+            price: compact.pr || 20000,
+            expressDelivery: !!compact.ex,
+            dueDate: compact.d || '',
+            loggedSeconds: compact.sec || 0,
+            notes: compact.n || '',
+            checklist: (compact.ch || []).map(x => ({ text: x[0], done: !!x[1] })),
+            revisions: (compact.rv || []).map(r => ({ text: r[0], date: r[1], resolved: !!r[2] }))
+          };
+        } catch (e) {
+          return null;
+        }
+      }
 
       function applyTheme() {
         document.documentElement.classList.toggle('dark', !!state.darkMode);
-        document.getElementById('themeToggleBtn').textContent = state.darkMode ? 'Light Mode' : 'Dark Mode';
+        const btn = document.getElementById('themeToggleBtn');
+        if (btn) btn.textContent = state.darkMode ? 'Light' : 'Dark';
       }
 
       function loadState() {
@@ -491,28 +1052,45 @@
         else if (urlTheme === 'light') state.darkMode = false;
         else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) state.darkMode = true;
 
+        if (window.location.protocol.startsWith('http') && !window.location.hostname.includes('localhost')) {
+          state.shareBaseUrl = window.location.origin + window.location.pathname;
+        }
+
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
-            if (typeof parsed.clientLimit === 'number') state.clientLimit = parsed.clientLimit;
-            if (parsed.currency) state.currency = parsed.currency;
+            if (Array.isArray(parsed.orders)) {
+              state.orders = parsed.orders.map(o => ({ ...o, timerRunning: false }));
+            }
             if (typeof parsed.use24h === 'boolean') state.use24h = parsed.use24h;
             if (!urlTheme && typeof parsed.darkMode === 'boolean') state.darkMode = parsed.darkMode;
+            if (parsed.shareBaseUrl) state.shareBaseUrl = parsed.shareBaseUrl;
+            if (parsed.currency) state.currency = parsed.currency;
           }
         } catch (e) { /* sandboxed fallback */ }
+
         applyTheme();
+
+        // Check if opened as a Client End Share Link (?client=...)
+        const clientToken = params.get('client');
+        if (clientToken) {
+          const decoded = decodeClientPayload(clientToken);
+          if (decoded) {
+            openClientPortalView(decoded, false);
+            return;
+          }
+        }
       }
 
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            tasks: state.tasks,
-            clientLimit: state.clientLimit,
+            orders: state.orders,
             currency: state.currency,
             use24h: state.use24h,
-            darkMode: state.darkMode
+            darkMode: state.darkMode,
+            shareBaseUrl: state.shareBaseUrl
           }));
         } catch (e) { /* ignore */ }
       }
@@ -526,11 +1104,6 @@
           .replace(/'/g, '&#39;');
       }
 
-      function formatCurrency(amount) {
-        const num = Number(amount) || 0;
-        return state.currency + num.toLocaleString('en-IN');
-      }
-
       function formatDuration(sec) {
         const s = Math.max(0, Math.floor(sec || 0));
         const h = Math.floor(s / 3600);
@@ -539,43 +1112,488 @@
         return [h, m, r].map(v => String(v).padStart(2, '0')).join(':');
       }
 
-      function getTaskProgress(t) {
-        const list = t.checklist || [];
+      function getDeliveryCountdown(dateStr) {
+        if (!dateStr) return { text: 'No deadline', urgent: false };
+        const parts = dateStr.split('-');
+        if (parts.length !== 3) return { text: dateStr, urgent: false };
+        const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 23, 59, 59);
+        const diffMs = target - new Date();
+        if (diffMs <= 0) return { text: 'OVERDUE', urgent: true };
+        const totalSec = Math.floor(diffMs / 1000);
+        const d = Math.floor(totalSec / 86400);
+        const h = Math.floor((totalSec % 86400) / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        return {
+          text: `${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`,
+          urgent: d <= 2
+        };
+      }
+
+      function getProgress(order) {
+        const list = order.checklist || [];
         const total = list.length;
         const done = list.filter(c => c.done).length;
-        const pct = total > 0 ? Math.round((done / total) * 100) : (t.status === 'Done' ? 100 : 0);
+        const pct = total > 0 ? Math.round((done / total) * 100) : (order.status === 'Delivered' ? 100 : 0);
         const filled = Math.round(pct / 10);
         const orangeBar = '🟧'.repeat(filled) + '⬜'.repeat(10 - filled);
         return { pct, done, total, orangeBar: `${orangeBar} ${pct}%` };
       }
 
-      function getCountdownLabel(dateStr) {
-        if (!dateStr) return { text: 'Set Date', tone: 'muted' };
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const parts = dateStr.split('-');
-        if (parts.length !== 3) return { text: dateStr, tone: 'muted' };
-        const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-        const diffDays = Math.round((target - today) / 86400000);
-        if (diffDays < 0) return { text: `${Math.abs(diffDays)}d overdue`, tone: 'error' };
-        if (diffDays === 0) return { text: 'Due Today', tone: 'orange' };
-        if (diffDays === 1) return { text: 'Tomorrow', tone: 'orange' };
-        return { text: `In ${diffDays}d`, tone: 'orange' };
-      }
-
       function showToast(msg) {
         const el = document.getElementById('toastMsg');
-        el.textContent = msg;
-        el.classList.remove('hidden');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.add('hidden'), 2800);
+        if (el) el.textContent = msg;
       }
 
-      function updateClock() {
+      // ==================== CLIENT PORTAL RENDERER ====================
+      function openClientPortalView(order, fromStudioPreview) {
+        activeClientPortalOrder = order;
+        isPreviewingClientFromStudio = !!fromStudioPreview;
+        document.getElementById('studioCrmRoot').classList.add('hidden');
+        const root = document.getElementById('clientPortalRoot');
+        root.classList.remove('hidden');
+
+        const logoSrc = document.getElementById('spineLogoImg').getAttribute('src');
+        const p = getProgress(order);
+        const cd = getDeliveryCountdown(order.dueDate);
+        const barClass = order.status === 'Delivered' ? 'bar-green'
+          : order.status === 'In Revision' ? 'bar-purple'
+          : order.priority === 'Urgent' ? 'bar-rose' : 'bar-orange';
+
+        const statusBadgeClass = order.status === 'Delivered' ? 'grad-green'
+          : order.status === 'In Revision' ? 'grad-purple' : 'grad-orange';
+
+        const checklistHtml = (order.checklist || []).map(item => `
+          <div class="flex items-center justify-between gap-2 bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2.5 text-xs">
+            <div class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${item.done ? 'bg-emerald-500 text-white' : 'border-2 border-orange-500/60 text-orange-500'}">
+                ${item.done ? '✓' : '•'}
+              </span>
+              <span class="${item.done ? 'line-through text-[var(--muted-foreground)]' : 'font-semibold'}">${escapeHtml(item.text)}</span>
+            </div>
+            <span class="text-xs font-bold ${item.done ? 'text-emerald-500' : 'text-orange-500'}">${item.done ? 'Completed' : 'In Progress'}</span>
+          </div>
+        `).join('');
+
+        const revHtml = (order.revisions || []).length > 0
+          ? (order.revisions || []).map((r, i) => `
+              <div class="text-xs bg-purple-500/10 border border-purple-500/30 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                <span><strong class="text-purple-500">Revision #${i + 1}:</strong> ${escapeHtml(r.text)}</span>
+                <span class="font-bold ${r.resolved ? 'text-emerald-500' : 'text-purple-500'}">${r.resolved ? 'Done' : 'Working'}</span>
+              </div>
+            `).join('')
+          : `<p class="text-xs text-[var(--muted-foreground)]">No revisions requested yet.</p>`;
+
+        const basePrice = Number(order.price) || 20000;
+        const extra15 = Math.round(basePrice * 0.15);
+        const isExpress = !!order.expressDelivery;
+        const totalOrderPrice = isExpress ? basePrice + extra15 : basePrice;
+
+        root.innerHTML = `
+          ${fromStudioPreview ? `
+            <div class="bg-sky-500/15 border border-sky-500/40 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-sky-600 dark:text-sky-400">Previewing Client End View (This is what ${escapeHtml(order.client)} sees)</span>
+              <button id="exitClientPreviewBtn" type="button" class="text-xs font-bold px-3 py-1 rounded-lg grad-orange text-white cursor-pointer">← Back to Studio CRM</button>
+            </div>
+          ` : ''}
+
+          <!-- Client Portal Branded Header -->
+          <div class="bg-[var(--card)] border-2 border-orange-500/40 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div class="flex items-center gap-3">
+              <div class="bg-white rounded-xl px-3 py-1.5 border border-orange-500/25">
+                <img src="${logoSrc}" alt="SPINE Creative Studio" class="h-9 w-auto object-contain" />
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-orange-500">Live Client Project Tracker</div>
+                <div class="text-base font-bold">Hello, ${escapeHtml(order.client)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">#${escapeHtml(order.orderNo)}</span>
+              <span class="text-xs font-bold px-3 py-1 rounded-full ${statusBadgeClass} text-white">${escapeHtml(order.status)}</span>
+              ${isExpress ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500 text-white">⚡ 1-Day Express (+15%)</span>` : ''}
+              ${order.paymentStatus === 'Full Paid' ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/35">Full Paid</span>` : ''}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- LEFT 8 COLS: Progress + Deliverables + Revisions -->
+            <div class="lg:col-span-8 space-y-5 min-w-0">
+              <!-- Project Progress Hero + Animated PC Editor -->
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <div class="space-y-1 flex-1 min-w-0">
+                    <div class="text-xs font-semibold text-[var(--muted-foreground)]">${escapeHtml(order.category)}</div>
+                    <h2 class="text-lg sm:text-xl font-extrabold leading-snug">${escapeHtml(order.title)}</h2>
+                    <div class="text-xs text-[var(--muted-foreground)]">
+                      Estimated Delivery Countdown: <span id="clientPortalCountdown" class="font-mono font-bold text-orange-500 tabular-nums">${escapeHtml(cd.text)}</span>
+                    </div>
+                  </div>
+
+                  <!-- Live Working Editor Mini Animation -->
+                  <div class="bg-[var(--content)] border border-orange-500/30 rounded-xl px-3 py-2 flex items-center gap-2.5 shrink-0">
+                    <svg viewBox="0 0 110 82" class="w-16 h-12" aria-label="Editor working on PC">
+                      <rect x="6" y="66" width="98" height="6" rx="3" fill="#ea580c" opacity="0.28" />
+                      <rect x="44" y="16" width="52" height="40" rx="5" fill="#1e293b" stroke="#f97316" stroke-width="2" />
+                      <g class="anim-glow">
+                        <rect x="48" y="21" width="44" height="15" rx="2" fill="#0f172a" />
+                        <polygon points="56,25 56,32 63,28.5" fill="#fb923c" />
+                        <rect class="anim-eq-1" x="72" y="24" width="3" height="9" rx="1" fill="#f97316" />
+                        <rect class="anim-eq-2" x="77" y="23" width="3" height="10" rx="1" fill="#fb923c" />
+                        <rect class="anim-eq-3" x="82" y="25" width="3" height="8" rx="1" fill="#38bdf8" />
+                        <rect x="48" y="39" width="38" height="4" rx="1.5" fill="#f97316" />
+                        <rect x="48" y="46" width="30" height="4" rx="1.5" fill="#a855f7" />
+                        <g class="anim-playhead"><line x1="50" y1="37" x2="50" y2="52" stroke="#ffffff" stroke-width="1.5" /></g>
+                      </g>
+                      <path d="M12,66 C12,50 38,50 38,66 Z" fill="#f97316" />
+                      <g class="anim-head"><circle cx="25" cy="36" r="10.5" fill="#fdba74" /><path d="M13.5,35 C13.5,22 36.5,22 36.5,35" fill="none" stroke="#ea580c" stroke-width="2.6" /></g>
+                      <circle class="anim-hand-l" cx="35" cy="61" r="3.2" fill="#fdba74" />
+                      <circle class="anim-hand-r" cx="43" cy="61" r="3.2" fill="#fdba74" />
+                    </svg>
+                    <div class="text-xs leading-tight">
+                      <div class="font-bold text-orange-500 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-orange-500 pulse-dot"></span> Studio Active</div>
+                      <div class="text-[var(--muted-foreground)]">Editor working on PC</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Big Shining Progress Bar -->
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-semibold text-[var(--muted-foreground)]">Project Progress (${p.done} of ${p.total} milestones done)</span>
+                    <span class="text-lg font-extrabold text-orange-500 tabular-nums">${p.pct}%</span>
+                  </div>
+                  <div class="w-full h-4 rounded-full bg-[var(--content)] border border-orange-500/30 overflow-hidden">
+                    <div class="h-full rounded-full ${barClass} progress-fill-shine transition-all duration-500" style="width: ${Math.max(p.pct, 6)}%;"></div>
+                  </div>
+                </div>
+
+                ${order.notes ? `<div class="text-xs bg-[var(--content)] border-l-4 border-orange-500 rounded-xl p-3 leading-relaxed">${escapeHtml(order.notes)}</div>` : ''}
+              </div>
+
+              <!-- Milestones Checklist -->
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3 shadow-sm">
+                <h3 class="text-sm font-bold text-orange-500 uppercase tracking-wider">Deliverables Progress</h3>
+                <div class="space-y-2">${checklistHtml}</div>
+              </div>
+
+              <!-- Client Revision & Media Send Box (IMAGE, AUDIO, VIDEO) -->
+              <div class="bg-[var(--card)] border-2 border-purple-500/35 rounded-2xl p-5 space-y-4 shadow-sm">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <div>
+                    <h3 class="text-sm font-bold text-purple-500 uppercase tracking-wider">Revisions &amp; Send Media to Studio</h3>
+                    <p class="text-xs text-[var(--muted-foreground)]">Attach images, audio/voice notes, or video clips directly to SPINE Creative Studio</p>
+                  </div>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30">Media Ready</span>
+                </div>
+
+                <!-- Existing Revision Items -->
+                <div class="space-y-2">${revHtml}</div>
+
+                <!-- Sent Media & Messages Thread -->
+                <div id="clientMediaThread" class="space-y-2.5"></div>
+
+                <!-- Send Feedback + Attach Image / Audio / Video Form -->
+                <form id="clientFeedbackForm" class="pt-3 border-t border-[var(--border)] space-y-3">
+                  <textarea id="clientFeedbackInput" rows="2" placeholder="Write revision instructions, feedback, or media notes for our editors..." class="w-full text-xs bg-[var(--content)] border border-purple-500/35 rounded-xl px-3 py-2.5"></textarea>
+
+                  <!-- Hidden File Inputs -->
+                  <input id="clientImageInput" type="file" accept="image/*" multiple class="hidden" />
+                  <input id="clientAudioInput" type="file" accept="audio/*" multiple class="hidden" />
+                  <input id="clientVideoInput" type="file" accept="video/*" multiple class="hidden" />
+
+                  <!-- Color-Coded Media Attach Buttons -->
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button id="btnAttachImage" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl border border-sky-500/45 bg-sky-500/10 text-sky-600 dark:text-sky-400 hover:bg-sky-500/20 cursor-pointer">
+                      🖼️ Image
+                    </button>
+                    <button id="btnAttachAudio" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl border border-emerald-500/45 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 cursor-pointer">
+                      🎵 Audio
+                    </button>
+                    <button id="btnRecordVoice" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl border border-rose-500/45 bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 cursor-pointer">
+                      🎙️ Record Voice
+                    </button>
+                    <button id="btnAttachVideo" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl border border-orange-500/45 bg-orange-500/10 text-orange-600 dark:text-orange-400 hover:bg-orange-500/20 cursor-pointer">
+                      🎬 Video
+                    </button>
+                  </div>
+
+                  <!-- Optional Cloud Media Link -->
+                  <input id="clientMediaLinkInput" type="url" placeholder="Optional: Paste Google Drive / WeTransfer link for large raw files..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+
+                  <!-- Staged Attachments Preview Queue -->
+                  <div id="clientStagedMedia" class="hidden space-y-2 bg-[var(--content)] border border-purple-500/30 rounded-xl p-3"></div>
+
+                  <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+                    <span id="clientFeedbackStatus" class="text-xs font-semibold text-purple-500"></span>
+                    <button type="submit" class="text-xs font-bold px-4 py-2 rounded-xl grad-purple text-white hover:opacity-90 cursor-pointer shadow-sm">
+                      Send Message &amp; Media to Studio
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- RIGHT 4 COLS: CLIENT EXTRA ADD-ON SIDEBAR (RAPID DELIVERY 1 DAY · +15%) -->
+            <aside class="lg:col-span-4 space-y-4 min-w-0 lg:sticky lg:top-5">
+              <div class="bg-[var(--card)] border-2 border-amber-500/50 rounded-2xl p-4 space-y-3.5 shadow-sm">
+                <div class="pb-2 border-b border-[var(--border)]">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-white">⚡ EXTRA ADD-ON</span>
+                  <h3 class="text-sm font-extrabold mt-1">Need Faster Delivery?</h3>
+                </div>
+
+                <div class="rounded-xl border-2 border-amber-500/45 bg-amber-500/10 p-3 space-y-2.5">
+                  <label class="flex items-start justify-between gap-2 cursor-pointer">
+                    <div class="space-y-0.5">
+                      <div class="text-xs font-extrabold text-amber-600 dark:text-amber-400">⚡ Rapid Delivery — 1 Day</div>
+                      <p class="text-xs text-[var(--muted-foreground)] leading-snug">
+                        Upgrade to 1-day priority delivery. Extra cost is <strong>15%</strong> of the project price.
+                      </p>
+                    </div>
+                    <input id="clientExpressToggle" type="checkbox" ${isExpress ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-amber-500 cursor-pointer shrink-0" />
+                  </label>
+
+                  <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5 space-y-1.5 text-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[var(--muted-foreground)]">Project Price</span>
+                      <span class="font-semibold tabular-nums">${formatMoney(basePrice)}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="font-semibold text-amber-600 dark:text-amber-400">1-Day Rapid (+15%)</span>
+                      <span id="clientExtraAmt" class="font-bold tabular-nums text-amber-600 dark:text-amber-400">+${formatMoney(extra15)}</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-1.5 border-t border-[var(--border)]">
+                      <span class="font-bold">Updated Total</span>
+                      <span id="clientTotalAmt" class="text-sm font-extrabold tabular-nums text-orange-500">${formatMoney(totalOrderPrice)}</span>
+                    </div>
+                  </div>
+
+                  <button id="clientRequestExpressBtn" type="button" class="w-full text-xs font-bold py-2 px-3 rounded-xl grad-orange text-white hover:opacity-90 cursor-pointer shadow-sm">
+                    ⚡ Request 1-Day Rapid Delivery (+15%)
+                  </button>
+                  <div id="clientExpressStatus" class="text-xs font-semibold text-amber-600 dark:text-amber-400 text-center"></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        `;
+
+        // Client Media Attachment & Thread State (Backed by IndexedDB -> Synced Live to Studio Inbox!)
+        const threadKey = order.orderNo || 'SPN';
+        let stagedMedia = [];
+        let mediaRecorder = null;
+        let recordedChunks = [];
+
+        function renderStagedMedia() {
+          const box = document.getElementById('clientStagedMedia');
+          if (!box) return;
+          if (stagedMedia.length === 0) {
+            box.classList.add('hidden');
+            box.innerHTML = '';
+            return;
+          }
+          box.classList.remove('hidden');
+          box.innerHTML = `
+            <div class="text-xs font-bold text-purple-500">Attached Media Ready to Send (${stagedMedia.length})</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${stagedMedia.map((m, idx) => renderSharedMediaCard(m, { removableIdx: idx, showDownload: false })).join('')}
+            </div>
+          `;
+        }
+
+        function renderMediaThread() {
+          const threadEl = document.getElementById('clientMediaThread');
+          if (!threadEl) return;
+          const entries = receivedMediaEntries.filter(e => e.orderNo === threadKey);
+          if (entries.length === 0) {
+            threadEl.innerHTML = '';
+            return;
+          }
+          threadEl.innerHTML = `
+            <div class="text-xs font-bold uppercase tracking-wider text-purple-500 pt-1">Sent Messages &amp; Media (${entries.length})</div>
+            ${entries.map(entry => `
+              <div class="bg-[var(--content)] border border-purple-500/30 rounded-xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="font-bold text-purple-600 dark:text-purple-400">${escapeHtml(order.client)} · Delivered to Studio</span>
+                  <span class="text-[var(--muted-foreground)]">${escapeHtml(entry.time)}</span>
+                </div>
+                ${entry.text ? `<p class="text-xs leading-relaxed">${escapeHtml(entry.text)}</p>` : ''}
+                ${entry.link ? `<a href="${escapeHtml(entry.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-sky-500 underline break-all">🔗 ${escapeHtml(entry.link)}</a>` : ''}
+                ${entry.files && entry.files.length > 0 ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${entry.files.map(f => renderSharedMediaCard(f, { removableIdx: null, showDownload: true })).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          `;
+        }
+
+        function stageFiles(fileList, kind) {
+          Array.from(fileList || []).forEach(file => {
+            const url = URL.createObjectURL(file);
+            stagedMedia.push({ kind, name: file.name, size: file.size, type: file.type, blob: file, url });
+          });
+          renderStagedMedia();
+          document.getElementById('clientFeedbackStatus').textContent = `${stagedMedia.length} media file(s) attached — ready to send!`;
+        }
+
+        document.getElementById('btnAttachImage').addEventListener('click', () => document.getElementById('clientImageInput').click());
+        document.getElementById('btnAttachAudio').addEventListener('click', () => document.getElementById('clientAudioInput').click());
+        document.getElementById('btnAttachVideo').addEventListener('click', () => document.getElementById('clientVideoInput').click());
+
+        document.getElementById('clientImageInput').addEventListener('change', e => { stageFiles(e.target.files, 'image'); e.target.value = ''; });
+        document.getElementById('clientAudioInput').addEventListener('change', e => { stageFiles(e.target.files, 'audio'); e.target.value = ''; });
+        document.getElementById('clientVideoInput').addEventListener('change', e => { stageFiles(e.target.files, 'video'); e.target.value = ''; });
+
+        // Built-in Voice Note Recorder
+        const recBtn = document.getElementById('btnRecordVoice');
+        recBtn.addEventListener('click', async () => {
+          const statusEl = document.getElementById('clientFeedbackStatus');
+          if (mediaRecorder && mediaRecorder.state === 'recording') {
+            mediaRecorder.stop();
+            recBtn.textContent = '🎙️ Record Voice';
+            recBtn.className = 'text-xs font-bold px-3 py-1.5 rounded-xl border border-rose-500/45 bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 cursor-pointer';
+            return;
+          }
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+            statusEl.textContent = 'Voice recording not supported in this browser — use "🎵 Audio" to attach an audio file.';
+            return;
+          }
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            recordedChunks = [];
+            mediaRecorder = new MediaRecorder(stream);
+            mediaRecorder.ondataavailable = ev => { if (ev.data.size > 0) recordedChunks.push(ev.data); };
+            mediaRecorder.onstop = () => {
+              const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+              const url = URL.createObjectURL(blob);
+              stagedMedia.push({ kind: 'audio', name: `Voice-Note-${new Date().toLocaleTimeString().replace(/[: ]/g, '-')}.webm`, size: blob.size, type: 'audio/webm', blob, url });
+              stream.getTracks().forEach(t => t.stop());
+              renderStagedMedia();
+              statusEl.textContent = 'Voice note recorded & attached!';
+            };
+            mediaRecorder.start();
+            recBtn.textContent = '⏹ Stop Recording';
+            recBtn.className = 'text-xs font-bold px-3 py-1.5 rounded-xl bg-rose-500 text-white cursor-pointer';
+            statusEl.textContent = 'Recording voice note... click "Stop Recording" when done.';
+          } catch (err) {
+            statusEl.textContent = 'Microphone permission blocked — use "🎵 Audio" to attach an audio file instead.';
+          }
+        });
+
+        document.getElementById('clientStagedMedia').addEventListener('click', e => {
+          const rmBtn = e.target.closest('[data-remove-staged]');
+          if (!rmBtn) return;
+          const idx = Number(rmBtn.dataset.removeStaged);
+          stagedMedia.splice(idx, 1);
+          renderStagedMedia();
+        });
+
+        loadAllMediaFromDB().then(() => renderMediaThread());
+
+        const exitBtn = document.getElementById('exitClientPreviewBtn');
+        if (exitBtn) {
+          exitBtn.addEventListener('click', () => {
+            if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop();
+            activeClientPortalOrder = null;
+            isPreviewingClientFromStudio = false;
+            root.classList.add('hidden');
+            document.getElementById('studioCrmRoot').classList.remove('hidden');
+            renderAll();
+          });
+        }
+
+        const cToggle = document.getElementById('clientExpressToggle');
+        if (cToggle) {
+          cToggle.addEventListener('change', () => {
+            const checked = cToggle.checked;
+            document.getElementById('clientTotalAmt').textContent = formatMoney(checked ? basePrice + extra15 : basePrice);
+          });
+        }
+
+        const cReqBtn = document.getElementById('clientRequestExpressBtn');
+        if (cReqBtn) {
+          cReqBtn.addEventListener('click', async () => {
+            const msg = `SPINE Rapid Delivery Add-On Request — #${order.orderNo} (${order.client} · ${order.title}): 1-Day Rapid Delivery (+15% extra = +${formatMoney(extra15)}, Total: ${formatMoney(basePrice + extra15)})`;
+            if (isPreviewingClientFromStudio) {
+              const realOrder = state.orders.find(o => o.orderNo === order.orderNo);
+              if (realOrder) {
+                realOrder.expressDelivery = true;
+                realOrder.dueDate = plusDaysISO(1);
+                saveState();
+                renderAll();
+                openClientPortalView(realOrder, true);
+                document.getElementById('clientExpressStatus').textContent = '1-Day Rapid Delivery (+15%) applied!';
+                return;
+              }
+            }
+            try {
+              await navigator.clipboard.writeText(msg);
+              document.getElementById('clientExpressStatus').textContent = 'Copied 1-Day Express request! Send to SPINE Studio.';
+            } catch (err) {
+              document.getElementById('clientExpressStatus').textContent = msg;
+            }
+          });
+        }
+
+        const fbForm = document.getElementById('clientFeedbackForm');
+        if (fbForm) {
+          fbForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const txt = document.getElementById('clientFeedbackInput').value.trim();
+            const link = document.getElementById('clientMediaLinkInput').value.trim();
+            if (!txt && !link && stagedMedia.length === 0) {
+              document.getElementById('clientFeedbackStatus').textContent = 'Type a message, paste a link, or attach an image/audio/video first.';
+              return;
+            }
+            const sentFiles = [...stagedMedia];
+            const mediaSummary = sentFiles.map(f => `[${f.kind.toUpperCase()}: ${f.name}]`).join(', ');
+            const entry = {
+              id: 'media-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+              orderNo: threadKey,
+              client: order.client,
+              projectTitle: order.title,
+              text: txt,
+              link,
+              files: sentFiles,
+              time: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+              createdAt: Date.now()
+            };
+
+            await saveMediaEntryToDB(entry);
+            stagedMedia = [];
+            document.getElementById('clientFeedbackInput').value = '';
+            document.getElementById('clientMediaLinkInput').value = '';
+            renderStagedMedia();
+            renderMediaThread();
+
+            const revLine = [txt, mediaSummary ? `Media: ${mediaSummary}` : '', link ? `Link: ${link}` : ''].filter(Boolean).join(' · ');
+            const realOrder = state.orders.find(o => o.orderNo === order.orderNo);
+            if (realOrder) {
+              realOrder.revisions.push({ text: revLine, date: new Date().toLocaleDateString(), resolved: false });
+              if (txt) realOrder.status = 'In Revision';
+              saveState();
+              renderAll();
+            }
+
+            document.getElementById('clientFeedbackStatus').textContent = 'Sent! Images, audio & videos are now live in SPINE Studio Media Inbox!';
+          });
+        }
+      }
+
+      // 1-second master tick
+      function tickEverySecond() {
         const now = new Date();
         const h = now.getHours();
         const m = now.getMinutes();
         const s = now.getSeconds();
+
+        if (activeClientPortalOrder) {
+          const el = document.getElementById('clientPortalCountdown');
+          if (el) el.textContent = getDeliveryCountdown(activeClientPortalOrder.dueDate).text;
+          return;
+        }
 
         if (state.use24h) {
           document.getElementById('digitalHM').textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
@@ -587,406 +1605,491 @@
           document.getElementById('digitalPeriod').textContent = period;
         }
         document.getElementById('digitalSecBadge').textContent = `${String(s).padStart(2, '0')}s`;
-        document.getElementById('digitalDate').textContent = now.toLocaleDateString(undefined, {
-          weekday: 'long',
-          year: 'numeric',
-          month: 'short',
-          day: 'numeric'
+        document.getElementById('digitalDate').textContent = now.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+
+        document.getElementById('secondHand').setAttribute('transform', `rotate(${s * 6})`);
+        document.getElementById('minuteHand').setAttribute('transform', `rotate(${m * 6 + s * 0.1})`);
+        document.getElementById('hourHand').setAttribute('transform', `rotate(${(h % 12) * 30 + m * 0.5})`);
+
+        let anyRunning = false;
+        state.orders.forEach(order => {
+          if (order.timerRunning) {
+            order.loggedSeconds = (order.loggedSeconds || 0) + 1;
+            anyRunning = true;
+            const timerEl = document.getElementById(`timer-val-${order.id}`);
+            const secEl = document.getElementById(`timer-sec-${order.id}`);
+            if (timerEl) timerEl.textContent = formatDuration(order.loggedSeconds);
+            if (secEl) secEl.textContent = `${order.loggedSeconds}s`;
+          }
+          const cdEl = document.getElementById(`cd-val-${order.id}`);
+          if (cdEl) cdEl.textContent = getDeliveryCountdown(order.dueDate).text;
         });
 
-        const secDeg = s * 6;
-        const minDeg = m * 6 + s * 0.1;
-        const hourDeg = (h % 12) * 30 + m * 0.5;
-        document.getElementById('secondHand').setAttribute('transform', `rotate(${secDeg})`);
-        document.getElementById('minuteHand').setAttribute('transform', `rotate(${minDeg})`);
-        document.getElementById('hourHand').setAttribute('transform', `rotate(${hourDeg})`);
-      }
-
-      function syncTimerUI() {
-        const shownSec = timerMode === 'stopwatch' ? timerElapsed : timerRemaining;
-        document.getElementById('timerDisplay').textContent = formatDuration(shownSec);
-        document.getElementById('secCounterTotal').textContent = `${timerElapsed.toLocaleString()} sec`;
-        document.getElementById('timerStartPause').textContent = timerRunning ? 'Pause' : 'Start Timer';
-
-        const swBtn = document.getElementById('modeStopwatch');
-        const cdBtn = document.getElementById('modeCountdown');
-        if (timerMode === 'stopwatch') {
-          swBtn.className = 'px-2 py-0.5 rounded-md font-semibold cursor-pointer bg-orange-500 text-white';
-          cdBtn.className = 'px-2 py-0.5 rounded-md font-medium cursor-pointer text-[var(--muted-foreground)]';
-        } else {
-          cdBtn.className = 'px-2 py-0.5 rounded-md font-semibold cursor-pointer bg-orange-500 text-white';
-          swBtn.className = 'px-2 py-0.5 rounded-md font-medium cursor-pointer text-[var(--muted-foreground)]';
-        }
-
-        const select = document.getElementById('timerTaskSelect');
-        select.innerHTML = state.tasks.map(t =>
-          `<option value="${escapeHtml(t.id)}" ${t.id === selectedTimerTaskId ? 'selected' : ''}>${t.priority === 'Urgent' ? '[URGENT] ' : ''}${escapeHtml(t.client)} — ${escapeHtml(t.title)}</option>`
-        ).join('');
-
-        const active = state.tasks.find(t => t.id === selectedTimerTaskId) || state.tasks[0];
-        if (active) {
-          selectedTimerTaskId = active.id;
-          select.value = active.id;
-          document.getElementById('timerTaskLabel').textContent = `${active.client} — ${active.title}`;
+        if (anyRunning) {
+          updateTimeKPIs();
+          saveState();
         }
       }
 
-      function startPauseTimer() {
-        if (timerRunning) {
-          clearInterval(timerInterval);
-          timerRunning = false;
-        } else {
-          timerRunning = true;
-          timerInterval = setInterval(() => {
-            timerElapsed += 1;
-            if (timerMode === 'countdown') {
-              if (timerRemaining > 0) {
-                timerRemaining -= 1;
-              } else {
-                clearInterval(timerInterval);
-                timerRunning = false;
-                showToast('25m Sprint finished! Click Log Time to save.');
-              }
-            }
-            const shown = timerMode === 'stopwatch' ? timerElapsed : timerRemaining;
-            document.getElementById('timerDisplay').textContent = formatDuration(shown);
-            document.getElementById('secCounterTotal').textContent = `${timerElapsed.toLocaleString()} sec`;
-          }, 1000);
-        }
-        syncTimerUI();
+      function updateTimeKPIs() {
+        const totalSec = state.orders.reduce((sum, o) => sum + (o.loggedSeconds || 0), 0);
+        const runningCount = state.orders.filter(o => o.timerRunning).length;
+        document.getElementById('kpiTotalTime').textContent = formatDuration(totalSec);
+        document.getElementById('kpiTotalSec').textContent = `${totalSec.toLocaleString()} sec logged`;
+        document.getElementById('activeTimersBadge').textContent = runningCount > 0 ? `${runningCount} running` : '0 running';
       }
 
-      function logTimerToTask() {
-        if (timerElapsed <= 0) {
-          showToast('Start timer first to log seconds.');
+      function renderKPIsAndTabs() {
+        const inProg = state.orders.filter(o => o.status === 'In Progress');
+        const inRev = state.orders.filter(o => o.status === 'In Revision');
+        const delivered = state.orders.filter(o => o.status === 'Delivered');
+        const urgent = state.orders.filter(o => o.priority === 'Urgent' && o.status !== 'Delivered');
+
+        let totalDone = 0, totalItems = 0, totalOpenRevs = 0;
+        state.orders.forEach(o => {
+          (o.checklist || []).forEach(c => { totalItems++; if (c.done) totalDone++; });
+          (o.revisions || []).forEach(r => { if (!r.resolved) totalOpenRevs++; });
+        });
+        const overallPct = totalItems > 0 ? Math.round((totalDone / totalItems) * 100) : 0;
+
+        document.getElementById('kpiInProgress').textContent = inProg.length;
+        document.getElementById('kpiOverallPct').textContent = `Overall: ${overallPct}% done`;
+        document.getElementById('kpiUrgent').textContent = urgent.length;
+        document.getElementById('kpiRevisions').textContent = totalOpenRevs;
+        document.getElementById('kpiRevProjects').textContent = `${inRev.length} order${inRev.length === 1 ? '' : 's'} in revision`;
+        document.getElementById('kpiShareReady').textContent = state.orders.length;
+
+        document.getElementById('pipelineSummaryText').textContent = `${totalDone}/${totalItems} deliverables completed`;
+        document.getElementById('pipelinePctText').textContent = `${overallPct}%`;
+        document.getElementById('pipelineBar').style.width = `${Math.max(overallPct, 6)}%`;
+
+        document.getElementById('cntInProgress').textContent = inProg.length;
+        document.getElementById('cntRevision').textContent = inRev.length;
+        document.getElementById('cntUrgent').textContent = urgent.length;
+        document.getElementById('cntDelivered').textContent = delivered.length;
+        document.getElementById('cntAll').textContent = state.orders.length;
+
+        updateTimeKPIs();
+
+        const tabActiveStyle = {
+          'In Progress': 'grad-orange text-white border-orange-500',
+          'In Revision': 'grad-purple text-white border-purple-500',
+          'Urgent': 'grad-rose text-white border-rose-500',
+          'Delivered': 'grad-green text-white border-emerald-500',
+          'all': 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]'
+        };
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const f = btn.dataset.filter;
+          if (f === state.filter) {
+            btn.className = `tab-btn text-xs font-bold px-3 py-1.5 rounded-lg border cursor-pointer ${tabActiveStyle[f]}`;
+          } else {
+            btn.className = 'tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500/60 cursor-pointer';
+          }
+        });
+      }
+
+      function renderOrdersList() {
+        const container = document.getElementById('ordersListContainer');
+        const q = state.search.trim().toLowerCase();
+
+        const filtered = state.orders.filter(o => {
+          if (state.filter === 'Urgent' && !(o.priority === 'Urgent' && o.status !== 'Delivered')) return false;
+          if (state.filter !== 'all' && state.filter !== 'Urgent' && o.status !== state.filter) return false;
+          if (!q) return true;
+          const text = [o.orderNo, o.client, o.title, o.category, o.status, o.paymentStatus, o.notes,
+            ...(o.checklist || []).map(c => c.text),
+            ...(o.revisions || []).map(r => r.text)
+          ].join(' ').toLowerCase();
+          return text.includes(q);
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="p-8 text-center space-y-1.5">
+              <div class="text-sm font-bold">No orders in "${escapeHtml(state.filter)}"</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Switch tabs above or click "+ New Order" to add a project.</p>
+            </div>
+          `;
           return;
         }
-        const task = state.tasks.find(t => t.id === selectedTimerTaskId);
-        if (!task) return;
-        task.loggedSeconds = (task.loggedSeconds || 0) + timerElapsed;
-        const addedSec = timerElapsed;
-        clearInterval(timerInterval);
-        timerRunning = false;
-        timerElapsed = 0;
-        timerRemaining = SPRINT_SECONDS;
-        saveState();
-        renderAll();
-        showToast(`Logged ${addedSec}s (${formatDuration(addedSec)}) to ${task.client}`);
+
+        container.innerHTML = filtered.map(order => {
+          const p = getProgress(order);
+          const cd = getDeliveryCountdown(order.dueDate);
+          const openRevs = (order.revisions || []).filter(r => !r.resolved).length;
+          const isUrgent = order.priority === 'Urgent' && order.status !== 'Delivered';
+
+          let leftAccent = 'border-l-4 border-l-orange-500';
+          let barClass = 'bar-orange';
+          if (order.status === 'Delivered') { leftAccent = 'border-l-4 border-l-emerald-500'; barClass = 'bar-green'; }
+          else if (order.status === 'In Revision') { leftAccent = 'border-l-4 border-l-purple-500'; barClass = 'bar-purple'; }
+          else if (isUrgent) { leftAccent = 'border-l-4 border-l-rose-500'; barClass = 'bar-rose'; }
+
+          const initials = order.client.split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+          const avatarGrad = order.status === 'Delivered' ? 'grad-green'
+            : order.status === 'In Revision' ? 'grad-purple'
+            : isUrgent ? 'grad-rose' : 'grad-orange';
+
+          const paymentPill = order.paymentStatus === 'Full Paid'
+            ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/35">Full Paid</span>`
+            : `<span class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">Active</span>`;
+
+          const statusSelectColor = order.status === 'Delivered'
+            ? 'border-emerald-500/60 text-emerald-600 dark:text-emerald-400'
+            : order.status === 'In Revision'
+              ? 'border-purple-500/60 text-purple-600 dark:text-purple-400'
+              : 'border-orange-500/60 text-orange-600 dark:text-orange-400';
+
+          const checklistHtml = (order.checklist || []).map((item, idx) => `
+            <label class="flex items-start gap-2 text-xs cursor-pointer py-0.5">
+              <input type="checkbox" data-action="toggle-check" data-id="${escapeHtml(order.id)}" data-idx="${idx}" ${item.done ? 'checked' : ''} class="mt-0.5 accent-orange-500 cursor-pointer" />
+              <span class="${item.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${escapeHtml(item.text)}</span>
+            </label>
+          `).join('');
+
+          const revsHtml = (order.revisions || []).length > 0
+            ? (order.revisions || []).map((r, rIdx) => `
+                <div class="flex items-start justify-between gap-2 text-xs bg-purple-500/10 border border-purple-500/25 rounded-lg px-2.5 py-1.5">
+                  <label class="flex items-start gap-2 cursor-pointer">
+                    <input type="checkbox" data-action="toggle-rev" data-id="${escapeHtml(order.id)}" data-ridx="${rIdx}" ${r.resolved ? 'checked' : ''} class="mt-0.5 accent-purple-600 cursor-pointer" />
+                    <span class="${r.resolved ? 'line-through text-[var(--muted-foreground)]' : ''}">
+                      <strong class="text-purple-600 dark:text-purple-400">Rev #${rIdx + 1}:</strong> ${escapeHtml(r.text)}
+                    </span>
+                  </label>
+                  <span class="text-xs text-[var(--muted-foreground)] shrink-0">${escapeHtml(r.date || '')}</span>
+                </div>
+              `).join('')
+            : `<p class="text-xs text-[var(--muted-foreground)]">No client revisions logged yet.</p>`;
+
+          return `
+            <div class="${leftAccent} p-3.5 sm:p-4 hover:bg-[var(--content)]/45 transition-colors">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+
+                <!-- Col 1: Order # + Client + Title -->
+                <div class="lg:col-span-3 flex items-start gap-2.5 min-w-0">
+                  <div class="w-9 h-9 rounded-xl ${avatarGrad} text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
+                    ${escapeHtml(initials)}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-xs font-mono font-bold text-[var(--muted-foreground)]">#${escapeHtml(order.orderNo)}</span>
+                      <span class="text-xs font-bold text-orange-600 dark:text-orange-400">${escapeHtml(order.client)}</span>
+                      ${isUrgent ? `<span class="text-xs font-bold px-1.5 py-0.2 rounded grad-rose text-white">URGENT</span>` : ''}
+                      ${order.expressDelivery ? `<span class="text-xs font-bold px-1.5 py-0.2 rounded bg-amber-500 text-white">⚡ 1-Day (+15%)</span>` : ''}
+                    </div>
+                    <div class="text-sm font-bold leading-snug mt-0.5">${escapeHtml(order.title)}</div>
+                    <button type="button" data-action="toggle-expand" data-id="${escapeHtml(order.id)}" class="text-xs text-orange-500 font-semibold hover:underline cursor-pointer mt-1">
+                      ${order.expanded ? '▾ Hide Tasks & Revisions' : `▸ Show Tasks (${p.done}/${p.total}) & Revisions (${openRevs})`}
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Col 2: Animated Shining Progress Bar -->
+                <div class="lg:col-span-2 space-y-1.5 min-w-0">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-[var(--muted-foreground)]">${p.done}/${p.total} tasks</span>
+                    <span class="font-bold tabular-nums text-orange-500">${p.pct}%</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+                    <div class="h-full rounded-full ${barClass} progress-fill-shine transition-all duration-500" style="width: ${Math.max(p.pct, 8)}%;"></div>
+                  </div>
+                </div>
+
+                <!-- Col 3: PER-PROJECT CLOCK TIMER + DELIVERY COUNTDOWN -->
+                <div class="lg:col-span-3 bg-[var(--content)] border ${order.timerRunning ? 'border-orange-500' : 'border-[var(--border)]'} rounded-xl p-2.5 space-y-1.5 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        ${order.timerRunning ? `<span class="w-2 h-2 rounded-full bg-orange-500 pulse-dot"></span>` : ''}
+                        <span id="timer-val-${escapeHtml(order.id)}" class="font-mono text-sm font-bold tabular-nums ${order.timerRunning ? 'text-orange-500' : 'text-[var(--foreground)]'}">${formatDuration(order.loggedSeconds)}</span>
+                        <span id="timer-sec-${escapeHtml(order.id)}" class="font-mono text-xs text-orange-500 font-semibold tabular-nums">${order.loggedSeconds || 0}s</span>
+                      </div>
+                      <div class="text-xs text-[var(--muted-foreground)] flex items-center gap-1 mt-0.5">
+                        <span>Due:</span>
+                        <span id="cd-val-${escapeHtml(order.id)}" class="font-mono font-semibold ${cd.urgent ? 'text-rose-500' : 'text-[var(--foreground)]'} tabular-nums">${escapeHtml(cd.text)}</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" data-action="toggle-timer" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2.5 py-1 rounded-lg ${order.timerRunning ? 'bg-rose-500 text-white' : 'grad-orange text-white'} cursor-pointer">
+                        ${order.timerRunning ? 'Pause' : 'Start'}
+                      </button>
+                      <button type="button" data-action="reset-timer" data-id="${escapeHtml(order.id)}" title="Reset project timer" class="text-xs px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+                        ↺
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Col 4: Status Selector + Client Revision Controls -->
+                <div class="lg:col-span-2 flex flex-wrap lg:flex-col items-start gap-1.5">
+                  <select data-action="change-status" data-id="${escapeHtml(order.id)}" class="w-full max-w-[155px] text-xs font-bold rounded-lg px-2 py-1 border bg-[var(--content)] cursor-pointer ${statusSelectColor}">
+                    <option value="In Progress" ${order.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                    <option value="In Revision" ${order.status === 'In Revision' ? 'selected' : ''}>In Revision</option>
+                    <option value="Delivered" ${order.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                  </select>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${openRevs > 0 ? 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/35' : 'bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]'}">
+                      ${openRevs} Rev${openRevs === 1 ? '' : 's'}
+                    </span>
+                    <button type="button" data-action="open-rev" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2 py-0.5 rounded-lg grad-purple text-white hover:opacity-90 cursor-pointer">
+                      + Rev
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Col 5: Client Portal Share Link + Payment Badge + Actions -->
+                <div class="lg:col-span-2 flex flex-wrap lg:flex-col lg:items-end justify-between gap-1.5">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    ${paymentPill}
+                    <button type="button" data-action="share-client" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2.5 py-1 rounded-lg grad-blue text-white hover:opacity-90 cursor-pointer shadow-sm">
+                      Share Client
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2 text-xs">
+                    <input type="date" value="${escapeHtml(order.dueDate || '')}" data-action="change-date" data-id="${escapeHtml(order.id)}" class="text-xs bg-[var(--content)] border border-[var(--border)] rounded px-1.5 py-0.5 w-28" />
+                    <button type="button" data-action="edit-order" data-id="${escapeHtml(order.id)}" class="font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Edit</button>
+                    <button type="button" data-action="delete-order" data-id="${escapeHtml(order.id)}" class="font-semibold text-rose-500 hover:opacity-80 cursor-pointer">Del</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Expandable List Drawer -->
+              ${order.expanded ? (() => {
+                const orderMediaEntries = receivedMediaEntries.filter(e => e.orderNo === order.orderNo);
+                const orderMediaFiles = orderMediaEntries.flatMap(e => (e.files || []));
+                return `
+                <div class="mt-3 pt-3 border-t border-[var(--border)] space-y-3">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="bg-[var(--content)] border border-orange-500/25 rounded-xl p-3 space-y-1.5">
+                      <div class="text-xs font-bold uppercase tracking-wider text-orange-500">Order Deliverables Checklist</div>
+                      ${checklistHtml}
+                      ${order.notes ? `<p class="text-xs text-[var(--muted-foreground)] pt-1.5 mt-1.5 border-t border-[var(--border)]">${escapeHtml(order.notes)}</p>` : ''}
+                    </div>
+                    <div class="bg-[var(--content)] border border-purple-500/25 rounded-xl p-3 space-y-2">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-500">Client Revision History</span>
+                        <button type="button" data-action="open-rev" data-id="${escapeHtml(order.id)}" class="text-xs font-semibold text-purple-500 underline cursor-pointer">+ Add Revision</button>
+                      </div>
+                      <div class="space-y-1.5">${revsHtml}</div>
+                    </div>
+                  </div>
+                  ${orderMediaFiles.length > 0 ? `
+                    <div class="bg-[var(--content)] border border-sky-500/30 rounded-xl p-3 space-y-2">
+                      <div class="text-xs font-bold uppercase tracking-wider text-sky-500">📥 Received Media from ${escapeHtml(order.client)} (${orderMediaFiles.length})</div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                        ${orderMediaFiles.map(f => renderSharedMediaCard(f, { removableIdx: null, showDownload: true })).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+                `;
+              })() : ''}
+            </div>
+          `;
+        }).join('');
       }
 
-      function resetTimer() {
-        clearInterval(timerInterval);
-        timerRunning = false;
-        timerElapsed = 0;
-        timerRemaining = SPRINT_SECONDS;
-        syncTimerUI();
+      function renderStudioMediaInbox() {
+        const grid = document.getElementById('studioMediaInboxGrid');
+        const badge = document.getElementById('studioMediaCountBadge');
+        const filterSel = document.getElementById('studioMediaFilterOrder');
+        if (!grid || !filterSel) return;
+
+        const currentFilter = filterSel.value || 'all';
+        filterSel.innerHTML = `<option value="all">All Projects</option>` + state.orders.map(o =>
+          `<option value="${escapeHtml(o.orderNo)}" ${currentFilter === o.orderNo ? 'selected' : ''}>#${escapeHtml(o.orderNo)} · ${escapeHtml(o.client)}</option>`
+        ).join('');
+
+        const filtered = currentFilter === 'all'
+          ? receivedMediaEntries
+          : receivedMediaEntries.filter(e => e.orderNo === currentFilter);
+
+        const totalFiles = receivedMediaEntries.reduce((sum, e) => sum + ((e.files && e.files.length) || 0), 0);
+        if (badge) badge.textContent = `${totalFiles} file${totalFiles === 1 ? '' : 's'} · ${receivedMediaEntries.length} msg`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="bg-[var(--content)] border border-dashed border-sky-500/35 rounded-xl p-5 text-center space-y-1">
+              <div class="text-xs font-bold text-sky-600 dark:text-sky-400">No client media received yet</div>
+              <p class="text-xs text-[var(--muted-foreground)]">When a client sends an <strong>Image</strong>, <strong>Audio / Voice Note</strong>, or <strong>Video</strong> from their Share Client page, it appears right here with instant preview &amp; download.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(entry => `
+          <div class="bg-[var(--content)] border border-sky-500/30 rounded-xl p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-400">#${escapeHtml(entry.orderNo)}</span>
+                <span class="font-bold text-[var(--foreground)]">${escapeHtml(entry.client)}</span>
+                <span class="text-[var(--muted-foreground)]">· ${escapeHtml(entry.projectTitle || '')}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[var(--muted-foreground)]">${escapeHtml(entry.time || '')}</span>
+                <button type="button" data-delete-media="${escapeHtml(entry.id)}" class="text-xs font-bold text-rose-500 hover:underline cursor-pointer">Delete</button>
+              </div>
+            </div>
+            ${entry.text ? `<p class="text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-2 leading-relaxed">${escapeHtml(entry.text)}</p>` : ''}
+            ${entry.link ? `<a href="${escapeHtml(entry.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-sky-500 underline break-all">🔗 ${escapeHtml(entry.link)}</a>` : ''}
+            ${entry.files && entry.files.length > 0 ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                ${entry.files.map(f => renderSharedMediaCard(f, { removableIdx: null, showDownload: true })).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+      }
+
+      function renderRevisionsFeed() {
+        const feed = document.getElementById('revisionsFeed');
+        const items = [];
+        state.orders.forEach(o => {
+          (o.revisions || []).forEach((r, idx) => {
+            if (!r.resolved) items.push({ order: o, rev: r, idx });
+          });
+        });
+
+        if (items.length === 0) {
+          feed.innerHTML = `<div class="col-span-full text-xs text-[var(--muted-foreground)] bg-[var(--content)] rounded-xl p-3">All client revisions are cleared! Click <strong>+ Rev</strong> on any order above if a client requests changes.</div>`;
+          return;
+        }
+
+        feed.innerHTML = items.map(item => `
+          <div class="flex items-start justify-between gap-2 bg-purple-500/10 border border-purple-500/30 rounded-xl p-3">
+            <div class="space-y-0.5 min-w-0">
+              <div class="text-xs font-bold text-purple-600 dark:text-purple-400">#${escapeHtml(item.order.orderNo)} · ${escapeHtml(item.order.client)} (${escapeHtml(item.order.title)})</div>
+              <div class="text-xs">${escapeHtml(item.rev.text)}</div>
+            </div>
+            <button type="button" data-action="resolve-rev-feed" data-id="${escapeHtml(item.order.id)}" data-ridx="${item.idx}" class="text-xs font-bold px-2.5 py-1 rounded-lg grad-green text-white shrink-0 cursor-pointer">
+              Done
+            </button>
+          </div>
+        `).join('');
       }
 
       function generateNotionMarkdown() {
         const nowStr = new Date().toLocaleString();
-        const totalDone = state.tasks.reduce((acc, t) => acc + (t.checklist || []).filter(c => c.done).length, 0);
-        const totalAll = state.tasks.reduce((acc, t) => acc + (t.checklist || []).length, 0);
-        const overallPct = totalAll > 0 ? Math.round((totalDone / totalAll) * 100) : 0;
-        const filled = Math.round(overallPct / 10);
-        const overallBar = '🟧'.repeat(filled) + '⬜'.repeat(10 - filled);
-
-        let md = `# 🟠 SPINE Creative Studio — Active Projects Dashboard\n`;
-        md += `> **Overall Progress:** ${overallBar} **${overallPct}%** (${totalDone}/${totalAll} deliverables) · Updated: ${nowStr}\n\n`;
-        md += `| # | Priority | Client | Project | Status | Payment | Progress Bar | Time (Sec Counter) | Pending Dues |\n`;
+        let md = `# 🟠 SPINE Creative Studio — Order Management CRM\n`;
+        md += `_Updated: ${nowStr}_\n\n`;
+        md += `| Order # | Priority | Client | Project | Status | Progress | Project Timer | Revisions | Payment |\n`;
         md += `| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n`;
-        state.tasks.forEach((t, idx) => {
-          const p = getTaskProgress(t);
-          const prio = t.priority === 'Urgent' ? '🔥 URGENT' : t.priority;
-          const pay = t.paymentStatus === 'Full Paid' ? '✅ Full Paid' : (t.dues > 0 ? `🟠 Due ${formatCurrency(t.dues)}` : t.paymentStatus);
-          md += `| ${idx + 1} | ${prio} | **${t.client}** | ${t.title} | ${t.status} | ${pay} | ${p.orangeBar} | ${formatDuration(t.loggedSeconds)} (${t.loggedSeconds || 0}s) | ${t.dues > 0 ? formatCurrency(t.dues) : '—'} |\n`;
+        state.orders.forEach(o => {
+          const p = getProgress(o);
+          const openRevs = (o.revisions || []).filter(r => !r.resolved).length;
+          const pay = o.paymentStatus === 'Full Paid' ? '✅ Full Paid' : 'Active';
+          md += `| #${o.orderNo} | ${o.priority === 'Urgent' ? '🔴 URGENT' : o.priority} | **${o.client}** | ${o.title} | ${o.status} | ${p.orangeBar} | ${formatDuration(o.loggedSeconds)} (${o.loggedSeconds || 0}s) | 🟣 ${openRevs} | ${pay} |\n`;
         });
-        md += `\n## 📋 Project Checklists & Notes\n\n`;
-        state.tasks.forEach((t, idx) => {
-          const p = getTaskProgress(t);
-          md += `### ${idx + 1}. ${t.priority === 'Urgent' ? '🔥 ' : ''}${t.client} — ${t.title}\n`;
-          md += `- **Progress:** ${p.orangeBar} (${p.done}/${p.total})\n`;
-          md += `- **Payment:** ${t.paymentStatus}${t.dues > 0 ? ` (Pending Dues: ${formatCurrency(t.dues)})` : ''}\n`;
-          md += `- **Seconds Logged:** ${t.loggedSeconds || 0}s (${formatDuration(t.loggedSeconds)})\n`;
-          (t.checklist || []).forEach(item => {
-            md += `- [${item.done ? 'x' : ' '}] ${item.text}\n`;
-          });
-          if (t.notes) md += `> ${t.notes}\n`;
+        md += `\n## Tasks & Client Revisions\n\n`;
+        state.orders.forEach(o => {
+          const p = getProgress(o);
+          md += `### #${o.orderNo} · ${o.client} — ${o.title} (${o.status})\n`;
+          md += `- **Progress:** ${p.orangeBar} · **Timer:** ${formatDuration(o.loggedSeconds)} (${o.loggedSeconds || 0}s)\n`;
+          (o.checklist || []).forEach(c => { md += `- [${c.done ? 'x' : ' '}] ${c.text}\n`; });
+          (o.revisions || []).forEach((r, i) => { md += `- [${r.resolved ? 'x' : ' '}] 🟣 Revision #${i + 1}: ${r.text}\n`; });
           md += `\n`;
         });
         return md;
       }
 
       function generateNotionCSV() {
-        const headers = ['Project', 'Client', 'Priority', 'Category', 'Status', 'Payment Status', 'Progress (%)', 'Progress Bar', 'Time Logged (sec)', 'Time Logged', 'Pending Dues', 'Due Date', 'Deliverables', 'Notes'];
-        const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
-        const rows = state.tasks.map(t => {
-          const p = getTaskProgress(t);
-          const checklistStr = (t.checklist || [])
-            .map(c => `${c.done ? '[x]' : '[ ]'} ${c.text}`)
-            .join('; ');
-          return [
-            t.title,
-            t.client,
-            t.priority,
-            t.category,
-            t.status,
-            t.paymentStatus,
-            p.pct,
-            p.orangeBar,
-            t.loggedSeconds || 0,
-            formatDuration(t.loggedSeconds),
-            t.dues || 0,
-            t.dueDate || '',
-            checklistStr,
-            t.notes || ''
-          ].map(csvCell).join(',');
+        const headers = ['Order #', 'Client', 'Project', 'Priority', 'Status', 'Payment', 'Project Price', '1-Day Rapid (+15%)', 'Final Total', 'Progress (%)', 'Progress Bar', 'Timer (HH:MM:SS)', 'Timer (Sec)', 'Open Revisions', 'Deadline', 'Deliverables', 'Notes'];
+        const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const rows = state.orders.map(o => {
+          const p = getProgress(o);
+          const openRevs = (o.revisions || []).filter(r => !r.resolved).length;
+          const tasks = (o.checklist || []).map(c => `${c.done ? '[x]' : '[ ]'} ${c.text}`).join('; ');
+          const base = Number(o.price) || 0;
+          const extra = o.expressDelivery ? Math.round(base * 0.15) : 0;
+          return [o.orderNo, o.client, o.title, o.priority, o.status, o.paymentStatus, base, o.expressDelivery ? `+${extra} (15%)` : 'No', base + extra, p.pct, p.orangeBar, formatDuration(o.loggedSeconds), o.loggedSeconds || 0, openRevs, o.dueDate || '', tasks, o.notes || ''].map(cell).join(',');
         });
-        return [headers.map(csvCell).join(','), ...rows].join('\n');
-      }
-
-      function renderKPIs() {
-        let totalDone = 0;
-        let totalItems = 0;
-        state.tasks.forEach(t => {
-          const list = t.checklist || [];
-          totalItems += list.length;
-          totalDone += list.filter(c => c.done).length;
-        });
-        const overallPct = totalItems > 0 ? Math.round((totalDone / totalItems) * 100) : 0;
-        document.getElementById('overallProgressPct').textContent = `${overallPct}%`;
-        document.getElementById('overallProgressBar').style.width = `${overallPct}%`;
-        document.getElementById('overallProgressSub').textContent = `${totalDone} of ${totalItems} deliverables completed across ${state.tasks.length} projects`;
-
-        const activeProjects = state.tasks.filter(t => t.status !== 'Done');
-        const urgentProjects = activeProjects.filter(t => t.priority === 'Urgent');
-        document.getElementById('kpiActive').textContent = activeProjects.length;
-        document.getElementById('kpiUrgentCount').textContent = urgentProjects.length > 0
-          ? `${urgentProjects.length} urgent fast-track`
-          : 'No urgent alerts';
-
-        const totalDues = state.tasks.reduce((sum, t) => sum + (Number(t.dues) || 0), 0);
-        const paidCount = state.tasks.filter(t => t.paymentStatus === 'Full Paid').length;
-        document.getElementById('kpiDues').textContent = formatCurrency(totalDues);
-        document.getElementById('kpiPaidCount').textContent = `${paidCount} project${paidCount === 1 ? '' : 's'} full paid`;
-        document.getElementById('currencyToggle').textContent = state.currency;
-
-        const totalSec = state.tasks.reduce((sum, t) => sum + (t.loggedSeconds || 0), 0);
-        document.getElementById('kpiTotalSec').textContent = `${totalSec.toLocaleString()}s`;
-        document.getElementById('kpiTotalHMS').textContent = formatDuration(totalSec);
-
-        const activeClients = new Set(activeProjects.map(t => t.client.trim().toLowerCase())).size;
-        const limit = Math.max(1, Number(state.clientLimit) || 5);
-        document.getElementById('clientLimitInput').value = limit;
-        document.getElementById('kpiClients').textContent = `${activeClients} / ${limit}`;
-        const cStatus = document.getElementById('kpiClientStatus');
-        if (activeClients >= limit) {
-          cStatus.textContent = 'At capacity';
-          cStatus.style.color = 'var(--error)';
-        } else {
-          cStatus.textContent = `${limit - activeClients} slot${limit - activeClients === 1 ? '' : 's'} open`;
-          cStatus.style.color = 'var(--success)';
-        }
-      }
-
-      function renderFilters() {
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-          const active = btn.dataset.filter === state.filter;
-          if (active) {
-            btn.className = 'filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-orange-500 orange-gradient text-white cursor-pointer';
-          } else {
-            btn.className = 'filter-btn text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500/60 cursor-pointer';
-          }
-        });
-      }
-
-      function renderTasks() {
-        const container = document.getElementById('tasksContainer');
-        const q = state.search.trim().toLowerCase();
-
-        const filtered = state.tasks.filter(t => {
-          if (state.filter === 'Urgent' && t.priority !== 'Urgent') return false;
-          if (state.filter !== 'all' && state.filter !== 'Urgent' && t.status !== state.filter) return false;
-          if (!q) return true;
-          const haystack = [
-            t.client, t.title, t.category, t.priority, t.status, t.paymentStatus, t.notes,
-            ...(t.checklist || []).map(c => c.text)
-          ].join(' ').toLowerCase();
-          return haystack.includes(q);
-        });
-
-        if (filtered.length === 0) {
-          container.innerHTML = `
-            <div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center space-y-2">
-              <div class="text-sm font-semibold">No matching projects</div>
-              <p class="text-xs text-[var(--muted-foreground)]">Switch filter or click "+ Add Project" to add a client task.</p>
-            </div>
-          `;
-          return;
-        }
-
-        container.innerHTML = filtered.map(task => {
-          const p = getTaskProgress(task);
-          const isUrgent = task.priority === 'Urgent' && task.status !== 'Done';
-          const countdown = getCountdownLabel(task.dueDate);
-
-          const paymentBadge = task.paymentStatus === 'Full Paid'
-            ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/35">Full Paid</span>`
-            : task.dues > 0
-              ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-500 border border-orange-500/35 tabular-nums">Due ${formatCurrency(task.dues)}</span>`
-              : `<span class="text-xs px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(task.paymentStatus)}</span>`;
-
-          const priorityBadge = task.priority === 'Urgent'
-            ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full orange-gradient text-white">URGENT · DO FAST</span>`
-            : task.priority === 'High'
-              ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-500 border border-orange-500/30">High</span>`
-              : `<span class="text-xs px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">Normal</span>`;
-
-          const checklistHtml = (task.checklist || []).map((item, idx) => `
-            <label class="flex items-start gap-2 text-xs cursor-pointer">
-              <input
-                type="checkbox"
-                data-action="toggle-check"
-                data-id="${escapeHtml(task.id)}"
-                data-idx="${idx}"
-                ${item.done ? 'checked' : ''}
-                class="mt-0.5 accent-orange-500 cursor-pointer"
-              />
-              <span class="${item.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'} leading-snug">
-                ${escapeHtml(item.text)}
-              </span>
-            </label>
-          `).join('');
-
-          return `
-            <article id="card-${escapeHtml(task.id)}" class="bg-[var(--card)] border border-[var(--border)] ${isUrgent ? 'urgent-border' : ''} rounded-2xl p-4 flex flex-col justify-between gap-3.5 min-w-0 shadow-sm">
-              <div class="space-y-3">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="min-w-0 space-y-1">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="text-xs font-bold uppercase tracking-wide text-orange-500">${escapeHtml(task.client)}</span>
-                      ${priorityBadge}
-                      ${paymentBadge}
-                    </div>
-                    <h3 class="text-sm font-bold leading-snug">${escapeHtml(task.title)}</h3>
-                  </div>
-
-                  <select
-                    data-action="change-status"
-                    data-id="${escapeHtml(task.id)}"
-                    class="text-xs font-semibold rounded-lg px-2 py-1 border border-orange-500/45 bg-[var(--content)] text-[var(--foreground)] cursor-pointer shrink-0"
-                  >
-                    <option value="Pending" ${task.status === 'Pending' ? 'selected' : ''}>Pending</option>
-                    <option value="In Progress" ${task.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
-                    <option value="Done" ${task.status === 'Done' ? 'selected' : ''}>Done</option>
-                  </select>
-                </div>
-
-                <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-2.5 space-y-1.5">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-medium text-[var(--muted-foreground)]">Progress (${p.done}/${p.total})</span>
-                    <span class="font-bold tabular-nums text-orange-500">${p.pct}%</span>
-                  </div>
-                  <div class="w-full h-2.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] overflow-hidden">
-                    <div class="h-full rounded-full ${p.pct === 100 ? 'bg-emerald-500' : 'orange-bar-fill'} transition-all duration-300" style="width: ${p.pct}%;"></div>
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
-                  <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-2 space-y-1">
-                    <div class="flex items-center justify-between text-xs">
-                      <span class="text-[var(--muted-foreground)]">Due Date</span>
-                      <span class="font-semibold ${countdown.tone === 'error' ? 'text-[var(--error)]' : 'text-orange-500'}">${escapeHtml(countdown.text)}</span>
-                    </div>
-                    <input
-                      type="date"
-                      value="${escapeHtml(task.dueDate || '')}"
-                      data-action="change-date"
-                      data-id="${escapeHtml(task.id)}"
-                      class="w-full text-xs bg-[var(--card)] border border-[var(--border)] rounded px-1.5 py-1 text-[var(--foreground)]"
-                    />
-                  </div>
-                  <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-2 flex flex-col justify-between">
-                    <div class="flex items-center justify-between text-xs">
-                      <span class="text-[var(--muted-foreground)]">Sec Counter</span>
-                      ${task.dues > 0 ? `<button type="button" data-action="mark-paid" data-id="${escapeHtml(task.id)}" class="text-xs underline text-emerald-500 font-semibold cursor-pointer">Mark Paid</button>` : ''}
-                    </div>
-                    <div class="font-mono text-sm font-bold tabular-nums text-orange-500">
-                      ${formatDuration(task.loggedSeconds)} <span class="text-xs font-normal text-[var(--muted-foreground)]">(${task.loggedSeconds || 0}s)</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="space-y-2">
-                  ${checklistHtml}
-                </div>
-
-                ${task.notes ? `<p class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] rounded-xl p-2.5 leading-relaxed border-l-2 border-orange-500">${escapeHtml(task.notes)}</p>` : ''}
-              </div>
-
-              <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--card-border)]">
-                <button
-                  type="button"
-                  data-action="focus-timer"
-                  data-id="${escapeHtml(task.id)}"
-                  class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-orange-500/45 bg-orange-500/10 text-orange-500 hover:bg-orange-500/20 cursor-pointer"
-                >
-                  Start Sec Timer
-                </button>
-                <div class="flex items-center gap-3">
-                  <button type="button" data-action="edit-task" data-id="${escapeHtml(task.id)}" class="text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Edit</button>
-                  <button type="button" data-action="delete-task" data-id="${escapeHtml(task.id)}" class="text-xs font-medium text-[var(--error)] hover:opacity-80 cursor-pointer">Delete</button>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-      }
-
-      function renderMarkdownPreview() {
-        document.getElementById('notionMarkdownPreview').textContent = generateNotionMarkdown();
+        return [headers.map(cell).join(','), ...rows].join('\n');
       }
 
       function renderAll() {
-        renderKPIs();
-        renderFilters();
-        renderTasks();
-        syncTimerUI();
-        renderMarkdownPreview();
+        renderKPIsAndTabs();
+        renderOrdersList();
+        renderStudioMediaInbox();
+        renderRevisionsFeed();
+        document.getElementById('notionMarkdownPreview').textContent = generateNotionMarkdown();
         document.getElementById('toggle24h').textContent = state.use24h ? '24H' : '12H';
       }
 
-      function openModal(task) {
-        const modal = document.getElementById('taskModal');
-        if (task) {
-          document.getElementById('modalTitle').textContent = 'Edit Project';
-          document.getElementById('editTaskId').value = task.id;
-          document.getElementById('fClient').value = task.client;
-          document.getElementById('fPriority').value = task.priority || 'Normal';
-          document.getElementById('fTitle').value = task.title;
-          document.getElementById('fStatus').value = task.status;
-          document.getElementById('fPayment').value = task.paymentStatus || 'Pending';
-          document.getElementById('fDues').value = task.dues || 0;
-          document.getElementById('fCategory').value = task.category || 'Wedding Album';
-          document.getElementById('fDueDate').value = task.dueDate || '';
-          document.getElementById('fChecklist').value = (task.checklist || [])
-            .map(c => `${c.done ? '[x] ' : ''}${c.text}`).join('\n');
-          document.getElementById('fNotes').value = task.notes || '';
+      // Share Modal helpers
+      function buildClientLink(order) {
+        const base = (document.getElementById('shareBaseUrl').value || DEFAULT_HOST_URL).trim();
+        const sep = base.includes('?') ? '&' : '?';
+        return `${base}${sep}client=${encodeClientPayload(order)}`;
+      }
+
+      function openShareModal(order) {
+        activeShareOrderId = order.id;
+        document.getElementById('shareModalTitle').textContent = `#${order.orderNo} · ${order.client} — ${order.title}`;
+        document.getElementById('shareBaseUrl').value = state.shareBaseUrl || DEFAULT_HOST_URL;
+        document.getElementById('shareFullLink').value = buildClientLink(order);
+        const m = document.getElementById('shareModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      function closeShareModal() {
+        const m = document.getElementById('shareModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      // Order & Revision Modals
+      function openOrderModal(order) {
+        const modal = document.getElementById('orderModal');
+        if (order) {
+          document.getElementById('modalTitle').textContent = `Edit Order #${order.orderNo}`;
+          document.getElementById('editOrderId').value = order.id;
+          document.getElementById('fClient').value = order.client;
+          document.getElementById('fPriority').value = order.priority;
+          document.getElementById('fTitle').value = order.title;
+          document.getElementById('fStatus').value = order.status;
+          document.getElementById('fPayment').value = order.paymentStatus === 'Full Paid' ? 'Full Paid' : 'Active Order';
+          document.getElementById('fPrice').value = order.price || 20000;
+          document.getElementById('fCategory').value = order.category || '';
+          document.getElementById('fDueDate').value = order.dueDate || '';
+          document.getElementById('fChecklist').value = (order.checklist || []).map(c => `${c.done ? '[x] ' : ''}${c.text}`).join('\n');
+          document.getElementById('fNotes').value = order.notes || '';
         } else {
-          document.getElementById('modalTitle').textContent = 'Add New Project';
-          document.getElementById('editTaskId').value = '';
-          document.getElementById('taskForm').reset();
-          document.getElementById('fDues').value = 0;
+          document.getElementById('modalTitle').textContent = 'New Client Order';
+          document.getElementById('editOrderId').value = '';
+          document.getElementById('orderForm').reset();
+          document.getElementById('fStatus').value = 'In Progress';
+          document.getElementById('fPrice').value = 20000;
+          document.getElementById('fDueDate').value = plusDaysISO(5);
         }
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       }
 
-      function closeModal() {
-        const modal = document.getElementById('taskModal');
+      function closeOrderModal() {
+        const modal = document.getElementById('orderModal');
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       }
 
+      function openRevisionModal(order) {
+        document.getElementById('revOrderId').value = order.id;
+        document.getElementById('revModalTitle').textContent = `Client Revision — ${order.client} (#${order.orderNo})`;
+        document.getElementById('revNoteInput').value = '';
+        document.getElementById('revSetStatus').checked = true;
+        const m = document.getElementById('revisionModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      function closeRevisionModal() {
+        const m = document.getElementById('revisionModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      // Event Listeners
       document.getElementById('themeToggleBtn').addEventListener('click', () => {
         state.darkMode = !state.darkMode;
         applyTheme();
@@ -996,188 +2099,219 @@
       document.getElementById('toggle24h').addEventListener('click', () => {
         state.use24h = !state.use24h;
         saveState();
-        updateClock();
+        tickEverySecond();
         document.getElementById('toggle24h').textContent = state.use24h ? '24H' : '12H';
       });
 
-      document.getElementById('currencyToggle').addEventListener('click', () => {
-        const list = ['৳', '₹', '$'];
-        state.currency = list[(list.indexOf(state.currency) + 1) % list.length];
-        saveState();
-        renderAll();
-      });
-
-      document.getElementById('clientLimitInput').addEventListener('change', (e) => {
-        state.clientLimit = Math.max(1, Math.min(50, parseInt(e.target.value, 10) || 5));
-        saveState();
-        renderKPIs();
-      });
-
-      document.getElementById('modeStopwatch').addEventListener('click', () => {
-        timerMode = 'stopwatch';
-        syncTimerUI();
-      });
-
-      document.getElementById('modeCountdown').addEventListener('click', () => {
-        timerMode = 'countdown';
-        if (timerRemaining <= 0) timerRemaining = SPRINT_SECONDS;
-        syncTimerUI();
-      });
-
-      document.getElementById('timerTaskSelect').addEventListener('change', (e) => {
-        selectedTimerTaskId = e.target.value;
-        syncTimerUI();
-      });
-
-      document.getElementById('timerStartPause').addEventListener('click', startPauseTimer);
-      document.getElementById('timerLog').addEventListener('click', logTimerToTask);
-      document.getElementById('timerReset').addEventListener('click', resetTimer);
-
-      document.getElementById('jumpUrgentBtn').addEventListener('click', () => {
-        state.filter = 'all';
-        renderFilters();
-        renderTasks();
-        const el = document.getElementById('card-souvik-vai');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-
-      document.querySelectorAll('.filter-btn').forEach(btn => {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.filter = btn.dataset.filter;
-          renderFilters();
-          renderTasks();
+          renderKPIsAndTabs();
+          renderOrdersList();
         });
       });
 
-      document.getElementById('searchInput').addEventListener('input', (e) => {
+      document.getElementById('searchInput').addEventListener('input', e => {
         state.search = e.target.value;
-        renderTasks();
+        renderOrdersList();
       });
 
-      document.getElementById('openAddModal').addEventListener('click', () => openModal(null));
-      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
-      document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
-      document.getElementById('taskModal').addEventListener('click', (e) => {
-        if (e.target.id === 'taskModal') closeModal();
+      document.getElementById('openAddModal').addEventListener('click', () => openOrderModal(null));
+      document.getElementById('closeModalBtn').addEventListener('click', closeOrderModal);
+      document.getElementById('cancelModalBtn').addEventListener('click', closeOrderModal);
+      document.getElementById('closeRevModalBtn').addEventListener('click', closeRevisionModal);
+      document.getElementById('cancelRevModalBtn').addEventListener('click', closeRevisionModal);
+      document.getElementById('closeShareModalBtn').addEventListener('click', closeShareModal);
+
+      document.getElementById('shareBaseUrl').addEventListener('input', () => {
+        state.shareBaseUrl = document.getElementById('shareBaseUrl').value.trim();
+        saveState();
+        const order = state.orders.find(o => o.id === activeShareOrderId);
+        if (order) document.getElementById('shareFullLink').value = buildClientLink(order);
       });
 
-      document.getElementById('taskForm').addEventListener('submit', (e) => {
+      document.getElementById('copyClientLinkBtn').addEventListener('click', async () => {
+        const link = document.getElementById('shareFullLink').value;
+        try {
+          await navigator.clipboard.writeText(link);
+          showToast('Copied Client End Tracking Link! Send it to your client.');
+          closeShareModal();
+        } catch (err) {
+          document.getElementById('shareFullLink').select();
+          showToast('Link selected — press Ctrl+C / Cmd+C to copy.');
+        }
+      });
+
+      document.getElementById('previewClientBtn').addEventListener('click', () => {
+        const order = state.orders.find(o => o.id === activeShareOrderId);
+        if (order) {
+          closeShareModal();
+          openClientPortalView(order, true);
+        }
+      });
+
+      document.getElementById('orderForm').addEventListener('submit', e => {
         e.preventDefault();
-        const editId = document.getElementById('editTaskId').value;
-        const checklistLines = document.getElementById('fChecklist').value
-          .split('\n')
-          .map(l => l.trim())
-          .filter(Boolean)
-          .map(line => {
-            if (/^\[x\]\s*/i.test(line)) {
-              return { text: line.replace(/^\[x\]\s*/i, ''), done: true };
-            }
-            return { text: line.replace(/^\[\s*\]\s*/, ''), done: false };
-          });
-
-        const payStatus = document.getElementById('fPayment').value;
-        const duesVal = payStatus === 'Full Paid' ? 0 : Math.max(0, Number(document.getElementById('fDues').value) || 0);
-
+        const editId = document.getElementById('editOrderId').value;
+        const lines = document.getElementById('fChecklist').value.split('\n').map(l => l.trim()).filter(Boolean).map(line => {
+          if (/^\[x\]\s*/i.test(line)) return { text: line.replace(/^\[x\]\s*/i, ''), done: true };
+          return { text: line.replace(/^\[\s*\]\s*/, ''), done: false };
+        });
         const payload = {
           client: document.getElementById('fClient').value.trim(),
           priority: document.getElementById('fPriority').value,
           title: document.getElementById('fTitle').value.trim(),
           status: document.getElementById('fStatus').value,
-          paymentStatus: payStatus,
-          dues: duesVal,
-          category: document.getElementById('fCategory').value,
+          paymentStatus: document.getElementById('fPayment').value,
+          price: Math.max(0, Number(document.getElementById('fPrice').value) || 0),
+          category: document.getElementById('fCategory').value.trim() || 'Project',
           dueDate: document.getElementById('fDueDate').value,
-          checklist: checklistLines,
+          checklist: lines,
           notes: document.getElementById('fNotes').value.trim()
         };
-
         if (editId) {
-          const idx = state.tasks.findIndex(t => t.id === editId);
-          if (idx !== -1) state.tasks[idx] = { ...state.tasks[idx], ...payload };
-          showToast(`Updated ${payload.client}`);
+          const i = state.orders.findIndex(o => o.id === editId);
+          if (i !== -1) state.orders[i] = { ...state.orders[i], ...payload };
+          showToast(`Updated order for ${payload.client}`);
         } else {
-          const newTask = { id: 'proj-' + Date.now(), loggedSeconds: 0, ...payload };
-          state.tasks.unshift(newTask);
-          selectedTimerTaskId = newTask.id;
-          showToast(`Added ${payload.client}`);
+          const nextNum = 101 + state.orders.length;
+          state.orders.unshift({
+            id: 'ord-' + Date.now(),
+            orderNo: `SPN-${nextNum}`,
+            loggedSeconds: 0,
+            timerRunning: false,
+            expanded: true,
+            revisions: [],
+            ...payload
+          });
+          showToast(`Created order #SPN-${nextNum} for ${payload.client}`);
         }
-
         saveState();
-        closeModal();
+        closeOrderModal();
         renderAll();
       });
 
-      const tasksContainer = document.getElementById('tasksContainer');
+      document.getElementById('revisionForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('revOrderId').value;
+        const note = document.getElementById('revNoteInput').value.trim();
+        const setRevStatus = document.getElementById('revSetStatus').checked;
+        const order = state.orders.find(o => o.id === id);
+        if (!order || !note) return;
+        order.revisions = order.revisions || [];
+        order.revisions.push({ text: note, date: new Date().toLocaleDateString(), resolved: false });
+        if (setRevStatus) order.status = 'In Revision';
+        order.expanded = true;
+        saveState();
+        closeRevisionModal();
+        renderAll();
+        showToast(`Logged client revision for ${order.client}`);
+      });
 
-      tasksContainer.addEventListener('change', (e) => {
+      const listEl = document.getElementById('ordersListContainer');
+      listEl.addEventListener('change', e => {
         const action = e.target.dataset.action;
         const id = e.target.dataset.id;
-        const task = state.tasks.find(t => t.id === id);
-        if (!task) return;
+        const order = state.orders.find(o => o.id === id);
+        if (!order) return;
 
         if (action === 'toggle-check') {
           const idx = Number(e.target.dataset.idx);
-          if (task.checklist && task.checklist[idx]) {
-            task.checklist[idx].done = e.target.checked;
-            const allDone = task.checklist.length > 0 && task.checklist.every(c => c.done);
-            if (allDone && task.dues === 0) task.status = 'Done';
-            else if (task.checklist.some(c => c.done) && task.status === 'Pending') task.status = 'In Progress';
+          if (order.checklist && order.checklist[idx]) order.checklist[idx].done = e.target.checked;
+          saveState();
+          renderAll();
+        } else if (action === 'toggle-rev') {
+          const rIdx = Number(e.target.dataset.ridx);
+          if (order.revisions && order.revisions[rIdx]) {
+            order.revisions[rIdx].resolved = e.target.checked;
+            if (order.status === 'In Revision' && order.revisions.every(r => r.resolved)) order.status = 'In Progress';
           }
           saveState();
           renderAll();
         } else if (action === 'change-status') {
-          task.status = e.target.value;
+          order.status = e.target.value;
           saveState();
           renderAll();
         } else if (action === 'change-date') {
-          task.dueDate = e.target.value;
+          order.dueDate = e.target.value;
           saveState();
           renderAll();
         }
       });
 
-      tasksContainer.addEventListener('click', (e) => {
+      listEl.addEventListener('click', e => {
         const btn = e.target.closest('[data-action]');
         if (!btn) return;
         const action = btn.dataset.action;
         const id = btn.dataset.id;
-        const task = state.tasks.find(t => t.id === id);
-        if (!task) return;
+        const order = state.orders.find(o => o.id === id);
+        if (!order) return;
 
-        if (action === 'mark-paid') {
-          task.dues = 0;
-          task.paymentStatus = 'Full Paid';
-          (task.checklist || []).forEach(c => {
-            if (/due|payment|10k/i.test(c.text)) c.done = true;
-          });
+        if (action === 'toggle-timer') {
+          order.timerRunning = !order.timerRunning;
           saveState();
           renderAll();
-          showToast(`${task.client} marked Full Paid`);
-        } else if (action === 'focus-timer') {
-          selectedTimerTaskId = task.id;
-          syncTimerUI();
-          if (!timerRunning) startPauseTimer();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else if (action === 'edit-task') {
-          openModal(task);
-        } else if (action === 'delete-task') {
-          state.tasks = state.tasks.filter(t => t.id !== id);
+          showToast(order.timerRunning ? `Timer running on ${order.client}` : `Paused timer on ${order.client}`);
+        } else if (action === 'reset-timer') {
+          order.timerRunning = false;
+          order.loggedSeconds = 0;
           saveState();
           renderAll();
-          showToast(`Deleted ${task.client}`);
+          showToast(`Reset timer for ${order.client}`);
+        } else if (action === 'toggle-expand') {
+          order.expanded = !order.expanded;
+          renderOrdersList();
+        } else if (action === 'open-rev') {
+          openRevisionModal(order);
+        } else if (action === 'share-client') {
+          openShareModal(order);
+        } else if (action === 'edit-order') {
+          openOrderModal(order);
+        } else if (action === 'delete-order') {
+          state.orders = state.orders.filter(o => o.id !== id);
+          saveState();
+          renderAll();
+          showToast(`Removed order for ${order.client}`);
         }
       });
 
+      document.getElementById('revisionsFeed').addEventListener('click', e => {
+        const btn = e.target.closest('[data-action="resolve-rev-feed"]');
+        if (!btn) return;
+        const order = state.orders.find(o => o.id === btn.dataset.id);
+        const rIdx = Number(btn.dataset.ridx);
+        if (order && order.revisions && order.revisions[rIdx]) {
+          order.revisions[rIdx].resolved = true;
+          if (order.status === 'In Revision' && order.revisions.every(r => r.resolved)) order.status = 'In Progress';
+          saveState();
+          renderAll();
+          showToast(`Resolved revision for ${order.client}`);
+        }
+      });
+
+      // Notion Export & Download index.html
       document.getElementById('copyNotionBtn').addEventListener('click', async () => {
         const md = generateNotionMarkdown();
         try {
           await navigator.clipboard.writeText(md);
-          showToast('Copied Notion Dashboard! Paste directly into Notion.');
+          showToast('Copied Notion CRM Dashboard! Paste straight into Notion.');
         } catch (err) {
           document.getElementById('notionMarkdownPreview').classList.remove('hidden');
-          document.getElementById('togglePreviewBtn').textContent = 'Hide Notion Markdown';
-          showToast('Opened Notion Markdown below for copy.');
+          showToast('Opened Notion Markdown preview below.');
         }
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const blob = new Blob([generateNotionCSV()], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'spine-crm-notion.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded spine-crm-notion.csv');
       });
 
       document.getElementById('copyFormulaBtn').addEventListener('click', async () => {
@@ -1189,40 +2323,67 @@
         }
       });
 
-      document.getElementById('exportCsvBtn').addEventListener('click', () => {
-        const csv = generateNotionCSV();
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'spine-studio-notion-dashboard.csv';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('Downloaded spine-studio-notion-dashboard.csv');
-      });
-
       document.getElementById('togglePreviewBtn').addEventListener('click', () => {
-        const pre = document.getElementById('notionMarkdownPreview');
-        const hidden = pre.classList.toggle('hidden');
-        document.getElementById('togglePreviewBtn').textContent = hidden ? 'Show Notion Markdown' : 'Hide Notion Markdown';
+        document.getElementById('notionMarkdownPreview').classList.toggle('hidden');
       });
 
       document.getElementById('resetDemoBtn').addEventListener('click', () => {
-        state.tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
-        state.filter = 'all';
-        state.search = '';
-        document.getElementById('searchInput').value = '';
+        state.orders = JSON.parse(JSON.stringify(DEFAULT_ORDERS));
+        state.filter = 'In Progress';
         saveState();
         renderAll();
-        showToast('Restored SPINE Studio default projects');
+        showToast('Restored default SPINE Studio orders.');
       });
 
+      // Studio Client Media Inbox Listeners + Lightbox + Cross-Tab Live Sync
+      document.getElementById('studioMediaFilterOrder').addEventListener('change', () => {
+        renderStudioMediaInbox();
+      });
+
+      document.getElementById('refreshMediaInboxBtn').addEventListener('click', async () => {
+        await loadAllMediaFromDB();
+        renderAll();
+        showToast('Refreshed Client Media Inbox.');
+      });
+
+      document.getElementById('studioMediaInboxGrid').addEventListener('click', async (e) => {
+        const delBtn = e.target.closest('[data-delete-media]');
+        if (!delBtn) return;
+        await deleteMediaEntryFromDB(delBtn.dataset.deleteMedia);
+        renderAll();
+        showToast('Deleted media entry from inbox.');
+      });
+
+      // Global Image Lightbox (click any received image to view full screen & download)
+      document.addEventListener('click', (e) => {
+        const img = e.target.closest('[data-lightbox-src]');
+        if (img) {
+          openImageLightbox(img.dataset.lightboxSrc, img.dataset.lightboxName);
+        }
+      });
+
+      document.getElementById('closeLightboxBtn').addEventListener('click', closeImageLightbox);
+      document.getElementById('imageLightbox').addEventListener('click', (e) => {
+        if (e.target.id === 'imageLightbox') closeImageLightbox();
+      });
+
+      if (mediaChannel) {
+        mediaChannel.onmessage = async () => {
+          await loadAllMediaFromDB();
+          if (!activeClientPortalOrder) {
+            renderAll();
+            showToast('New client media received in Client Media Inbox!');
+          }
+        };
+      }
+
       loadState();
-      renderAll();
-      updateClock();
-      setInterval(updateClock, 1000);
+      loadAllMediaFromDB().then(() => {
+        if (!activeClientPortalOrder) renderAll();
+      });
+      if (!activeClientPortalOrder) renderAll();
+      tickEverySecond();
+      setInterval(tickEverySecond, 1000);
     })();
   </script>
 </body>
