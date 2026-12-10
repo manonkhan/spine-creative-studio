@@ -149,32 +149,32 @@
     .anim-glow { animation: screenGlow 2s ease-in-out infinite; }
     .anim-cursor { animation: cursorMove 3s ease-in-out infinite; }
 
-    /* Simplified Studio Palette: SPINE Orange + Clean Slate + Emerald Green (Inbox/Live) */
+    /* Fiverr-Clean Studio Palette: Neutral Gray + Fiverr Green (#1dbf73) + Minimal Brand Orange */
     .grad-orange { background: linear-gradient(135deg, #ea580c 0%, #f97316 100%); }
-    .grad-green  { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
-    .grad-rose   { background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%); }
+    .grad-green  { background: linear-gradient(135deg, #16a34a 0%, #1dbf73 100%); }
+    .grad-rose   { background: linear-gradient(135deg, #334155 0%, #475569 100%); }
     .grad-purple { background: linear-gradient(135deg, #334155 0%, #475569 100%); }
     .grad-blue   { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); }
     .grad-teal   { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); }
     .grad-indigo { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); }
 
-    .bar-orange { background: linear-gradient(90deg, #ea580c 0%, #f97316 60%, #fb923c 100%); }
+    .bar-orange { background: linear-gradient(90deg, #16a34a 0%, #1dbf73 100%); }
     .bar-purple { background: linear-gradient(90deg, #475569 0%, #64748b 100%); }
-    .bar-green  { background: linear-gradient(90deg, #059669 0%, #10b981 100%); }
-    .bar-rose   { background: linear-gradient(90deg, #dc2626 0%, #f97316 100%); }
+    .bar-green  { background: linear-gradient(90deg, #16a34a 0%, #1dbf73 100%); }
+    .bar-rose   { background: linear-gradient(90deg, #16a34a 0%, #1dbf73 100%); }
 
-    /* Live Green Dot Glow for CRM Message Inbox */
+    /* Live Fiverr-Green Dot Glow for CRM Message Inbox */
     @keyframes greenDotPing {
-      0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
-      70%  { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+      0%   { box-shadow: 0 0 0 0 rgba(29, 191, 115, 0.75); }
+      70%  { box-shadow: 0 0 0 8px rgba(29, 191, 115, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(29, 191, 115, 0); }
     }
     .inbox-green-dot {
       display: inline-block;
       width: 10px;
       height: 10px;
       border-radius: 9999px;
-      background-color: #10b981;
+      background-color: #1dbf73;
       animation: greenDotPing 1.5s infinite;
     }
 
@@ -191,23 +191,23 @@
       box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 14px rgba(0, 0, 0, 0.45);
     }
     .video-pin-active {
-      box-shadow: 0 0 0 4px #ffffff, 0 0 0 8px rgba(249, 115, 22, 0.55), 0 6px 18px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 0 0 4px #ffffff, 0 0 0 8px rgba(29, 191, 115, 0.55), 0 6px 18px rgba(0, 0, 0, 0.55);
       z-index: 25;
     }
 
     /* Drag & Drop Media Zones */
     .dropzone-box {
-      border: 2px dashed rgba(249, 115, 22, 0.45);
+      border: 2px dashed var(--border);
       transition: all 0.2s ease;
     }
     .dropzone-box:hover {
-      border-color: rgba(249, 115, 22, 0.85);
-      background-color: rgba(249, 115, 22, 0.06);
+      border-color: #1dbf73;
+      background-color: rgba(29, 191, 115, 0.05);
     }
     .dropzone-active {
-      border-color: #f97316 !important;
-      background-color: rgba(249, 115, 22, 0.14) !important;
-      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.22);
+      border-color: #1dbf73 !important;
+      background-color: rgba(29, 191, 115, 0.12) !important;
+      box-shadow: 0 0 0 4px rgba(29, 191, 115, 0.18);
       transform: scale(1.01);
     }
 
@@ -320,10 +320,10 @@
   <!-- ==================== STUDIO ADMIN CRM VIEW ==================== -->
   <div id="studioCrmRoot" class="max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-5 space-y-4 min-w-0">
 
-    <!-- 1. TOP BRAND HEADER + STUDIO LIVE CLOCK (ORANGE THEME) -->
-    <header class="bg-[var(--card)] border-2 border-orange-500/40 rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+    <!-- 1. TOP BRAND HEADER + STUDIO LIVE CLOCK -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="bg-white rounded-xl px-3 py-1.5 border border-orange-500/25 shrink-0 flex items-center shadow-sm">
+        <div class="bg-white rounded-xl px-2.5 py-1 border border-[var(--border)] shrink-0 flex items-center">
           <img
             id="spineLogoImg"
             src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAACICAMAAAD9CIHRAAAAYFBMVEWbm5v0IBo0NDQ0NDR+fn41NTWWlpbxXhaQkJA1NTWQkJD////nPSznPSznPSz/V1d/AACqVQC/Pz2qVVXoQC3//wB/fwDtQC7uQC8AAADoPS01NTU7Ozv0QS9VVVWVlZVCmO05AAAAIHRSTlMRDJ9dAybdEp3KXAFkm8wCAgMEA1cBAo/dAP38Cv4D9/Rw/gYAAAy+SURBVHja7Z2JkrMoEIBR8TZxktmLGTTv/5ZL4wUKCl4xu1C1W/NH7chn0xdgEPHI1x+3n4Pa/VYQ9g2uEeQR71ZVR4H+qaqb50gDaBL/HIeZo77H5MuBRt79WM6M9M37y4FGxdGcGemCxA707QTQN1I60D/HN7DSDvQZoH9iF3g40A60A+1AO9AOtAN9UnjnQK+pEzXNafRRoFu696aZl0r/cSm4OWhgfL8VhefF3vCfok0/jh1lY9BVxSDHq4e/q5IagWa6fCs45NIrNXrM2xc01QGH2QA0U2ZOuSwdsCNBVz+AOS4d5ENBM6PBCD8d5YNBV3eH+QzQMIEdO8yHg64K4qagzgBdOHU+BXTh6hOngHaczwGt49zmf1bNUdaCrm4Kzt7j+Vj3JeeMjZrWukOU2ovTS9sPNIvrJvn2owlAvLlih6aep+Fi2Ght1GN8xKPbdONC02r0pFD/gDw8Lm4WZeihsXB8q/kwUC8aBIHmUBj4oe03Bn5Aj9ZoFkDL8TMoZXy7282rLBgiGvhmLQhCqlevXp/D9Pc3VT8B/5e10FKX2UWp8sGFvn0LlKCre/nwRibWu/1sWUStmMrivTdtaRCGc6gZZzjNVx1qOP+moTXo399g+p3h74rmkxopIw5JoR8c886Ts9T2XlMYyVgL2teArkkwdNYa9OTpUDsF6VqgAs0GuuS+SrJ1CbVqcnaNYjDUOlb0VwvaH3pLbUH/7gPaV9rokYWON3OeA50uNlmriS1o0UYF5jrdgR5f0oFOzRu30ArQzEKLUL62c54BnS52GFMWMqQCqw2gLRziEmib0aGJOphCPwU/WHrbV6pvAN17enEU2oP2O4eIdwNtbvCbPGBqOqRNVN9kh60XG0HXVESt9mlLGh2kdg7xeI2u7mJOyBzhQWvv7DQauhXMWdpF0xHYOcQTQEvVpJLsscVFFd5ZgoauhzOWdhE0DbqL64vYaE8I7uJdFHoPjeZ9DPVmmurFdXFaa6YvotGVZKK/d1Fo0GiPbAbNuhZojQfVxyR9QNz84WN8CdBiWeJLodDVmlZM5x5XgO576as1WlM46kGHnUOk1wBdChZ6HHLAQke5FQZNtRl8DWjcGY9QAVqbzHSge9NjAul40GIUPXaFzXKafQr/a0AL3aeTCh2FguCsRvdlDwOHeAboUpi2GiWFACwu2/aEZlT5V83LrAQdtKMfK8r+wbwzFPLnC2i06Au9kYmu9lx/sAp0X/Sj6qqzPw+a4No3zFuOBy0EYg/iVVLssOfc30rQJNUYae7plkAzUIYO8WjQUnQ38oVV8X7QQ/WytkxYQrlquATqcNBiDvecgC7fDVpb0zEFTQ0d4vGghUP/RdCDQwzJdUF7z88HTXBoUsg7AbQnhNF/VHIu83bQRDPDZAG6j1xmWZ0KehR1jCrV7wHdqiPdALqeKZm8B/S41ME9ZbnYzGLttaA1GYeVRg8O8RqgifennBlW98JM6PPbOwQ07TPDegPonuKMQzwX9KTsz/d1LpaQ2i2Jh2i0ttZhA1rIW+qLgJ5MGBrURPl7Mr0l1GtA95MslJBNoPFi3nKy6SDxytdkMtbe/GrddaDTuXq0hUYvOsRzQZN49QxLxTeCxruCnsvqLEEvOsRl0OGeoMstiw1gk+L3jqB7Nr5iCZ4t6MEhUrwONNkT9LQibafVMzptC7oe1huo0FiDXijkLYIOlxq1Av1Nio2z3/EuoOtulTPv+y6g5x3iEujlFlqBZtnhlnlwluLo0hdj0HWz/yRIZ1cqrtBowSEeADq102hYe7dljaP+9a9WGk2DpbW3K0AP0Oh0jGwGPdGHBdAwn7VpNamuPtKCXjR1YRD4vnj/lOwFes4hbgUdWDpDsnV9tFal1+1QoLrwdRXoGYe4BNoP5jbdBCGxB80+eP69YWeFRqVXgIaVG9Yr/udBDw6x3je8q1eAhq1rTKnXZi6aeRlr0P5s31aC1i71WARNZ5pyY6QBaL77rbj9rNr7ppsusAKdNnv+6t1Ba2e2Tk7BhSiP4S5ud5MspZrkh57eGQYGLWzXZByg0cJSD3oJ0CzM45lH3L1DMJ6+TLD5B3salYmRDuc2SkyH+NKCl9Wg+5kt2SG+DTSwfpq9kdErTIx0q9E1XWi12U7w9aBrpUN8J+im9hHHjziOu9cJyq8XZEcfpfen0SqFtZOzB2i0yiG+G7SRRj88MRrUeMPrgBbyFvJRoEf1EU3KciHQzCO2ecvgcD8C9NP7NNDD7hj6UaAlI/0JoKczWx8C+uM0ejKz5UzHMaAnDtE5w4NAj5d6fALo+MvTb+K/LOjRzNYbQHuPZ/kwb7Bs5vZRCYvSIZ4P2n7t+fi9Ex8Cepg8CZl6nw7a41U7q/ZjUVS6Emhp7ePZoD1S3G33Iy/vA78oaHFmi54LGuKHre9Tmi38Xwu0UMgLTwUd7/H6GW9uKutiGi0u9TgRNOyc3fzeKt3vkV0StOgQTwT93EGhtTuMrglayBBP3ZV128NyeJ8EenCIwXmg4+2gd1oSdibovmSafhDoPRY5ng26d4j+juujmRB0rw4zHVUVazPL62q0tLxu1QKaUWuWSqOiOsoZVrrQ7tqgSR2mi6AtF7P5lKBYVGk5vPPiTUt273ObWEL7Vw1vAk3tpe33tl1I6xEphGB5uv2tWq3ON4PNQsG+oJXifJuVOrKZni4n76dirJcOIkj/epyTXVnFmhehgzzY/hYv+Xaf7mo6/Fqr0XZ7qOb2bNF0HWkECWC/qK4a/QyvB7U7y21vfEMn/CjA4obO/Tg3771Ti/O1b8RbylvUl9FgVUN8BaMXx836o+m0VHfQqHmwQ9loizK73T1/FCLUi1MuCzcRGJI9GwKSpVh/HpXxS/tf9vgqzX7Qc99flNlbnP576JqGugCDNyVUC42O4/Jh+NO0O/9wj15cTXcWuF6jXTuhOdAOtAPtmgPtQDvQDoED7UC75kA70A60aw60A+2aA/0/AI0Rkn6HKs9z+YS8afJnqjPEk2b/UkkczmL3k5uIzuUbmMiZ9PKtoDWCUP4uFcJbVGZBKHqrRiOUIUSFf46ePUa8yb2QxkB3ArTuIzz8JajqjET5fuQvx+JNddfhQfLw1YN+iOJxIxWT/H2gs+gFLcq4yJzgBD6IEtTeFCaoOeOV9cqG2FXJcAfNCRH/f8IvgxMagcNfNUleXChIjFqJ427kOU6GQ7lCNCZJBGJAMGruKCdJc1qSCXYDTkPdP7Kk7eSbQGPEbjFjLWkxsg6wHiUJkO5B80+SZADN+4/6WVWcweHmrKy9uyRqTofLo05yhHOdRIFPwu6nfTgK0ZiLBobw3HD3bXBCxO86bwVFnQx2UsYkMKnseI7fARq0IkKieeM6BAMNQKIOdDK5jCuYdA/1KxLP6ECzFvFnAhcJ7DV+sPnikaXG4ukM9GsKurmIjZSkvTJvT+sebHc8syWHdnE7DU/BWnLQ8E/pNiPMmmAR4ejrhXqLxy7AIAp3ggTQ3MwQxC9CpNPoCEkSxTuKRONL+Hnt6XOgMzDT0J+sGWgSaD4G2uPI0k6jfRS6Hc2iSjHQrKORqNGRgkYkWdhc7oMAunuafGBgMq/R3CglWHK1zXNZ0mh+M9yGECSDbnWn5sM2etmq9D4anfVDTQINLrJ7Ak0/hXii9W9waW4AGpwgH7CZiF6WKBggsErgs/Aa0Djv72oAXQ/Xo/ZWztdowZIKoLlbaTvRaORLssmNdXl1/VwADeMmITUG259rJMoPn92BMMCtNDrr/MkAmo9bIjnSq4CGQAh3n/N+QmCCBIMDvelH6QLodpCgnisH3UjMlY6DgYmGh2gNOh+DRu8GjVs/NbXRgimbWFToKQ/OXhESsmEt6LZ7SWf052007xmLDqI+NbUxHbxDI2c4BB1v1OgMjCUW8rde/V6i6YjQUCnoB/4rElKYedAgoYmmBRuN1bUHJkT6fgXoKGPRMMIT0OzTqPtayRnygIj9hVEkhP9nJiw8HEIYI1mjcx5f171FjWpa1wj3wyDjrkx0h3OgWQeZ1X2NwDORmioPeEkBiAo0P0cGXUOkMgSdQnhXcyvHo0lQrJycD5pnHk3ClfWZIfQR89C/ViYsTVhCiKR2s6B5ZjZSUe0tZb3oXAkadf8EITkRExaUDXUCMY7OUdtL9Hq9JWFpDB6UCJKoNdZ5h4/fU58wR9AS1OcfmCW6uFEUE40GKFEumo5WIlYlLAkUJjKdM+Tf++LnoAE0F8cDw/6GxBQc8RRcEntyUWkot6B2xCFesxnKRrwENGCp+1oOi08HUnBdggVLkoleR3ZCI4kjX9xVf8TIUaxgQdqRtefkQkgI4jIkPNwkEscQF5sg+yLsv7hiyAHGzZ+3AAAAAElFTkSuQmCC"
@@ -332,536 +332,328 @@
           />
         </div>
         <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">Order Management CRM</h1>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-400 border border-orange-500/30">Studio + Client Portal</span>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight">SPINE Studio</h1>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">CRM</span>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] truncate">Live Clock · Per-Project Timers · Express Add-Ons · Revisions</p>
         </div>
       </div>
 
-      <!-- Compact Live Studio Clock + Sec Counter + Theme Toggle -->
+      <!-- Compact Live Clock (Orange Seconds Only) + Controls -->
       <div class="flex items-center gap-2 flex-wrap">
-        <div class="flex items-center gap-2 bg-[var(--content)] border border-orange-500/35 rounded-xl px-3 py-1.5">
-          <svg viewBox="0 0 100 100" class="w-8 h-8 shrink-0" aria-label="Studio analog clock">
-            <circle cx="50" cy="50" r="45" fill="var(--card)" stroke="#f97316" stroke-width="4" />
+        <div class="flex items-center gap-2 bg-[var(--content)] border border-[var(--border)] rounded-xl px-2.5 py-1.5">
+          <svg viewBox="0 0 100 100" class="w-7 h-7 shrink-0" aria-label="Studio clock">
+            <circle cx="50" cy="50" r="45" fill="var(--card)" stroke="#94a3b8" stroke-width="3.5" />
             <line id="hourHand" class="analog-hand" x1="50" y1="50" x2="50" y2="27" stroke="var(--foreground)" stroke-width="5" stroke-linecap="round" />
             <line id="minuteHand" class="analog-hand" x1="50" y1="50" x2="50" y2="17" stroke="var(--foreground)" stroke-width="3.5" stroke-linecap="round" />
             <line id="secondHand" class="analog-hand" x1="50" y1="56" x2="50" y2="13" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" />
-            <circle cx="50" cy="50" r="4" fill="#ea580c" />
+            <circle cx="50" cy="50" r="4" fill="#f97316" />
           </svg>
           <div class="leading-tight">
             <div class="flex items-center gap-1.5">
-              <span id="digitalHM" class="text-sm sm:text-base font-bold tabular-nums">--:--</span>
-              <span id="digitalSecBadge" class="text-xs font-mono font-bold px-1.5 py-0.5 rounded grad-orange text-white tabular-nums">00s</span>
-              <span id="digitalPeriod" class="text-xs font-semibold text-[var(--muted-foreground)]">AM</span>
+              <span id="digitalHM" class="text-sm font-bold tabular-nums">--:--</span>
+              <span id="digitalSecBadge" class="text-xs font-mono font-bold text-orange-500 tabular-nums">00s</span>
+              <span id="digitalPeriod" class="text-[11px] font-medium text-[var(--muted-foreground)]">AM</span>
             </div>
-            <div id="digitalDate" class="text-xs text-[var(--muted-foreground)]">Loading...</div>
+            <div id="digitalDate" class="text-[11px] text-[var(--muted-foreground)]">Loading...</div>
           </div>
-          <button id="toggle24h" type="button" class="text-xs px-1.5 py-0.5 rounded border border-orange-500/35 text-orange-500 font-semibold cursor-pointer">12H</button>
+          <button id="toggle24h" type="button" class="text-[11px] px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium cursor-pointer">12H</button>
         </div>
 
-        <button id="notifSoundToggleBtn" type="button" class="text-xs font-bold px-3 py-2 rounded-xl border border-emerald-500/45 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 cursor-pointer whitespace-nowrap" title="Fiverr-style pop sound on new client messages, video markers & quotations">
-          🔔 Pop Sound: ON
+        <button id="notifSoundToggleBtn" type="button" class="text-xs font-medium px-2.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer whitespace-nowrap" title="Message pop sound">
+          🔔 Sound: ON
         </button>
 
-        <button id="themeToggleBtn" type="button" class="text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500 cursor-pointer">
+        <button id="themeToggleBtn" type="button" class="text-xs font-medium px-2.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
           Dark
         </button>
       </div>
     </header>
 
-    <!-- STUDIO PAGE NAVIGATION BAR (CRM · MESSAGE INBOX · CALM GRAMOPHONE · CLIENT ORDER PREVIEW) -->
+    <!-- STUDIO NAVIGATION BAR (ORDERS · MESSAGES · ADS · MUSIC · ORDER PAGE) -->
     <nav id="studioPageNav" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
       <div class="flex items-center gap-1.5 flex-wrap">
-        <button id="navPageCrm" data-page="crm" type="button" class="page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl grad-orange text-white cursor-pointer flex items-center gap-1.5 shadow-sm">
-          <span>📋 My Studio CRM</span>
+        <button id="navPageCrm" data-page="crm" type="button" class="page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl grad-green text-white cursor-pointer flex items-center gap-1.5 shadow-sm">
+          <span>📋 Orders</span>
         </button>
-        <button id="navInboxBtn" type="button" class="relative text-xs font-bold px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer flex items-center gap-2 transition-colors">
-          <span id="navInboxGreenDot" class="hidden inbox-green-dot shrink-0" title="New client brief received"></span>
-          <span>💬 Message Inbox</span>
+        <button id="navInboxBtn" data-page="messages" type="button" class="page-nav-btn relative text-xs font-semibold px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer flex items-center gap-1.5 transition-colors">
+          <span id="navInboxGreenDot" class="hidden inbox-green-dot shrink-0" title="New client brief"></span>
+          <span>💬 Messages</span>
           <span id="navQuotesBadge" class="hidden px-1.5 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold leading-none">0</span>
         </button>
-        <button id="navPageMusic" data-page="music" type="button" class="page-nav-btn text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500/50 cursor-pointer flex items-center gap-1.5">
-          <span>🎵 Calm Gramophone</span>
+        <button id="navPageAds" data-page="ads" type="button" class="page-nav-btn text-xs font-semibold px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer flex items-center gap-1.5">
+          <span>📺 Ads</span>
         </button>
-        <button id="navPageServices" data-page="services" type="button" class="page-nav-btn text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500/50 cursor-pointer flex items-center gap-1.5">
-          <span>🎬 Preview Client Order Page</span>
+        <button id="navPageMusic" data-page="music" type="button" class="page-nav-btn text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer flex items-center gap-1.5">
+          <span>🎵 Music</span>
+        </button>
+        <button id="navPageServices" data-page="services" type="button" class="page-nav-btn text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer flex items-center gap-1.5">
+          <span>🛒 Order Page</span>
         </button>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <!-- Mini Now-Playing Pill (visible whenever Calm Gramophone music is playing) -->
-        <button id="miniMusicPill" type="button" class="hidden text-xs font-bold px-3 py-1.5 rounded-xl bg-orange-500/10 border border-orange-500/35 text-orange-600 dark:text-orange-400 cursor-pointer items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-orange-500 pulse-dot"></span>
-          <span id="miniMusicLabel">Playing Calm Vinyl</span>
-          <span class="underline ml-1">Pause</span>
+        <button id="miniMusicPill" type="button" class="hidden text-xs font-medium px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+          <span id="miniMusicLabel">Playing</span>
+          <span class="underline text-[var(--muted-foreground)] ml-1">Pause</span>
         </button>
-        <button id="copyServicesLinkBtn" type="button" class="text-xs font-bold px-3.5 py-2 rounded-xl border border-orange-500/45 bg-orange-500/10 text-orange-600 dark:text-orange-400 hover:bg-orange-500/20 cursor-pointer whitespace-nowrap" title="Share this link with clients — opens only the New Order Page connected to your CRM">
-          🔗 Copy Client Order Link
+        <button id="copyServicesLinkBtn" type="button" class="text-xs font-bold px-3 py-2 rounded-xl border border-emerald-500/45 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 cursor-pointer whitespace-nowrap" title="Copy Client-Only Order Page Link">
+          🔗 Client Link
         </button>
       </div>
     </nav>
 
-    <!-- ==================== PAGE 1: STUDIO CRM DASHBOARD (STUDIO OWNER ONLY) ==================== -->
-    <div id="crmDashboardPage" class="space-y-4">
-
-    <!-- LIVE GREEN-DOT NEW CLIENT BRIEF NOTIFICATION BAR (AUTO-APPEARS WHEN NEW BRIEF ARRIVES) -->
-    <div id="crmUnreadBriefBanner" class="hidden bg-emerald-500/10 border border-emerald-500/45 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
-      <div class="flex items-center gap-2.5 min-w-0">
+    <!-- LIVE GREEN-DOT NEW CLIENT BRIEF ALERT BAR (GLOBAL ACROSS CRM TABS) -->
+    <div id="crmUnreadBriefBanner" class="hidden bg-emerald-500/10 border border-emerald-500/40 rounded-2xl px-4 py-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+      <div class="flex items-center gap-2 min-w-0">
         <span class="inbox-green-dot shrink-0"></span>
-        <span id="crmUnreadBriefText" class="text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-300 truncate">New client brief arrived in your Message Inbox!</span>
+        <span id="crmUnreadBriefText" class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 truncate">New client brief received</span>
       </div>
-      <button id="jumpToInboxBannerBtn" type="button" class="text-xs font-extrabold px-3 py-1.5 rounded-xl grad-green text-white hover:opacity-90 cursor-pointer whitespace-nowrap shadow-sm">
-        💬 Open Message Inbox
+      <button id="jumpToInboxBannerBtn" type="button" class="text-xs font-bold px-3 py-1 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer whitespace-nowrap">
+        Open Messages
       </button>
     </div>
 
-    <!-- 2. WORK IN PROGRESS TOP SHOWCASE: 2 ANIMATED PC EDITORS + SHINING PROGRESS BAR -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5 shadow-sm">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-        <!-- Left: Pipeline Progress with Animated Shine -->
-        <div class="lg:col-span-6 space-y-2.5 min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold grad-orange text-white">
-              <span class="w-1.5 h-1.5 rounded-full bg-white pulse-dot"></span>
-              WORK IN PROGRESS
-            </span>
-            <h2 class="text-sm sm:text-base font-bold">SPINE Active Studio Pipeline</h2>
-          </div>
+    <!-- ==================== PAGE 1: ORDERS CRM ==================== -->
+    <div id="crmDashboardPage" class="space-y-4">
 
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs">
-              <span id="pipelineSummaryText" class="text-[var(--muted-foreground)] font-medium">0/0 deliverables completed</span>
-              <span id="pipelinePctText" class="text-base font-extrabold text-orange-500 tabular-nums">0%</span>
-            </div>
-            <div class="w-full h-3.5 rounded-full bg-[var(--content)] border border-orange-500/25 overflow-hidden">
-              <div id="pipelineBar" class="h-full rounded-full bar-orange progress-fill-shine transition-all duration-500" style="width: 15%;"></div>
-            </div>
-          </div>
-
-          <p class="text-xs text-[var(--muted-foreground)]">
-            Editors actively working on <strong class="text-[var(--foreground)]">Souvik Vai (Urgent)</strong>, <strong class="text-[var(--foreground)]">DOS Event Edit</strong>, <strong class="text-[var(--foreground)]">Interior House</strong> &amp; <strong class="text-[var(--foreground)]">Rabbani &amp; Nelima</strong>.
-          </p>
-        </div>
-
-        <!-- Right: 2 Animated PC Editor Working Scenes -->
-        <div class="lg:col-span-6 grid grid-cols-2 gap-3">
-          <!-- Animation 1: Video Editor on PC -->
-          <div class="bg-[var(--content)] border border-orange-500/30 rounded-xl p-2.5 flex items-center gap-2.5 min-w-0">
-            <svg viewBox="0 0 110 82" class="w-20 h-16 sm:w-24 sm:h-[72px] shrink-0" aria-label="Video editor working on PC animation">
-              <!-- Desk -->
-              <rect x="6" y="66" width="98" height="6" rx="3" fill="#ea580c" opacity="0.28" />
-              <!-- Monitor Stand -->
-              <rect x="66" y="56" width="8" height="10" rx="2" fill="#64748b" />
-              <rect x="58" y="63" width="24" height="4" rx="2" fill="#475569" />
-              <!-- PC Monitor -->
-              <rect x="44" y="16" width="52" height="40" rx="5" fill="#1e293b" stroke="#f97316" stroke-width="2" />
-              <!-- Timeline Screen Content -->
-              <g class="anim-glow">
-                <rect x="48" y="21" width="44" height="15" rx="2" fill="#0f172a" />
-                <!-- Video preview icon + equalizer bars -->
-                <polygon points="56,25 56,32 63,28.5" fill="#fb923c" />
-                <rect class="anim-eq-1" x="72" y="24" width="3" height="9" rx="1" fill="#f97316" />
-                <rect class="anim-eq-2" x="77" y="23" width="3" height="10" rx="1" fill="#fb923c" />
-                <rect class="anim-eq-3" x="82" y="25" width="3" height="8" rx="1" fill="#38bdf8" />
-                <!-- Timeline tracks -->
-                <rect x="48" y="39" width="16" height="4" rx="1.5" fill="#f97316" />
-                <rect x="66" y="39" width="20" height="4" rx="1.5" fill="#fb923c" />
-                <rect x="48" y="46" width="24" height="4" rx="1.5" fill="#a855f7" />
-                <rect x="74" y="46" width="16" height="4" rx="1.5" fill="#10b981" />
-                <!-- Moving Playhead -->
-                <g class="anim-playhead">
-                  <line x1="50" y1="37" x2="50" y2="52" stroke="#ffffff" stroke-width="1.5" />
-                  <polygon points="48,36 52,36 50,39" fill="#ffffff" />
-                </g>
-              </g>
-              <!-- Video Editor Character -->
-              <g>
-                <!-- Body -->
-                <path d="M12,66 C12,50 38,50 38,66 Z" fill="#f97316" />
-                <!-- Head with Headphones -->
-                <g class="anim-head">
-                  <circle cx="25" cy="36" r="10.5" fill="#fdba74" />
-                  <path d="M15,34 C15,24 35,24 35,34 C32,29 18,29 15,34 Z" fill="#1e293b" />
-                  <!-- Headphones arc -->
-                  <path d="M13.5,35 C13.5,22 36.5,22 36.5,35" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" />
-                  <rect x="12" y="32" width="4" height="8" rx="2" fill="#ea580c" />
-                  <rect x="34" y="32" width="4" height="8" rx="2" fill="#ea580c" />
-                  <!-- Eyes looking at monitor -->
-                  <circle cx="27.5" cy="36" r="1.3" fill="#0f172a" />
-                  <circle cx="31.5" cy="36" r="1.3" fill="#0f172a" />
-                </g>
-                <!-- Animated Typing Hands -->
-                <circle class="anim-hand-l" cx="35" cy="61" r="3.2" fill="#fdba74" />
-                <circle class="anim-hand-r" cx="43" cy="61" r="3.2" fill="#fdba74" />
-                <!-- Keyboard -->
-                <rect x="33" y="63.5" width="18" height="3" rx="1.5" fill="#475569" />
-              </g>
-            </svg>
-            <div class="min-w-0 space-y-0.5">
-              <div class="flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-orange-500 pulse-dot"></span>
-                <span class="text-xs font-bold text-orange-500 truncate">Video Editor</span>
-              </div>
-              <div class="text-xs font-semibold truncate">Editing on PC</div>
-              <div class="text-xs text-[var(--muted-foreground)] truncate">Timeline Active</div>
-            </div>
-          </div>
-
-          <!-- Animation 2: Album Designer / Photo Editor on PC -->
-          <div class="bg-[var(--content)] border border-purple-500/30 rounded-xl p-2.5 flex items-center gap-2.5 min-w-0">
-            <svg viewBox="0 0 110 82" class="w-20 h-16 sm:w-24 sm:h-[72px] shrink-0" aria-label="Album designer working on PC animation">
-              <!-- Desk -->
-              <rect x="6" y="66" width="98" height="6" rx="3" fill="#8b5cf6" opacity="0.28" />
-              <!-- Coffee Mug + Rising Steam -->
-              <rect x="92" y="57" width="8" height="9" rx="2" fill="#f97316" />
-              <path class="anim-steam-1" d="M94,54 Q93,50 95,48" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round" />
-              <path class="anim-steam-2" d="M98,54 Q99,50 97,48" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round" />
-              <!-- Monitor Stand -->
-              <rect x="61" y="56" width="8" height="10" rx="2" fill="#64748b" />
-              <rect x="53" y="63" width="24" height="4" rx="2" fill="#475569" />
-              <!-- Design PC Monitor -->
-              <rect x="41" y="16" width="48" height="40" rx="5" fill="#1e293b" stroke="#8b5cf6" stroke-width="2" />
-              <g class="anim-glow">
-                <!-- Album Page Spread inside Screen -->
-                <rect x="46" y="21" width="18" height="24" rx="2" fill="#fff7ed" />
-                <rect x="65" y="21" width="18" height="24" rx="2" fill="#fff7ed" />
-                <rect x="48" y="24" width="14" height="10" rx="1.5" fill="#f97316" />
-                <rect x="48" y="36" width="14" height="6" rx="1" fill="#cbd5e1" />
-                <rect x="67" y="24" width="14" height="18" rx="1.5" fill="#a855f7" />
-                <!-- Moving Design Cursor -->
-                <polygon class="anim-cursor" points="54,28 54,36 57,33 61,34" fill="#0ea5e9" stroke="#ffffff" stroke-width="0.8" />
-                <!-- Render progress strip at bottom of screen -->
-                <rect x="46" y="48" width="37" height="3.5" rx="1.5" fill="#334155" />
-                <rect x="46" y="48" width="26" height="3.5" rx="1.5" fill="#10b981" />
-              </g>
-              <!-- Spinning Render Gear -->
-              <g class="anim-gear">
-                <circle cx="91" cy="21" r="6" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="3 2" />
-                <circle cx="91" cy="21" r="2.2" fill="#f97316" />
-              </g>
-              <!-- Album Designer Character -->
-              <g>
-                <path d="M10,66 C10,50 36,50 36,66 Z" fill="#8b5cf6" />
-                <g class="anim-head-slow">
-                  <circle cx="23" cy="36" r="10.5" fill="#fed7aa" />
-                  <path d="M13,34 C13,24 33,24 33,34 C29,28 17,28 13,34 Z" fill="#334155" />
-                  <!-- Glasses -->
-                  <rect x="23" y="34" width="5" height="4" rx="1.2" fill="none" stroke="#0f172a" stroke-width="1.3" />
-                  <rect x="29" y="34" width="4.5" height="4" rx="1.2" fill="none" stroke="#0f172a" stroke-width="1.3" />
-                </g>
-                <circle class="anim-hand-r" cx="33" cy="61" r="3.2" fill="#fed7aa" />
-                <circle class="anim-hand-l" cx="41" cy="61" r="3.2" fill="#fed7aa" />
-                <rect x="31" y="63.5" width="17" height="3" rx="1.5" fill="#475569" />
-              </g>
-            </svg>
-            <div class="min-w-0 space-y-0.5">
-              <div class="flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></span>
-                <span class="text-xs font-bold text-[var(--foreground)] truncate">Album Designer</span>
-              </div>
-              <div class="text-xs font-medium text-[var(--muted-foreground)] truncate">Designing on PC</div>
-              <div class="text-xs text-[var(--muted-foreground)] truncate">Rendering Layout</div>
-            </div>
-          </div>
-        </div>
+    <!-- Compact Filter & Action Bar -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+      <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+        <button data-filter="In Progress" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">In Progress (<span id="cntInProgress">4</span>)</button>
+        <button data-filter="In Revision" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">Revision (<span id="cntRevision">0</span>)</button>
+        <button data-filter="Urgent" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">Urgent (<span id="cntUrgent">1</span>)</button>
+        <button data-filter="Delivered" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">Delivered (<span id="cntDelivered">0</span>)</button>
+        <button data-filter="all" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">All (<span id="cntAll">4</span>)</button>
       </div>
 
-      <!-- Clean Filter Tabs + Search + Add Order -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--card-border)]">
-        <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5">
-          <button data-filter="In Progress" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">In Progress (<span id="cntInProgress">4</span>)</button>
-          <button data-filter="In Revision" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">Client Revision (<span id="cntRevision">0</span>)</button>
-          <button data-filter="Urgent" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">Urgent (<span id="cntUrgent">1</span>)</button>
-          <button data-filter="Delivered" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">Delivered (<span id="cntDelivered">0</span>)</button>
-          <button data-filter="all" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">All Orders (<span id="cntAll">4</span>)</button>
-        </div>
-
-        <div class="flex items-center gap-2 flex-wrap">
-          <input id="searchInput" type="search" placeholder="Search client, order #, revision..." class="text-xs bg-[var(--content)] text-[var(--foreground)] placeholder-[var(--placeholder)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 w-44 sm:w-56" />
-          <button id="openStudioUpdateBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer">
-            📤 Send Work Update
-          </button>
-          <button id="openAddModal" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer shadow-sm">
-            + New Order
-          </button>
-        </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <input id="searchInput" type="search" placeholder="Search orders..." class="text-xs bg-[var(--content)] text-[var(--foreground)] placeholder-[var(--placeholder)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 w-40 sm:w-52" />
+        <button id="openStudioUpdateBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer">
+          📤 Update
+        </button>
+        <button id="openAddModal" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer shadow-sm">
+          + New Order
+        </button>
       </div>
     </section>
 
-    <!-- 3. CLEAN MINIMAL CRM KPI STRIP (GREEN ORDERS · ORANGE TIME COUNTER · NEUTRAL TEXT) -->
+    <!-- Compact Minimal KPI Strip (Zero Extra Small Text) -->
     <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">
-      <!-- Active Orders (Green Accent) -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
-        <div class="flex items-center justify-between text-xs">
-          <span class="font-semibold text-emerald-600 dark:text-emerald-400">Active Orders</span>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 shadow-sm min-w-0">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>Active</span>
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
         </div>
-        <div id="kpiInProgress" class="text-2xl font-bold tabular-nums text-[var(--foreground)]">4</div>
-        <div id="kpiOverallPct" class="text-xs text-[var(--muted-foreground)]">Overall: 0% done</div>
+        <div id="kpiInProgress" class="text-2xl font-bold tabular-nums mt-0.5">4</div>
+        <div id="kpiOverallPct" class="hidden">0%</div>
       </div>
 
-      <!-- Urgent -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
-        <div class="flex items-center justify-between text-xs">
-          <span class="font-semibold text-[var(--muted-foreground)]">Urgent Priority</span>
-          <span class="text-xs font-semibold text-[var(--muted-foreground)]">FAST</span>
-        </div>
-        <div id="kpiUrgent" class="text-2xl font-bold tabular-nums text-[var(--foreground)]">1</div>
-        <div class="text-xs text-[var(--muted-foreground)] truncate">Souvik Vai (Long-time)</div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 shadow-sm min-w-0">
+        <div class="text-xs text-[var(--muted-foreground)]">Urgent</div>
+        <div id="kpiUrgent" class="text-2xl font-bold tabular-nums mt-0.5">1</div>
       </div>
 
-      <!-- Client Revisions -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
-        <div class="flex items-center justify-between text-xs">
-          <span class="font-semibold text-[var(--muted-foreground)]">Client Revisions</span>
-          <span class="text-xs font-semibold text-[var(--muted-foreground)]">REV</span>
-        </div>
-        <div id="kpiRevisions" class="text-2xl font-bold tabular-nums text-[var(--foreground)]">1</div>
-        <div id="kpiRevProjects" class="text-xs text-[var(--muted-foreground)]">0 in revision</div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 shadow-sm min-w-0">
+        <div class="text-xs text-[var(--muted-foreground)]">Revisions</div>
+        <div id="kpiRevisions" class="text-2xl font-bold tabular-nums mt-0.5">1</div>
+        <div id="kpiRevProjects" class="hidden">0</div>
       </div>
 
-      <!-- Client End Links -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
-        <div class="flex items-center justify-between text-xs">
-          <span class="font-semibold text-[var(--muted-foreground)]">Client End Links</span>
-          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">LIVE</span>
-        </div>
-        <div id="kpiShareReady" class="text-2xl font-bold tabular-nums text-[var(--foreground)]">4</div>
-        <div class="text-xs text-[var(--muted-foreground)] truncate">Click "Share Client" below</div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 shadow-sm min-w-0">
+        <div class="text-xs text-[var(--muted-foreground)]">Orders</div>
+        <div id="kpiShareReady" class="text-2xl font-bold tabular-nums mt-0.5">4</div>
       </div>
 
-      <!-- Total Time Counter (ONLY Time Counter in Orange) -->
-      <div class="col-span-2 lg:col-span-1 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
-        <div class="flex items-center justify-between text-xs">
-          <span class="font-semibold text-[var(--muted-foreground)]">Total Timer</span>
-          <span id="activeTimersBadge" class="text-xs font-semibold text-[var(--muted-foreground)]">0 running</span>
+      <div class="col-span-2 lg:col-span-1 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 shadow-sm min-w-0">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>Timer</span>
+          <span id="activeTimersBadge" class="text-[11px]">0</span>
         </div>
-        <div id="kpiTotalTime" class="text-xl font-mono font-bold tabular-nums text-orange-500">00:00:00</div>
-        <div id="kpiTotalSec" class="text-xs font-mono text-orange-500/90 tabular-nums">0 sec logged</div>
+        <div id="kpiTotalTime" class="text-xl font-mono font-bold tabular-nums text-orange-500 mt-0.5">00:00:00</div>
+        <div id="kpiTotalSec" class="hidden">0s</div>
       </div>
     </section>
 
-    <!-- 4. FIVERR-STYLE ORDER MANAGEMENT LIST VIEW -->
+    <!-- Fiverr-Style Orders List -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm">
-      <div class="hidden lg:grid lg:grid-cols-[minmax(200px,2.4fr)_minmax(115px,1.3fr)_minmax(200px,2.2fr)_minmax(145px,1.5fr)_minmax(215px,2.1fr)] gap-3 px-4 py-2.5 bg-[var(--content)] border-b border-[var(--border)] text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+      <div class="hidden lg:grid lg:grid-cols-[minmax(200px,2.4fr)_minmax(115px,1.3fr)_minmax(200px,2.2fr)_minmax(145px,1.5fr)_minmax(215px,2.1fr)] gap-3 px-4 py-2.5 bg-[var(--content)] border-b border-[var(--border)] text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
         <div>Order &amp; Client</div>
-        <div>Progress Bar</div>
-        <div>Project Clock Timer &amp; Deadline</div>
-        <div>Status &amp; Revisions</div>
-        <div class="text-right">Client Portal &amp; Actions</div>
+        <div>Progress</div>
+        <div>Timer &amp; Deadline</div>
+        <div>Status</div>
+        <div class="text-right">Actions</div>
       </div>
 
       <div id="ordersListContainer" class="divide-y divide-[var(--border)]">
       </div>
     </section>
 
-    <!-- 4B. NEW CLIENT MESSAGE INBOX (CONNECTED TO CLIENT ORDER PAGE — PULSING GREEN DOT ON NEW BRIEF) -->
-    <section id="crmQuotationsSection" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2.5 pb-2.5 border-b border-[var(--border)]">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span id="inboxSectionGreenDot" class="hidden inbox-green-dot shrink-0" title="Unread client briefs waiting"></span>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-green text-white">💬 CLIENT MESSAGE INBOX</span>
-          <h2 class="text-sm font-bold">Incoming Client Briefs &amp; New Orders</h2>
-          <span id="crmQuotesCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">0 unread</span>
-          <span id="crmSyncStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">● Connected to Order Page</span>
-        </div>
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <button id="inboxCopyClientOrderLinkBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer whitespace-nowrap shadow-sm">
-            🔗 Copy Client Link
-          </button>
-          <button id="openServicesFromInboxBtn" type="button" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500 cursor-pointer">
-            👁 Preview
-          </button>
-          <button id="markAllBriefsReadBtn" type="button" class="hidden text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 cursor-pointer">
-            ✓ Mark All Read
-          </button>
-          <button id="toggleImportBriefBtn" type="button" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500 cursor-pointer" title="Paste a client's WhatsApp Brief Link or Code if sent from another phone">
-            📥 Import Brief
-          </button>
-          <button id="toggleCloudSyncBtn" type="button" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500 cursor-pointer" title="Optional free live cloud database URL for automatic phone-to-laptop sync">
-            ☁️ Cloud Sync
-          </button>
-        </div>
-      </div>
-
-      <!-- Optional Quick Import Box (for remote clients sending brief link/code via WhatsApp) -->
-      <div id="importBriefDrawer" class="hidden bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 space-y-2">
-        <div class="text-xs font-bold">📥 Receive Brief From Another Phone / Device</div>
-        <p class="text-[11px] text-[var(--muted-foreground)]">When a client submits on their phone, clicking the <strong>CRM Receive Link</strong> in their WhatsApp message imports it automatically — or paste that link / brief code below:</p>
-        <div class="flex flex-wrap gap-2">
-          <input id="importBriefInput" type="text" placeholder="Paste client's ?import_brief=... link or brief code here..." class="flex-1 min-w-[200px] text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-1.5" />
-          <button id="importBriefSubmitBtn" type="button" class="text-xs font-bold px-3.5 py-1.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer">
-            Import to Inbox
-          </button>
-        </div>
-      </div>
-
-      <!-- Optional Live Cloud Auto-Sync Drawer (Free Firebase Realtime Database URL) -->
-      <div id="cloudSyncDrawer" class="hidden bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 space-y-2">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-xs font-bold">☁️ Live Cross-Device Auto-Sync (Optional · Free Firebase RTDB)</div>
-          <span id="cloudSyncStateLabel" class="text-[11px] font-semibold text-[var(--muted-foreground)]">Local + WhatsApp Link Mode</span>
-        </div>
-        <p class="text-[11px] text-[var(--muted-foreground)]">Paste a free Firebase Realtime Database URL (e.g. <code>https://your-studio-default-rtdb.firebaseio.com</code>) to automatically push remote client briefs from their phone straight into this CRM inbox with a pulsing green dot — no clicking needed. Your <strong>Copy Client Link</strong> button will include it automatically.</p>
-        <div class="flex flex-wrap gap-2">
-          <input id="cloudSyncUrlInput" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="flex-1 min-w-[220px] text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-1.5 font-mono" />
-          <button id="saveCloudSyncBtn" type="button" class="text-xs font-bold px-3.5 py-1.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer">
-            Save &amp; Connect
-          </button>
-          <button id="clearCloudSyncBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] cursor-pointer">
-            Disconnect
-          </button>
-        </div>
-      </div>
-
-      <div id="crmQuotationsList" class="space-y-2.5"></div>
-    </section>
-
-    <!-- 5. STUDIO SENT WORK UPDATES & CLIENT VIDEO MARKERS PANEL -->
+    <!-- Compact Work Updates & Video Pins -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-indigo text-white">🎬 PROJECT UPDATES &amp; MARKERS</span>
-          <h2 class="text-sm font-bold">Sent Work Videos &amp; Client Timestamp Markers</h2>
-          <span id="studioMarkersCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">0 markers</span>
+        <div class="flex items-center gap-2">
+          <h2 class="text-sm font-bold">Work Updates</h2>
+          <span id="studioMarkersCountBadge" class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">0 pins</span>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <select id="studioUpdatesFilterOrder" class="text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-2.5 py-1">
             <option value="all">All Orders</option>
           </select>
-          <button id="openStudioUpdateBtn2" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer">
-            📤 Send Update to Order
+          <button id="openStudioUpdateBtn2" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer">
+            📤 Send Update
           </button>
         </div>
       </div>
-
-      <div id="studioSentUpdatesContainer" class="space-y-3">
-      </div>
+      <div id="studioSentUpdatesContainer" class="space-y-3"></div>
     </section>
 
-    <!-- 6. STUDIO CLIENT MEDIA INBOX (RECEIVED IMAGES, AUDIO & VIDEOS) -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
+    <!-- Compact Notion Sync Footer -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 space-y-2 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-blue text-white">📥 CLIENT ORDER MEDIA</span>
-          <h2 class="text-sm font-bold">Received Images, Audio &amp; Videos from Active Clients</h2>
-          <span id="studioMediaCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">0 files</span>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <select id="studioMediaFilterOrder" class="text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-2.5 py-1">
-            <option value="all">All Projects</option>
-          </select>
-          <button id="refreshMediaInboxBtn" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500 cursor-pointer">
-            ↻ Refresh
-          </button>
+        <span id="toastMsg" class="text-xs text-[var(--muted-foreground)]">Ready</span>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="copyNotionBtn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer">Notion</button>
+          <button id="exportCsvBtn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">CSV</button>
+          <button id="copyFormulaBtn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Formula</button>
+          <button id="togglePreviewBtn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Preview</button>
+          <button id="resetDemoBtn" type="button" class="text-xs text-[var(--muted-foreground)] underline hover:text-[var(--foreground)] cursor-pointer ml-1">Reset</button>
         </div>
       </div>
-
-      <div id="studioMediaInboxGrid" class="space-y-3">
-      </div>
-    </section>
-
-    <!-- 7. CLIENT REVISIONS TRACKER PANEL -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-purple text-white">CLIENT REVISIONS</span>
-          <h2 class="text-sm font-bold">Revision Queue &amp; Client Feedback</h2>
-        </div>
-        <span class="text-xs text-[var(--muted-foreground)] font-medium">Click "+ Rev" on any order to log a revision request</span>
-      </div>
-      <div id="revisionsFeed" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-      </div>
-    </section>
-
-    <!-- 7C. ORDER PAGE BILLBOARD ADS MANAGER (CRM → ORDER PAGE TOP VIDEO/BANNER ADS · SAVED PERMANENTLY) -->
-    <section id="crmBillboardSection" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-orange text-white">📺 ORDER PAGE BILLBOARD ADS</span>
-          <h2 class="text-sm font-bold">Upload Work Showcase Video / Banner Ads (Always Running on Client Order Page)</h2>
-          <span id="crmBillboardCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">0 live ads</span>
-        </div>
-        <button id="previewBillboardOrderBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-orange-500/45 bg-orange-500/10 text-orange-600 dark:text-orange-400 hover:bg-orange-500/20 cursor-pointer">
-          👁 Preview Live Billboard
-        </button>
-      </div>
-
-      <form id="crmBillboardForm" class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-          <input id="bbAdTitle" type="text" required placeholder="Ad Headline (e.g. 4K Real Estate & Wedding Showreel 2026)" class="sm:col-span-5 text-xs bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2" />
-          <input id="bbAdTagline" type="text" placeholder="Short subtitle / offer (e.g. Book Your Shoot Today — Dhaka & Outside Dhaka)" class="sm:col-span-4 text-xs bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2" />
-          <select id="bbAdBadge" class="sm:col-span-3 text-xs font-bold bg-[var(--card)] border border-[var(--border)] rounded-xl px-2.5 py-2">
-            <option value="NOW SHOWING">🎬 NOW SHOWING</option>
-            <option value="STUDIO SHOWREEL">✨ STUDIO SHOWREEL</option>
-            <option value="FEATURED AD">🔥 FEATURED AD</option>
-            <option value="NEW OFFER">⚡ NEW OFFER</option>
-          </select>
-        </div>
-
-        <input id="bbAdFileInput" type="file" accept="video/*,image/*" class="hidden" />
-        <div id="bbAdDropzone" class="dropzone-box rounded-xl bg-[var(--card)] px-3 py-3.5 text-center space-y-1 cursor-pointer">
-          <div class="text-xs font-bold text-orange-600 dark:text-orange-400">🎬 Drag &amp; Drop Video Ad (MP4/MOV) or Banner Image Here (or Click to Browse)</div>
-          <div id="bbAdFileLabel" class="text-[11px] text-[var(--muted-foreground)]">Saved permanently to your Client Order Page Top Billboard — plays on Mobile &amp; Web!</div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <input id="bbAdUrlInput" type="url" placeholder="Or paste direct MP4 / YouTube / Vimeo / Banner Image URL (optional)..." class="flex-1 min-w-[200px] text-xs bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2" />
-          <button type="submit" class="text-xs font-extrabold px-4 py-2 rounded-xl grad-orange text-white hover:opacity-90 cursor-pointer shadow-sm whitespace-nowrap">
-            📺 Save &amp; Publish Ad
-          </button>
-        </div>
-      </form>
-
-      <div id="crmBillboardList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-    </section>
-
-    <!-- 8. NOTION CRM SYNC & EXPORT PANEL -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-teal text-white">NOTION SYNC</span>
-          <h2 class="text-sm font-bold">Export Orders, Timers, Revisions &amp; Progress Bars to Notion</h2>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <button id="copyNotionBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer">
-            Copy Notion Dashboard
-          </button>
-          <button id="exportCsvBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500 cursor-pointer">
-            Download Notion CSV
-          </button>
-          <button id="copyFormulaBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
-            Copy Progress Formula
-          </button>
-          <button id="togglePreviewBtn" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">
-            Preview
-          </button>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span id="toastMsg" class="font-semibold text-orange-600 dark:text-orange-400">Ready — share "🔗 Copy Client Order Link" with new clients to receive briefs live in your Message Inbox!</span>
-        <button id="resetDemoBtn" type="button" class="underline text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Reset Default Orders</button>
-      </div>
-
       <pre id="notionMarkdownPreview" class="hidden text-xs font-mono bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 overflow-x-auto whitespace-pre text-[var(--code-foreground)]"></pre>
     </section>
 
     </div><!-- /#crmDashboardPage -->
 
-    <!-- ==================== PAGE 2: CALM GRAMOPHONE PLAYER — RELAXATION, CALM & MEDITATION ==================== -->
+    <!-- ==================== PAGE 2: MESSAGES TAB (CLIENT BRIEFS + MEDIA + REVISIONS) ==================== -->
+    <div id="messagesPage" class="hidden space-y-4">
+
+      <!-- Client Briefs Inbox (Connected to New Order Page — Pulsing Green Dot on New Brief) -->
+      <section id="crmQuotationsSection" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="inboxSectionGreenDot" class="hidden inbox-green-dot shrink-0" title="New brief"></span>
+            <h2 class="text-sm sm:text-base font-bold">Messages</h2>
+            <span id="crmQuotesCountBadge" class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">0 unread</span>
+            <span id="crmSyncStatusBadge" class="text-[11px] text-[var(--muted-foreground)]">● Connected</span>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="inboxCopyClientOrderLinkBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer whitespace-nowrap">
+              🔗 Client Link
+            </button>
+            <button id="openServicesFromInboxBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+              Preview
+            </button>
+            <button id="markAllBriefsReadBtn" type="button" class="hidden text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 cursor-pointer">
+              ✓ Read All
+            </button>
+            <button id="toggleImportBriefBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+              📥 Import
+            </button>
+            <button id="toggleCloudSyncBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+              ☁️ Sync
+            </button>
+          </div>
+        </div>
+
+        <div id="importBriefDrawer" class="hidden bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+          <div class="flex flex-wrap gap-2">
+            <input id="importBriefInput" type="text" placeholder="Paste client ?import_brief=... link" class="flex-1 min-w-[200px] text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-1.5" />
+            <button id="importBriefSubmitBtn" type="button" class="text-xs font-bold px-3.5 py-1.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer">Import</button>
+          </div>
+        </div>
+
+        <div id="cloudSyncDrawer" class="hidden bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold">Cloud Sync (Firebase URL)</span>
+            <span id="cloudSyncStateLabel" class="text-[11px] text-[var(--muted-foreground)]">Local + WhatsApp</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="cloudSyncUrlInput" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="flex-1 min-w-[220px] text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-1.5 font-mono" />
+            <button id="saveCloudSyncBtn" type="button" class="text-xs font-bold px-3.5 py-1.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer">Connect</button>
+            <button id="clearCloudSyncBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] cursor-pointer">Clear</button>
+          </div>
+        </div>
+
+        <div id="crmQuotationsList" class="space-y-2.5"></div>
+      </section>
+
+      <!-- Client Order Media -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-bold">Client Media</h2>
+            <span id="studioMediaCountBadge" class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">0 files</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="studioMediaFilterOrder" class="text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-2.5 py-1">
+              <option value="all">All Orders</option>
+            </select>
+            <button id="refreshMediaInboxBtn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">↻</button>
+          </div>
+        </div>
+        <div id="studioMediaInboxGrid" class="space-y-3"></div>
+      </section>
+
+      <!-- Revisions -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
+        <h2 class="text-sm font-bold">Revisions</h2>
+        <div id="revisionsFeed" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </section>
+
+    </div><!-- /#messagesPage -->
+
+    <!-- ==================== PAGE 3: BILLBOARD ADS MANAGER ==================== -->
+    <div id="billboardAdsPage" class="hidden space-y-4">
+      <section id="crmBillboardSection" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm sm:text-base font-bold">Billboard Ads</h2>
+            <span id="crmBillboardCountBadge" class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">0 live</span>
+          </div>
+          <button id="previewBillboardOrderBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer">
+            👁 Preview
+          </button>
+        </div>
+
+        <form id="crmBillboardForm" class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input id="bbAdTitle" type="text" required placeholder="Ad Title" class="sm:col-span-5 text-xs bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2" />
+            <input id="bbAdTagline" type="text" placeholder="Subtitle (optional)" class="sm:col-span-4 text-xs bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2" />
+            <select id="bbAdBadge" class="sm:col-span-3 text-xs font-medium bg-[var(--card)] border border-[var(--border)] rounded-xl px-2.5 py-2">
+              <option value="NOW SHOWING">NOW SHOWING</option>
+              <option value="SHOWREEL">SHOWREEL</option>
+              <option value="FEATURED">FEATURED</option>
+              <option value="OFFER">OFFER</option>
+            </select>
+          </div>
+
+          <input id="bbAdFileInput" type="file" accept="video/*,image/*" class="hidden" />
+          <div id="bbAdDropzone" class="dropzone-box rounded-xl bg-[var(--card)] px-3 py-5 text-center space-y-1 cursor-pointer">
+            <div class="text-xs font-bold text-[var(--foreground)]">Drop Video or Banner Image Here</div>
+            <div id="bbAdFileLabel" class="text-[11px] text-[var(--muted-foreground)]">MP4, MOV, JPG, PNG</div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="bbAdUrlInput" type="url" placeholder="Or paste video / YouTube / image URL..." class="flex-1 min-w-[200px] text-xs bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2" />
+            <button type="submit" class="text-xs font-bold px-4 py-2 rounded-xl grad-green text-white hover:opacity-90 cursor-pointer shadow-sm whitespace-nowrap">
+              Publish Ad
+            </button>
+          </div>
+        </form>
+
+        <div id="crmBillboardList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+    </div><!-- /#billboardAdsPage -->
+
+    <!-- ==================== PAGE 4: CALM GRAMOPHONE PLAYER ==================== -->
     <div id="gramophonePage" class="hidden space-y-4">
-      <section class="bg-[var(--card)] border-2 border-amber-500/45 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
           <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-orange text-white">🎵 CALM · RELAXATION · MEDITATION</span>
-              <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">Work Progress Calm Music · Bangla Instrumental &amp; 432Hz Meditation</span>
-            </div>
-            <h2 class="text-lg sm:text-xl font-extrabold mt-1">Calm Gramophone Player — Relaxation &amp; Meditation</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Deep 432Hz meditation bowls, soothing ocean breath pads, and Bangla Banshi flute &amp; Sitar calm instrumentals — keeps playing softly while you work in Studio CRM.</p>
+            <h2 class="text-base font-bold">Calm Gramophone</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">432Hz Meditation · Bangla Instrumental</p>
           </div>
           <div class="flex items-center gap-2">
             <span id="gramoStatusPill" class="text-xs font-bold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">⏸ Paused</span>
@@ -957,25 +749,22 @@
         </div>
       </div>
 
-      <!-- TOP LIVE MEDIA BILLBOARD ADS SCREEN (SAVED VIDEO & BANNER ADS PUBLISHED FROM CRM — MOBILE + WEB) -->
-      <section id="orderPageBillboardScreen" class="block w-full min-w-0 relative overflow-hidden rounded-2xl border border-orange-500/50 bg-stone-950 text-white shadow-lg">
-        <!-- Populated dynamically from saved CRM Billboard Ads (with sleek default showcase reel) -->
+      <!-- TOP LIVE MEDIA BILLBOARD ADS SCREEN (MOBILE + WEB) -->
+      <section id="orderPageBillboardScreen" class="block w-full min-w-0 relative overflow-hidden rounded-2xl border border-[var(--border)] bg-stone-950 text-white shadow-lg">
+        <!-- Populated dynamically from saved CRM Billboard Ads -->
       </section>
 
       <!-- Main 12-Col Storefront + Persistent 3D Cart & Invoice -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-        <!-- LEFT 7 COLS: CREATIVE SERVICES + HIRE CREATIVE CREW + WORK SHOWCASE + BOOKING FORM -->
-        <div class="lg:col-span-7 space-y-5 min-w-0">
+        <!-- LEFT 7 COLS -->
+        <div class="lg:col-span-7 space-y-4 min-w-0">
 
-          <!-- 1. All Creative Services -->
-          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-orange-500">Step 1 · Drag &amp; Drop Services</span>
-                <h3 class="text-base font-extrabold">All Creative Services (Drag to 3D Cart or Click +)</h3>
-              </div>
-              <span class="text-xs text-[var(--muted-foreground)] font-medium">Drag &amp; drop to build invoice</span>
+          <!-- 1. Creative Services -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold">Creative Services</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Drag to Cart</span>
             </div>
 
             <div id="servicesButtonGrid" class="meta3d-stage grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -983,14 +772,11 @@
             </div>
           </section>
 
-          <!-- 2. HIRE CREATIVE WORKING CREW (12 SPECIALIZED ROLES — DRAG TO CART OR CLICK + HIRE) -->
-          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-orange-500">👥 Hire Creative Working Crew</span>
-                <h3 class="text-base font-extrabold">Book Dedicated Production Crew (Drag to 3D Cart or + Hire)</h3>
-              </div>
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">12 Specialist Roles</span>
+          <!-- 2. Hire Creative Crew (12 Roles) -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold">Hire Creative Crew</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">12 Roles</span>
             </div>
 
             <div id="hireCrewGrid" class="meta3d-stage grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -1000,17 +786,9 @@
 
           <!-- 2B. INTERNATIONAL REMOTE EDITING SERVICE ($5 – $20 / HOUR · WORLDWIDE) -->
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
-            <div class="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
-              <div class="space-y-0.5">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold grad-blue text-white">🌍 INTERNATIONAL EDITING SERVICE</span>
-                  <span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/30">$5 – $20 / Hour</span>
-                </div>
-                <h3 class="text-base font-extrabold mt-1">Remote Video Editing — From Anywhere in the World</h3>
-                <p class="text-xs text-[var(--muted-foreground)]">
-                  Send raw footage via Google Drive, Dropbox or WeTransfer from USA, UK, Europe, Canada, Australia, Middle East or anywhere worldwide. Drag any hourly editing tier into the 3D Cart or customize your hours below.
-                </p>
-              </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+              <h3 class="text-sm sm:text-base font-bold">🌍 International Remote Editing ($5 – $20 / hr)</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Worldwide</span>
             </div>
 
             <!-- 4 Draggable Hourly International Editing Cards ($5, $10, $15, $20 / hr) -->
@@ -1019,37 +797,34 @@
             </div>
 
             <!-- Custom Hourly Rate ($5-$20/hr) & Hours Quick Builder -->
-            <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5">
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span class="font-extrabold">⚡ Custom International Hourly Editing Calculator</span>
-                <span id="intlCustomTotalPill" class="font-mono font-extrabold text-sm text-orange-500 tabular-nums">$100 (10 hrs × $10/hr)</span>
+                <span class="font-semibold text-[var(--muted-foreground)]">Custom Hours</span>
+                <span id="intlCustomTotalPill" class="font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400 tabular-nums">$100 (10 hrs × $10/hr)</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
                 <label class="sm:col-span-5 block space-y-1">
-                  <span class="text-[11px] font-semibold flex justify-between"><span>Hourly Tier ($5 – $20)</span><span id="intlRateLabel" class="font-mono font-bold text-orange-500">$10 / hr</span></span>
-                  <input id="intlRateRange" type="range" min="5" max="20" step="1" value="10" class="w-full accent-orange-500 cursor-pointer" />
+                  <span class="text-[11px] text-[var(--muted-foreground)] flex justify-between"><span>Rate ($5–$20)</span><span id="intlRateLabel" class="font-mono font-bold text-[var(--foreground)]">$10 / hr</span></span>
+                  <input id="intlRateRange" type="range" min="5" max="20" step="1" value="10" class="w-full accent-emerald-600 cursor-pointer" />
                 </label>
                 <label class="sm:col-span-3 block space-y-1">
-                  <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">Est. Hours</span>
+                  <span class="text-[11px] text-[var(--muted-foreground)]">Hours</span>
                   <input id="intlHoursInput" type="number" min="1" max="200" value="10" class="w-full text-xs font-bold tabular-nums bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
                 </label>
-                <div class="sm:col-span-4 pt-3.5 sm:pt-4">
-                  <button id="intlAddCustomBtn" type="button" class="w-full text-xs font-extrabold px-3 py-2 rounded-xl grad-orange text-white hover:opacity-90 cursor-pointer shadow-sm whitespace-nowrap">
-                    + Drop to 3D Cart
+                <div class="sm:col-span-4 pt-3 sm:pt-4">
+                  <button id="intlAddCustomBtn" type="button" class="w-full text-xs font-bold px-3 py-2 rounded-xl grad-green text-white hover:opacity-90 cursor-pointer whitespace-nowrap">
+                    + Add to Cart
                   </button>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- 3. SPINE Creative Studio Work Showcase (Draggable Production Reels / Packages) -->
-          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-orange-500">SPINE Work Showcase</span>
-                <h3 class="text-base font-extrabold">Drag Directly From Our Studio Showcase to Cart</h3>
-              </div>
-              <span class="text-xs text-[var(--muted-foreground)]">Pick a production package &amp; drop in 3D Cart</span>
+          <!-- 3. SPINE Work Showcase -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold">Work Showcase</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Drag to Cart</span>
             </div>
 
             <div id="servicesMediaShowGrid" class="meta3d-stage grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1057,86 +832,85 @@
             </div>
           </section>
 
-          <!-- 4. Clean & Clear Shooting / Event / Remote Editing Details & Quotation Submission Form -->
-          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
-            <div class="pb-2 border-b border-[var(--border)]">
-              <span class="text-xs font-bold uppercase tracking-wider text-orange-500">Step 2 · Schedule &amp; Project Brief</span>
-              <h3 class="text-base font-extrabold">Complete Project Brief &amp; Send Directly to Studio CRM</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Enter your shooting/delivery date, time, venue (or Remote Worldwide for international editing), and submit. Your brief goes straight into Manon Khan's Studio CRM Message Inbox.</p>
+          <!-- 4. Project Brief & WhatsApp Quotation Form -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
+            <div class="pb-2 border-b border-[var(--border)] flex items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold">New Quotation Brief</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Redirects to WhatsApp</span>
             </div>
 
-            <form id="quotationBookingForm" class="space-y-3.5">
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <form id="quotationBookingForm" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <label class="block space-y-1">
-                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">Your Name *</span>
-                  <input id="qClientName" type="text" required placeholder="e.g. Tariq Hasan / Alex Smith" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+                  <span class="text-xs text-[var(--muted-foreground)]">Name *</span>
+                  <input id="qClientName" type="text" required placeholder="Your name" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
                 </label>
                 <label class="block space-y-1">
-                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">Phone / WhatsApp *</span>
-                  <input id="qClientPhone" type="tel" required placeholder="+880 / +1 / +44..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+                  <span class="text-xs text-[var(--muted-foreground)]">WhatsApp / Phone *</span>
+                  <input id="qClientPhone" type="tel" required placeholder="+880 / +1..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
                 </label>
                 <label class="block space-y-1">
-                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">Company / Country</span>
-                  <input id="qClientCompany" type="text" placeholder="Optional (e.g. UK / USA / Brand)" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+                  <span class="text-xs text-[var(--muted-foreground)]">Company / Country</span>
+                  <input id="qClientCompany" type="text" placeholder="Optional" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
                 </label>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <label class="block space-y-1">
-                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">📅 Shooting / Start Date *</span>
-                  <input id="qShootDate" type="date" required class="w-full text-xs bg-[var(--content)] border border-orange-500/35 rounded-xl px-3 py-2" />
+                  <span class="text-xs text-[var(--muted-foreground)]">Date *</span>
+                  <input id="qShootDate" type="date" required class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
                 </label>
                 <label class="block space-y-1">
-                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">⏰ Shooting / Kickoff Time *</span>
-                  <input id="qShootTime" type="time" required value="10:00" class="w-full text-xs bg-[var(--content)] border border-orange-500/35 rounded-xl px-3 py-2" />
+                  <span class="text-xs text-[var(--muted-foreground)]">Time *</span>
+                  <input id="qShootTime" type="time" required value="10:00" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
                 </label>
                 <label class="block space-y-1">
-                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">🎉 Event / Deadline Date</span>
+                  <span class="text-xs text-[var(--muted-foreground)]">Event / Deadline</span>
                   <input id="qEventDate" type="date" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
                 </label>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
                 <label class="sm:col-span-6 block space-y-1">
-                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">📍 Venue / City / Remote Link *</span>
-                  <input id="qVenue" type="text" required placeholder="e.g. Army Golf Club / Gulshan-2 / Remote (London, UK)..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
+                  <span class="text-xs text-[var(--muted-foreground)]">Venue / City *</span>
+                  <input id="qVenue" type="text" required placeholder="Dhaka / Remote..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2" />
                 </label>
                 <div class="sm:col-span-6 space-y-1">
-                  <span class="text-xs font-semibold text-[var(--muted-foreground)] block">🗺️ Location Zone *</span>
+                  <span class="text-xs text-[var(--muted-foreground)] block">Zone *</span>
                   <div class="grid grid-cols-3 gap-1.5">
-                    <label class="flex items-center justify-center gap-1 text-[11px] font-bold px-2 py-2 rounded-xl border border-orange-500/45 bg-orange-500/10 cursor-pointer whitespace-nowrap">
-                      <input type="radio" name="qLocationZone" value="Dhaka" checked class="accent-orange-500 cursor-pointer" />
+                    <label class="flex items-center justify-center gap-1 text-[11px] font-semibold px-2 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] cursor-pointer whitespace-nowrap">
+                      <input type="radio" name="qLocationZone" value="Dhaka" checked class="accent-emerald-600 cursor-pointer" />
                       <span>Dhaka</span>
                     </label>
-                    <label class="flex items-center justify-center gap-1 text-[11px] font-bold px-2 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] cursor-pointer whitespace-nowrap">
-                      <input type="radio" name="qLocationZone" value="Outside Dhaka" class="accent-orange-500 cursor-pointer" />
+                    <label class="flex items-center justify-center gap-1 text-[11px] font-semibold px-2 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] cursor-pointer whitespace-nowrap">
+                      <input type="radio" name="qLocationZone" value="Outside Dhaka" class="accent-emerald-600 cursor-pointer" />
                       <span>Outside</span>
                     </label>
-                    <label class="flex items-center justify-center gap-1 text-[11px] font-bold px-2 py-2 rounded-xl border border-sky-500/45 bg-sky-500/10 text-sky-700 dark:text-sky-300 cursor-pointer whitespace-nowrap">
-                      <input type="radio" name="qLocationZone" value="Remote Worldwide" class="accent-sky-500 cursor-pointer" />
-                      <span>🌍 Global</span>
+                    <label class="flex items-center justify-center gap-1 text-[11px] font-semibold px-2 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] cursor-pointer whitespace-nowrap">
+                      <input type="radio" name="qLocationZone" value="Remote Worldwide" class="accent-emerald-600 cursor-pointer" />
+                      <span>Global</span>
                     </label>
                   </div>
                 </div>
               </div>
 
               <label class="block space-y-1">
-                <span class="text-xs font-semibold text-[var(--muted-foreground)]">Project Brief / Raw Footage Link / Notes</span>
-                <textarea id="qNotes" rows="2" placeholder="Tell us about your concept, editing style, Google Drive link, duration, or cameras needed..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2"></textarea>
+                <span class="text-xs text-[var(--muted-foreground)]">Brief / Notes</span>
+                <textarea id="qNotes" rows="2" placeholder="Project details or footage link..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2"></textarea>
               </label>
 
               <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
                 <div class="text-xs text-[var(--muted-foreground)]">
-                  Manual review by <strong class="text-[var(--foreground)]">Manon Khan</strong> · WhatsApp <strong class="text-emerald-600 dark:text-emerald-400">+08801741955718</strong>
+                  Manon Khan · +08801741955718
                 </div>
-                <button type="submit" class="text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-xl grad-orange text-white hover:opacity-90 cursor-pointer shadow-md">
-                  🚀 Submit Quotation &amp; Generate Invoice
+                <button type="submit" class="text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl grad-green text-white hover:opacity-90 cursor-pointer shadow-sm">
+                  💬 Submit &amp; Open WhatsApp
                 </button>
               </div>
             </form>
 
             <!-- Confirmation Message Box (shown after submitting quotation) -->
-            <div id="quotationSuccessBox" class="hidden bg-emerald-500/10 border-2 border-emerald-500/45 rounded-2xl p-4 space-y-3">
+            <div id="quotationSuccessBox" class="hidden bg-emerald-500/10 border border-emerald-500/40 rounded-2xl p-4 space-y-3">
             </div>
           </section>
         </div>
@@ -1144,22 +918,22 @@
         <!-- RIGHT 5 COLS: PERSISTENT 3D CART ON SCREEN + LIVE INVOICE -->
         <aside class="lg:col-span-5 space-y-4 min-w-0 lg:sticky lg:top-4">
           <div class="cart3d-stage">
-            <div id="cart3dDropzone" class="cart3d-vessel bg-[var(--card)] border-2 border-orange-500/55 rounded-2xl p-4 space-y-3.5">
+            <div id="cart3dDropzone" class="cart3d-vessel bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5">
               <!-- 3D Cart Header + Floating 3D Basket Icon -->
               <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
                 <div class="flex items-center gap-2.5">
-                  <div class="cart3d-icon-float w-11 h-11 rounded-2xl grad-orange text-white flex items-center justify-center shadow-lg">
-                    <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" aria-label="3D Studio Cart">
+                  <div class="cart3d-icon-float w-10 h-10 rounded-xl grad-green text-white flex items-center justify-center shadow">
+                    <svg viewBox="0 0 40 40" class="w-6 h-6" fill="none" aria-label="3D Studio Cart">
                       <path d="M5 8H10L13.5 24H30.5L34 12H12" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                      <path d="M14 16H32.5M15 20H31" stroke="#fed7aa" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M14 16H32.5M15 20H31" stroke="#dcfce7" stroke-width="1.5" stroke-linecap="round"/>
                       <circle cx="15.5" cy="30" r="2.6" fill="white"/>
                       <circle cx="28.5" cy="30" r="2.6" fill="white"/>
                     </svg>
                   </div>
                   <div>
                     <div class="flex items-center gap-1.5">
-                      <span class="text-xs font-extrabold uppercase tracking-wider text-orange-500">3D STUDIO CART</span>
-                      <span id="cart3dCountBadge" class="px-2 py-0.2 rounded-full text-xs font-extrabold grad-orange text-white tabular-nums">0</span>
+                      <span class="text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">3D Cart</span>
+                      <span id="cart3dCountBadge" class="px-2 py-0.2 rounded-full text-xs font-bold grad-green text-white tabular-nums">0</span>
                     </div>
                     <div class="text-xs text-[var(--muted-foreground)]">Drop services &amp; media shows right here</div>
                   </div>
@@ -3187,22 +2961,24 @@
         });
         const overallPct = totalItems > 0 ? Math.round((totalDone / totalItems) * 100) : 0;
 
-        document.getElementById('kpiInProgress').textContent = inProg.length;
-        document.getElementById('kpiOverallPct').textContent = `Overall: ${overallPct}% done`;
-        document.getElementById('kpiUrgent').textContent = urgent.length;
-        document.getElementById('kpiRevisions').textContent = totalOpenRevs;
-        document.getElementById('kpiRevProjects').textContent = `${inRev.length} order${inRev.length === 1 ? '' : 's'} in revision`;
-        document.getElementById('kpiShareReady').textContent = state.orders.length;
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setTxt('kpiInProgress', inProg.length);
+        setTxt('kpiOverallPct', `${overallPct}%`);
+        setTxt('kpiUrgent', urgent.length);
+        setTxt('kpiRevisions', totalOpenRevs);
+        setTxt('kpiRevProjects', `${inRev.length}`);
+        setTxt('kpiShareReady', state.orders.length);
 
-        document.getElementById('pipelineSummaryText').textContent = `${totalDone}/${totalItems} deliverables completed`;
-        document.getElementById('pipelinePctText').textContent = `${overallPct}%`;
-        document.getElementById('pipelineBar').style.width = `${Math.max(overallPct, 6)}%`;
+        const pBar = document.getElementById('pipelineBar');
+        if (pBar) pBar.style.width = `${Math.max(overallPct, 6)}%`;
+        setTxt('pipelineSummaryText', `${totalDone}/${totalItems}`);
+        setTxt('pipelinePctText', `${overallPct}%`);
 
-        document.getElementById('cntInProgress').textContent = inProg.length;
-        document.getElementById('cntRevision').textContent = inRev.length;
-        document.getElementById('cntUrgent').textContent = urgent.length;
-        document.getElementById('cntDelivered').textContent = delivered.length;
-        document.getElementById('cntAll').textContent = state.orders.length;
+        setTxt('cntInProgress', inProg.length);
+        setTxt('cntRevision', inRev.length);
+        setTxt('cntUrgent', urgent.length);
+        setTxt('cntDelivered', delivered.length);
+        setTxt('cntAll', state.orders.length);
 
         updateTimeKPIs();
 
@@ -3233,9 +3009,8 @@
 
         if (filtered.length === 0) {
           container.innerHTML = `
-            <div class="p-8 text-center space-y-1.5">
-              <div class="text-sm font-bold">No orders in "${escapeHtml(state.filter)}"</div>
-              <p class="text-xs text-[var(--muted-foreground)]">Switch tabs above or click "+ New Order" to add a project.</p>
+            <div class="p-8 text-center">
+              <div class="text-sm font-semibold text-[var(--muted-foreground)]">No orders</div>
             </div>
           `;
           return;
@@ -3247,17 +3022,18 @@
           const elapsedSec = getOrderElapsedSeconds(order);
           const openRevs = (order.revisions || []).filter(r => !r.resolved).length;
           const isUrgent = order.priority === 'Urgent' && order.status !== 'Delivered';
+          const isInProgress = order.status === 'In Progress';
 
-          // Clean Green Order Accent + Neutral Calm Text (ONLY Time Counter in Orange)
+          // Fiverr-Clean Green Orders + Calm Gray Text (ONLY Time Counter in Orange)
           const leftAccent = 'border-l-4 border-l-emerald-500';
-          const barClass = 'bar-green';
+          const barClass = isInProgress ? 'bar-green progress-fill-shine' : 'bar-green';
           const avatarGrad = 'grad-green';
 
           const initials = order.client.split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
 
           const paymentPill = order.paymentStatus === 'Full Paid'
-            ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">Full Paid</span>`
-            : `<span class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">Active</span>`;
+            ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">Paid</span>`
+            : '';
 
           const statusSelectColor = order.status === 'Delivered'
             ? 'border-emerald-500/50 text-emerald-700 dark:text-emerald-300'
@@ -3276,13 +3052,31 @@
                   <label class="flex items-start gap-2 cursor-pointer">
                     <input type="checkbox" data-action="toggle-rev" data-id="${escapeHtml(order.id)}" data-ridx="${rIdx}" ${r.resolved ? 'checked' : ''} class="mt-0.5 accent-emerald-600 cursor-pointer" />
                     <span class="${r.resolved ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">
-                      <strong>Rev #${rIdx + 1}:</strong> ${escapeHtml(r.text)}
+                      <strong>#${rIdx + 1}:</strong> ${escapeHtml(r.text)}
                     </span>
                   </label>
                   <span class="text-xs text-[var(--muted-foreground)] shrink-0">${escapeHtml(r.date || '')}</span>
                 </div>
               `).join('')
-            : `<p class="text-xs text-[var(--muted-foreground)]">No client revisions logged yet.</p>`;
+            : `<p class="text-xs text-[var(--muted-foreground)]">No revisions</p>`;
+
+          const miniWipAnimHtml = isInProgress ? `
+            <div class="flex items-center gap-1.5">
+              <svg viewBox="0 0 42 28" class="w-8 h-5 shrink-0" aria-label="Work in progress animation">
+                <rect x="14" y="3" width="24" height="17" rx="2.5" fill="#1e293b" stroke="#1dbf73" stroke-width="1.5" />
+                <g class="anim-glow">
+                  <rect x="17" y="7" width="10" height="2.8" rx="1" fill="#1dbf73" />
+                  <rect x="17" y="11.5" width="16" height="2.8" rx="1" fill="#64748b" />
+                  <line class="anim-playhead" x1="17" y1="6" x2="17" y2="16" stroke="#ffffff" stroke-width="1.2" />
+                </g>
+                <path d="M2,25 C2,17 13,17 13,25 Z" fill="#1dbf73" />
+                <circle class="anim-head" cx="7.5" cy="12" r="4" fill="#cbd5e1" />
+                <circle class="anim-hand-l" cx="12" cy="22" r="1.5" fill="#cbd5e1" />
+                <rect x="11" y="23.5" width="10" height="2" rx="1" fill="#64748b" />
+              </svg>
+              <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Working</span>
+            </div>
+          ` : `<span class="text-[11px] text-[var(--muted-foreground)]">${escapeHtml(order.status)}</span>`;
 
           return `
             <div class="${leftAccent} p-3.5 sm:p-4 hover:bg-[var(--content)]/45 transition-colors">
@@ -3290,7 +3084,7 @@
 
                 <!-- Col 1: Green Order # + Clean Neutral Client & Title -->
                 <div class="flex items-start gap-2.5 min-w-0">
-                  <div class="w-9 h-9 rounded-xl ${avatarGrad} text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
+                  <div class="w-9 h-9 rounded-xl ${avatarGrad} text-white font-bold text-xs flex items-center justify-center shrink-0">
                     ${escapeHtml(initials)}
                   </div>
                   <div class="min-w-0">
@@ -3298,24 +3092,24 @@
                       <span class="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">#${escapeHtml(order.orderNo)}</span>
                       <span class="text-xs font-bold text-[var(--foreground)]">${escapeHtml(order.client)}</span>
                       ${paymentPill}
-                      ${isUrgent ? `<span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">URGENT</span>` : ''}
-                      ${order.expressDelivery ? `<span class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">⚡ 1-Day (+15%)</span>` : ''}
+                      ${isUrgent ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">URGENT</span>` : ''}
+                      ${order.expressDelivery ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">1-Day</span>` : ''}
                     </div>
-                    <div class="text-sm font-bold text-[var(--foreground)] leading-snug mt-0.5">${escapeHtml(order.title)}</div>
-                    <button type="button" data-action="toggle-expand" data-id="${escapeHtml(order.id)}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium hover:underline cursor-pointer mt-1">
-                      ${order.expanded ? '▾ Hide Tasks & Revisions' : `▸ Tasks (${p.done}/${p.total}) & Revisions (${openRevs})`}
+                    <div class="text-sm font-semibold text-[var(--foreground)] leading-snug mt-0.5">${escapeHtml(order.title)}</div>
+                    <button type="button" data-action="toggle-expand" data-id="${escapeHtml(order.id)}" class="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer mt-0.5">
+                      ${order.expanded ? '▾ Hide' : `▸ Tasks ${p.done}/${p.total}`}
                     </button>
                   </div>
                 </div>
 
-                <!-- Col 2: Clean Green Progress Bar -->
+                <!-- Col 2: Green Animated Progress Bar + WIP Animation (ONLY on In Progress Orders) -->
                 <div class="space-y-1.5 min-w-0">
                   <div class="flex items-center justify-between text-xs">
-                    <span class="text-[var(--muted-foreground)]">${p.done}/${p.total} tasks</span>
+                    ${miniWipAnimHtml}
                     <span class="font-bold tabular-nums text-[var(--foreground)]">${p.pct}%</span>
                   </div>
                   <div class="w-full h-2.5 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
-                    <div class="h-full rounded-full ${barClass} progress-fill-shine transition-all duration-500" style="width: ${Math.max(p.pct, 8)}%;"></div>
+                    <div class="h-full rounded-full ${barClass} transition-all duration-500" style="width: ${Math.max(p.pct, 10)}%;"></div>
                   </div>
                 </div>
 
@@ -4203,30 +3997,35 @@
         return (state.shareBaseUrl || DEFAULT_HOST_URL).trim();
       }
 
+      let isStandaloneClientServicesMode = false;
+
       function openCrmMessageInbox() {
-        switchStudioPage('crm', false);
-        setTimeout(() => {
-          const el = document.getElementById('crmQuotationsSection');
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 80);
+        switchStudioPage('messages', false);
       }
 
       function switchStudioPage(pageName, standaloneClientServices) {
         activeStudioPage = pageName;
+        isStandaloneClientServicesMode = !!(standaloneClientServices && pageName === 'services');
         const crmEl = document.getElementById('crmDashboardPage');
+        const msgEl = document.getElementById('messagesPage');
+        const adsEl = document.getElementById('billboardAdsPage');
         const musicEl = document.getElementById('gramophonePage');
         const srvEl = document.getElementById('servicesStorePage');
         const topHeader = document.querySelector('#studioCrmRoot > header');
         const navBar = document.getElementById('studioPageNav');
+        const unreadBanner = document.getElementById('crmUnreadBriefBanner');
         const standaloneBar = document.getElementById('servicesStandaloneBar');
 
         if (crmEl) crmEl.classList.toggle('hidden', pageName !== 'crm');
+        if (msgEl) msgEl.classList.toggle('hidden', pageName !== 'messages');
+        if (adsEl) adsEl.classList.toggle('hidden', pageName !== 'ads');
         if (musicEl) musicEl.classList.toggle('hidden', pageName !== 'music');
         if (srvEl) srvEl.classList.toggle('hidden', pageName !== 'services');
 
-        if (standaloneClientServices && pageName === 'services') {
+        if (isStandaloneClientServicesMode) {
           if (topHeader) topHeader.classList.add('hidden');
           if (navBar) navBar.classList.add('hidden');
+          if (unreadBanner) unreadBanner.classList.add('hidden');
           if (standaloneBar) standaloneBar.classList.remove('hidden');
           document.title = 'SPINE Creative Studio — Order & Booking';
           const sLogo = document.getElementById('servicesLogoImg');
@@ -4238,8 +4037,8 @@
           if (standaloneBar) standaloneBar.classList.add('hidden');
         }
 
-        const activeBtnClass = 'page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl grad-orange text-white cursor-pointer flex items-center gap-1.5 shadow-sm';
-        const idleBtnClass = 'page-nav-btn text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500/50 cursor-pointer flex items-center gap-1.5';
+        const activeBtnClass = 'page-nav-btn relative text-xs font-bold px-3.5 py-2 rounded-xl grad-green text-white cursor-pointer flex items-center gap-1.5 shadow-sm transition-colors';
+        const idleBtnClass = 'page-nav-btn relative text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer flex items-center gap-1.5 transition-colors';
 
         document.querySelectorAll('.page-nav-btn').forEach(btn => {
           const p = btn.dataset.page;
@@ -4248,6 +4047,12 @@
         if (pageName === 'services' && typeof renderOrderPageBillboard === 'function') {
           renderOrderPageBillboard();
         }
+        if (pageName === 'ads' && typeof renderCrmBillboardManager === 'function') {
+          renderCrmBillboardManager();
+        }
+        if (pageName === 'messages' && typeof renderCrmQuotations === 'function') {
+          renderCrmQuotations();
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -4255,8 +4060,6 @@
         btn.addEventListener('click', () => switchStudioPage(btn.dataset.page, false));
       });
 
-      const navInboxBtnEl = document.getElementById('navInboxBtn');
-      if (navInboxBtnEl) navInboxBtnEl.addEventListener('click', openCrmMessageInbox);
       const jumpInboxBannerBtnEl = document.getElementById('jumpToInboxBannerBtn');
       if (jumpInboxBannerBtnEl) jumpInboxBannerBtnEl.addEventListener('click', openCrmMessageInbox);
 
@@ -4935,17 +4738,16 @@
             <div draggable="true" data-drag-service="${escapeHtml(s.id)}"
                  class="meta3d-card relative rounded-xl border bg-gradient-to-br ${s.grad} p-3 flex flex-col justify-between gap-2">
               <div class="flex items-start justify-between gap-1.5">
-                <span class="text-xl leading-none">${s.icon}</span>
-                <button type="button" data-add-cart="${escapeHtml(s.id)}" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer shrink-0 shadow-sm" title="Drop into 3D Cart">
-                  + Cart
+                <span class="text-lg leading-none">${s.icon}</span>
+                <button type="button" data-add-cart="${escapeHtml(s.id)}" class="text-[11px] font-bold px-2 py-0.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer shrink-0">
+                  + Add
                 </button>
               </div>
               <div class="min-w-0">
-                <div class="text-xs font-extrabold leading-tight">${escapeHtml(s.name)}</div>
-                <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${escapeHtml(s.tag)}</div>
+                <div class="text-xs font-bold leading-tight text-[var(--foreground)]">${escapeHtml(s.name)}</div>
               </div>
-              <div class="flex items-center justify-between text-[11px] pt-1.5 border-t border-[var(--border)]/60">
-                <span class="font-mono font-extrabold text-orange-600 dark:text-orange-400 tabular-nums">${formatMoney(s.price)}</span>
+              <div class="flex items-center justify-between text-[11px] pt-1 border-t border-[var(--border)]/60">
+                <span class="font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatMoney(s.price)}</span>
                 <span class="text-[var(--muted-foreground)]">/${escapeHtml(s.unit)}</span>
               </div>
             </div>
@@ -4957,17 +4759,16 @@
             <div draggable="true" data-drag-service="${escapeHtml(c.id)}"
                  class="meta3d-card relative rounded-xl border bg-gradient-to-br ${c.grad} p-3 flex flex-col justify-between gap-2">
               <div class="flex items-start justify-between gap-1.5">
-                <span class="text-xl leading-none">${c.icon}</span>
-                <button type="button" data-add-cart="${escapeHtml(c.id)}" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg grad-purple text-white hover:opacity-90 cursor-pointer shrink-0 shadow-sm" title="Hire & Drop into 3D Cart">
+                <span class="text-lg leading-none">${c.icon}</span>
+                <button type="button" data-add-cart="${escapeHtml(c.id)}" class="text-[11px] font-bold px-2 py-0.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer shrink-0">
                   + Hire
                 </button>
               </div>
               <div class="min-w-0">
-                <div class="text-xs font-extrabold leading-tight">${escapeHtml(c.name)}</div>
-                <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${escapeHtml(c.tag)}</div>
+                <div class="text-xs font-bold leading-tight text-[var(--foreground)]">${escapeHtml(c.name)}</div>
               </div>
-              <div class="flex items-center justify-between text-[11px] pt-1.5 border-t border-[var(--border)]/60">
-                <span class="font-mono font-extrabold text-purple-600 dark:text-purple-400 tabular-nums">${formatMoney(c.price)}</span>
+              <div class="flex items-center justify-between text-[11px] pt-1 border-t border-[var(--border)]/60">
+                <span class="font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatMoney(c.price)}</span>
                 <span class="text-[var(--muted-foreground)]">/${escapeHtml(c.unit)}</span>
               </div>
             </div>
@@ -4979,21 +4780,18 @@
             <div draggable="true" data-drag-service="${escapeHtml(ed.id)}"
                  class="meta3d-card relative rounded-xl border bg-gradient-to-br ${ed.grad} p-3 flex flex-col justify-between gap-2">
               <div class="flex items-start justify-between gap-1.5">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-xl leading-none">${ed.icon}</span>
-                  <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30">WORLDWIDE</span>
-                </div>
-                <button type="button" data-add-cart="${escapeHtml(ed.id)}" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg grad-blue text-white hover:opacity-90 cursor-pointer shrink-0 shadow-sm" title="Drop International Editing into 3D Cart">
+                <span class="text-lg leading-none">${ed.icon}</span>
+                <button type="button" data-add-cart="${escapeHtml(ed.id)}" class="text-[11px] font-bold px-2 py-0.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer shrink-0">
                   + Book
                 </button>
               </div>
               <div class="min-w-0">
-                <div class="text-xs font-extrabold leading-tight">${escapeHtml(ed.name)}</div>
+                <div class="text-xs font-bold leading-tight text-[var(--foreground)]">${escapeHtml(ed.name)}</div>
                 <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${escapeHtml(ed.tag)}</div>
               </div>
-              <div class="flex items-center justify-between text-[11px] pt-1.5 border-t border-[var(--border)]/60">
-                <span class="font-mono font-extrabold text-sky-600 dark:text-sky-400 tabular-nums text-sm">$${ed.price} USD</span>
-                <span class="text-[var(--muted-foreground)] font-semibold">/ hour</span>
+              <div class="flex items-center justify-between text-[11px] pt-1 border-t border-[var(--border)]/60">
+                <span class="font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums text-sm">$${ed.price} USD</span>
+                <span class="text-[var(--muted-foreground)]">/ hr</span>
               </div>
             </div>
           `).join('');
@@ -5002,19 +4800,18 @@
         if (showGrid) {
           showGrid.innerHTML = STUDIO_MEDIA_SHOWCASE.map(item => `
             <div draggable="true" data-drag-service="${escapeHtml(item.id)}"
-                 class="meta3d-card rounded-2xl overflow-hidden border border-indigo-500/35 bg-[var(--content)] flex flex-col justify-between">
+                 class="meta3d-card rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--content)] flex flex-col justify-between">
               <div class="bg-gradient-to-r ${item.accent} text-white p-3.5 space-y-1">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white/15 border border-white/25">${item.icon} Media Show</span>
-                  <span class="text-xs font-mono font-extrabold text-orange-200 tabular-nums">${formatMoney(item.price)}</span>
+                  <span class="text-xs font-medium text-white/80">${item.icon} Package</span>
+                  <span class="text-xs font-mono font-bold text-emerald-300 tabular-nums">${formatMoney(item.price)}</span>
                 </div>
-                <div class="text-sm font-extrabold leading-snug pt-0.5">${escapeHtml(item.name)}</div>
-                <div class="text-[11px] text-white/80">${escapeHtml(item.category)}</div>
+                <div class="text-sm font-bold leading-snug">${escapeHtml(item.name)}</div>
               </div>
               <div class="p-3 flex items-center justify-between gap-2">
                 <p class="text-[11px] text-[var(--muted-foreground)] leading-snug flex-1">${escapeHtml(item.desc)}</p>
-                <button type="button" data-add-cart="${escapeHtml(item.id)}" class="text-xs font-bold px-2.5 py-1.5 rounded-lg grad-indigo text-white hover:opacity-90 cursor-pointer shrink-0 whitespace-nowrap">
-                  Drop +
+                <button type="button" data-add-cart="${escapeHtml(item.id)}" class="text-xs font-bold px-2.5 py-1.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer shrink-0 whitespace-nowrap">
+                  + Cart
                 </button>
               </div>
             </div>
@@ -5506,30 +5303,27 @@
           playFiverrPopSound();
 
           // Push automatically to Cloud Sync if configured
-          const pushedCloud = await pushBriefToCloud(quoteObj);
+          await pushBriefToCloud(quoteObj);
 
-          // Embed 1-click CRM Receive Link inside WhatsApp message so remote clients' briefs drop right into CRM
+          // Build WhatsApp URL with full quotation + 1-click CRM Receive Link
           const crmReceiveUrl = buildCrmReceiveBriefUrl(quoteObj);
-          const waText = buildCartSummaryText(quoteObj) + `\n\nStudio CRM Direct Inbox Link:\n${crmReceiveUrl}`;
+          const waText = buildCartSummaryText(quoteObj) + `\n\nCRM Link:\n${crmReceiveUrl}`;
           const waHref = `https://wa.me/${CREATIVE_HEAD_WA}?text=${encodeURIComponent(waText)}`;
           const successBox = document.getElementById('quotationSuccessBox');
           if (successBox) {
             successBox.classList.remove('hidden');
             successBox.innerHTML = `
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full grad-green text-white">✅ BRIEF SENT TO SPINE STUDIO</span>
-                <span class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300">Invoice #${escapeHtml(quoteObj.quoteId)}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full grad-green text-white">✓ Opening WhatsApp...</span>
+                <span class="text-xs font-mono text-[var(--muted-foreground)]">#${escapeHtml(quoteObj.quoteId)}</span>
               </div>
-              <div class="text-sm font-extrabold">Thank you, ${escapeHtml(quoteObj.clientName)}! Your project brief has been received${pushedCloud ? ' & synced live to Studio CRM' : ''}.</div>
-              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                <strong>Manon Khan (Creative Head)</strong> will review your brief (<strong>${escapeHtml(quoteObj.shootDate)} at ${escapeHtml(quoteObj.shootTime)}</strong> · ${escapeHtml(quoteObj.venue)}, <strong>${escapeHtml(quoteObj.locationZone)}</strong>) and confirm manually soon. Estimated Total: <strong class="text-orange-500">${escapeHtml(quoteObj.grandTotalLabel)}</strong>.
-              </p>
+              <div class="text-sm font-bold">${escapeHtml(quoteObj.clientName)} · ${escapeHtml(quoteObj.grandTotalLabel)}</div>
               <div class="flex flex-wrap items-center gap-2 pt-1">
-                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-4 py-2 rounded-xl grad-green text-white hover:opacity-90 shadow-sm">
-                  💬 Send Instant Confirmation on WhatsApp (+08801741955718)
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-4 py-2 rounded-xl grad-green text-white hover:opacity-90">
+                  💬 Open WhatsApp Now
                 </a>
-                <button type="button" id="printSubmittedQuoteBtn" class="text-xs font-bold px-3.5 py-2 rounded-xl border border-orange-500/45 bg-orange-500/10 text-orange-600 dark:text-orange-400 cursor-pointer">
-                  🖨️ Print Invoice #${escapeHtml(quoteObj.quoteId)}
+                <button type="button" id="printSubmittedQuoteBtn" class="text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">
+                  🖨️ Invoice
                 </button>
               </div>
             `;
@@ -5543,7 +5337,16 @@
           cart3dItems = [];
           quoteForm.reset();
           render3DCartAndInvoice();
-          showToast(`🟢 New client brief #${quoteObj.quoteId} delivered to Studio CRM Message Inbox!`);
+          showToast(`Brief #${quoteObj.quoteId} sent — opening WhatsApp...`);
+
+          // Automatically redirect to WhatsApp in New Order page!
+          setTimeout(() => {
+            if (isStandaloneClientServicesMode) {
+              window.location.href = waHref;
+            } else {
+              window.open(waHref, '_blank', 'noopener,noreferrer');
+            }
+          }, 350);
         });
       }
 
@@ -5565,15 +5368,13 @@
         const pendingCount = quotationEntries.filter(q => q.status !== 'Confirmed').length;
 
         if (badgeEl) {
-          badgeEl.textContent = unreadCount > 0
-            ? `${unreadCount} unread · ${quotationEntries.length} total`
-            : `${pendingCount} pending · ${quotationEntries.length} total`;
+          badgeEl.textContent = unreadCount > 0 ? `${unreadCount} unread` : `${pendingCount} pending`;
           badgeEl.className = unreadCount > 0
-            ? 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40'
-            : 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]';
+            ? 'text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40'
+            : 'text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]';
         }
 
-        // Toggle Pulsing Green Dot across CRM Nav, Inbox Header, Alert Bar & Tab Title
+        // Toggle Pulsing Green Dot across CRM Nav, Messages Header, Alert Bar & Tab Title
         if (navDot) navDot.classList.toggle('hidden', unreadCount === 0);
         if (secDot) secDot.classList.toggle('hidden', unreadCount === 0);
         if (markAllBtn) markAllBtn.classList.toggle('hidden', unreadCount === 0);
@@ -5587,35 +5388,38 @@
           }
         }
         if (navInboxBtn) {
-          navInboxBtn.className = unreadCount > 0
-            ? 'relative text-xs font-bold px-3.5 py-2 rounded-xl border border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 cursor-pointer flex items-center gap-2 transition-colors shadow-sm'
-            : 'relative text-xs font-bold px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer flex items-center gap-2 transition-colors';
+          if (activeStudioPage === 'messages') {
+            navInboxBtn.className = 'page-nav-btn relative text-xs font-bold px-3.5 py-2 rounded-xl grad-green text-white cursor-pointer flex items-center gap-1.5 shadow-sm transition-colors';
+          } else if (unreadCount > 0) {
+            navInboxBtn.className = 'page-nav-btn relative text-xs font-bold px-3.5 py-2 rounded-xl border border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 cursor-pointer flex items-center gap-1.5 transition-colors';
+          } else {
+            navInboxBtn.className = 'page-nav-btn relative text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer flex items-center gap-1.5 transition-colors';
+          }
         }
         if (unreadBanner) {
-          if (unreadCount > 0) {
+          if (unreadCount > 0 && !isStandaloneClientServicesMode && activeStudioPage !== 'messages') {
             unreadBanner.classList.remove('hidden');
             const latest = unreadItems[0];
             if (unreadBannerText) {
               unreadBannerText.textContent = unreadCount === 1
-                ? `New client brief from ${latest.clientName} (${latest.grandTotalLabel || formatMoney(latest.grandTotal || 0)}) — waiting in Message Inbox`
-                : `${unreadCount} new client briefs waiting in your Message Inbox (latest: ${latest.clientName})`;
+                ? `New brief: ${latest.clientName} (${latest.grandTotalLabel || formatMoney(latest.grandTotal || 0)})`
+                : `${unreadCount} new client briefs`;
             }
           } else {
             unreadBanner.classList.add('hidden');
           }
         }
-        if (!activeClientPortalOrder && activeStudioPage !== 'services') {
+        if (!activeClientPortalOrder && !isStandaloneClientServicesMode) {
           document.title = unreadCount > 0
-            ? `(${unreadCount}) New Brief · SPINE Studio CRM`
-            : 'SPINE Creative Studio — Order Management CRM';
+            ? `(${unreadCount}) Messages · SPINE CRM`
+            : 'SPINE Studio — CRM';
         }
 
         if (!listEl) return;
         if (quotationEntries.length === 0) {
           listEl.innerHTML = `
-            <div class="bg-[var(--content)] border border-dashed border-[var(--border)] rounded-xl p-5 text-center space-y-1.5">
-              <div class="text-xs font-bold">No client briefs in your Message Inbox yet</div>
-              <p class="text-xs text-[var(--muted-foreground)] max-w-xl mx-auto">Click <strong>"🔗 Copy Client Link"</strong> above and send it to clients. Whenever a client drops their services, crew, or international editing brief and submits, a <strong>pulsing green dot</strong> will light up right here!</p>
+            <div class="bg-[var(--content)] border border-dashed border-[var(--border)] rounded-xl p-5 text-center">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">No client briefs yet</div>
             </div>
           `;
           return;
