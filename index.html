@@ -149,19 +149,34 @@
     .anim-glow { animation: screenGlow 2s ease-in-out infinite; }
     .anim-cursor { animation: cursorMove 3s ease-in-out infinite; }
 
-    /* Distinct section gradients */
-    .grad-orange { background: linear-gradient(135deg, #ea580c 0%, #f97316 55%, #fb923c 100%); }
-    .grad-purple { background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%); }
-    .grad-blue   { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); }
+    /* Simplified Studio Palette: SPINE Orange + Clean Slate + Emerald Green (Inbox/Live) */
+    .grad-orange { background: linear-gradient(135deg, #ea580c 0%, #f97316 100%); }
     .grad-green  { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
-    .grad-rose   { background: linear-gradient(135deg, #e11d48 0%, #f97316 100%); }
-    .grad-teal   { background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%); }
-    .grad-indigo { background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); }
+    .grad-rose   { background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%); }
+    .grad-purple { background: linear-gradient(135deg, #334155 0%, #475569 100%); }
+    .grad-blue   { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); }
+    .grad-teal   { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); }
+    .grad-indigo { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); }
 
-    .bar-orange { background: linear-gradient(90deg, #ea580c 0%, #f97316 55%, #fb923c 100%); }
-    .bar-purple { background: linear-gradient(90deg, #7c3aed 0%, #a855f7 100%); }
+    .bar-orange { background: linear-gradient(90deg, #ea580c 0%, #f97316 60%, #fb923c 100%); }
+    .bar-purple { background: linear-gradient(90deg, #475569 0%, #64748b 100%); }
     .bar-green  { background: linear-gradient(90deg, #059669 0%, #10b981 100%); }
-    .bar-rose   { background: linear-gradient(90deg, #e11d48 0%, #f97316 100%); }
+    .bar-rose   { background: linear-gradient(90deg, #dc2626 0%, #f97316 100%); }
+
+    /* Live Green Dot Glow for CRM Message Inbox */
+    @keyframes greenDotPing {
+      0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
+      70%  { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .inbox-green-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background-color: #10b981;
+      animation: greenDotPing 1.5s infinite;
+    }
 
     /* Video Marker Pin Overlay */
     @keyframes pinPop {
@@ -356,39 +371,54 @@
       </div>
     </header>
 
-    <!-- STUDIO PAGE NAVIGATION BAR (CRM · CALM GRAMOPHONE · NEW ORDER & SERVICES) -->
+    <!-- STUDIO PAGE NAVIGATION BAR (CRM · MESSAGE INBOX · CALM GRAMOPHONE · CLIENT ORDER PREVIEW) -->
     <nav id="studioPageNav" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
       <div class="flex items-center gap-1.5 flex-wrap">
         <button id="navPageCrm" data-page="crm" type="button" class="page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl grad-orange text-white cursor-pointer flex items-center gap-1.5 shadow-sm">
-          <span>📋 Studio CRM</span>
-          <span id="navQuotesBadge" class="hidden px-1.5 py-0.2 rounded-full bg-white text-orange-600 text-[10px] font-extrabold">0</span>
+          <span>📋 My Studio CRM</span>
         </button>
-        <button id="navPageMusic" data-page="music" type="button" class="page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 cursor-pointer flex items-center gap-1.5">
-          <span>🎵 Bangla Calm Gramophone</span>
+        <button id="navInboxBtn" type="button" class="relative text-xs font-bold px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer flex items-center gap-2 transition-colors">
+          <span id="navInboxGreenDot" class="hidden inbox-green-dot shrink-0" title="New client brief received"></span>
+          <span>💬 Message Inbox</span>
+          <span id="navQuotesBadge" class="hidden px-1.5 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold leading-none">0</span>
         </button>
-        <button id="navPageServices" data-page="services" type="button" class="page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 cursor-pointer flex items-center gap-1.5">
-          <span>🎬 New Order &amp; Services</span>
+        <button id="navPageMusic" data-page="music" type="button" class="page-nav-btn text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500/50 cursor-pointer flex items-center gap-1.5">
+          <span>🎵 Calm Gramophone</span>
+        </button>
+        <button id="navPageServices" data-page="services" type="button" class="page-nav-btn text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500/50 cursor-pointer flex items-center gap-1.5">
+          <span>🎬 Preview Client Order Page</span>
         </button>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
         <!-- Mini Now-Playing Pill (visible whenever Calm Gramophone music is playing) -->
-        <button id="miniMusicPill" type="button" class="hidden text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/45 text-amber-700 dark:text-amber-300 cursor-pointer items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-amber-500 pulse-dot"></span>
+        <button id="miniMusicPill" type="button" class="hidden text-xs font-bold px-3 py-1.5 rounded-xl bg-orange-500/10 border border-orange-500/35 text-orange-600 dark:text-orange-400 cursor-pointer items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-orange-500 pulse-dot"></span>
           <span id="miniMusicLabel">Playing Calm Vinyl</span>
           <span class="underline ml-1">Pause</span>
         </button>
-        <button id="copyServicesLinkBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl border border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 cursor-pointer whitespace-nowrap">
-          🔗 Copy New Client Services Link
+        <button id="copyServicesLinkBtn" type="button" class="text-xs font-bold px-3.5 py-2 rounded-xl border border-orange-500/45 bg-orange-500/10 text-orange-600 dark:text-orange-400 hover:bg-orange-500/20 cursor-pointer whitespace-nowrap" title="Share this link with clients — opens only the New Order Page connected to your CRM">
+          🔗 Copy Client Order Link
         </button>
       </div>
     </nav>
 
-    <!-- ==================== PAGE 1: STUDIO CRM DASHBOARD ==================== -->
+    <!-- ==================== PAGE 1: STUDIO CRM DASHBOARD (STUDIO OWNER ONLY) ==================== -->
     <div id="crmDashboardPage" class="space-y-4">
 
-    <!-- 2. WORK IN PROGRESS TOP SHOWCASE: 2 ANIMATED PC EDITORS + SHINING PROGRESS BAR (ORANGE ZONE) -->
-    <section class="bg-[var(--card)] border-2 border-orange-500/40 rounded-2xl p-4 space-y-3.5 shadow-sm">
+    <!-- LIVE GREEN-DOT NEW CLIENT BRIEF NOTIFICATION BAR (AUTO-APPEARS WHEN NEW BRIEF ARRIVES) -->
+    <div id="crmUnreadBriefBanner" class="hidden bg-emerald-500/10 border border-emerald-500/45 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inbox-green-dot shrink-0"></span>
+        <span id="crmUnreadBriefText" class="text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-300 truncate">New client brief arrived in your Message Inbox!</span>
+      </div>
+      <button id="jumpToInboxBannerBtn" type="button" class="text-xs font-extrabold px-3 py-1.5 rounded-xl grad-green text-white hover:opacity-90 cursor-pointer whitespace-nowrap shadow-sm">
+        💬 Open Message Inbox
+      </button>
+    </div>
+
+    <!-- 2. WORK IN PROGRESS TOP SHOWCASE: 2 ANIMATED PC EDITORS + SHINING PROGRESS BAR -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5 shadow-sm">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
         <!-- Left: Pipeline Progress with Animated Shine -->
         <div class="lg:col-span-6 space-y-2.5 min-w-0">
@@ -528,92 +558,92 @@
             </svg>
             <div class="min-w-0 space-y-0.5">
               <div class="flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-purple-500 pulse-dot"></span>
-                <span class="text-xs font-bold text-purple-500 truncate">Album Designer</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></span>
+                <span class="text-xs font-bold text-[var(--foreground)] truncate">Album Designer</span>
               </div>
-              <div class="text-xs font-semibold truncate">Designing on PC</div>
+              <div class="text-xs font-medium text-[var(--muted-foreground)] truncate">Designing on PC</div>
               <div class="text-xs text-[var(--muted-foreground)] truncate">Rendering Layout</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Fiverr-style Color-Coded Filter Tabs + Search + Add Order -->
+      <!-- Clean Filter Tabs + Search + Add Order -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--card-border)]">
         <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5">
-          <button data-filter="In Progress" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">🟠 In Progress (<span id="cntInProgress">4</span>)</button>
-          <button data-filter="In Revision" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">🟣 Client Revision (<span id="cntRevision">0</span>)</button>
-          <button data-filter="Urgent" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">🔴 Urgent (<span id="cntUrgent">1</span>)</button>
-          <button data-filter="Delivered" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">🟢 Delivered (<span id="cntDelivered">0</span>)</button>
+          <button data-filter="In Progress" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">In Progress (<span id="cntInProgress">4</span>)</button>
+          <button data-filter="In Revision" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">Client Revision (<span id="cntRevision">0</span>)</button>
+          <button data-filter="Urgent" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">Urgent (<span id="cntUrgent">1</span>)</button>
+          <button data-filter="Delivered" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">Delivered (<span id="cntDelivered">0</span>)</button>
           <button data-filter="all" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer">All Orders (<span id="cntAll">4</span>)</button>
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
           <input id="searchInput" type="search" placeholder="Search client, order #, revision..." class="text-xs bg-[var(--content)] text-[var(--foreground)] placeholder-[var(--placeholder)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 w-44 sm:w-56" />
-          <button id="openStudioUpdateBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-indigo text-white hover:opacity-90 cursor-pointer shadow-sm">
+          <button id="openStudioUpdateBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer">
             📤 Send Work Update
           </button>
-          <button id="openAddModal" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer">
+          <button id="openAddModal" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer shadow-sm">
             + New Order
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 3. MULTI-COLOR CRM KPI STRIP (NO PENDING DUES — REPLACED WITH CLIENT SHARE PORTAL) -->
+    <!-- 3. CLEAN MINIMAL CRM KPI STRIP (GREEN ORDERS · ORANGE TIME COUNTER · NEUTRAL TEXT) -->
     <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">
-      <!-- Orange: In Progress -->
-      <div class="bg-[var(--card)] border-t-4 border-t-orange-500 border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
+      <!-- Active Orders (Green Accent) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
         <div class="flex items-center justify-between text-xs">
-          <span class="font-semibold text-orange-600 dark:text-orange-400">In Progress</span>
-          <span class="w-2 h-2 rounded-full bg-orange-500 pulse-dot"></span>
+          <span class="font-semibold text-emerald-600 dark:text-emerald-400">Active Orders</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
         </div>
-        <div id="kpiInProgress" class="text-2xl font-bold tabular-nums">4</div>
+        <div id="kpiInProgress" class="text-2xl font-bold tabular-nums text-[var(--foreground)]">4</div>
         <div id="kpiOverallPct" class="text-xs text-[var(--muted-foreground)]">Overall: 0% done</div>
       </div>
 
-      <!-- Rose: Urgent -->
-      <div class="bg-[var(--card)] border-t-4 border-t-rose-500 border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
+      <!-- Urgent -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
         <div class="flex items-center justify-between text-xs">
-          <span class="font-semibold text-rose-600 dark:text-rose-400">Urgent Fast-Track</span>
-          <span class="text-xs font-bold text-rose-500">FAST</span>
+          <span class="font-semibold text-[var(--muted-foreground)]">Urgent Priority</span>
+          <span class="text-xs font-semibold text-[var(--muted-foreground)]">FAST</span>
         </div>
-        <div id="kpiUrgent" class="text-2xl font-bold tabular-nums text-rose-500">1</div>
+        <div id="kpiUrgent" class="text-2xl font-bold tabular-nums text-[var(--foreground)]">1</div>
         <div class="text-xs text-[var(--muted-foreground)] truncate">Souvik Vai (Long-time)</div>
       </div>
 
-      <!-- Purple: Client Revisions -->
-      <div class="bg-[var(--card)] border-t-4 border-t-purple-500 border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
+      <!-- Client Revisions -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
         <div class="flex items-center justify-between text-xs">
-          <span class="font-semibold text-purple-600 dark:text-purple-400">Client Revisions</span>
-          <span class="text-xs font-bold text-purple-500">REV</span>
+          <span class="font-semibold text-[var(--muted-foreground)]">Client Revisions</span>
+          <span class="text-xs font-semibold text-[var(--muted-foreground)]">REV</span>
         </div>
-        <div id="kpiRevisions" class="text-2xl font-bold tabular-nums text-purple-500">1</div>
+        <div id="kpiRevisions" class="text-2xl font-bold tabular-nums text-[var(--foreground)]">1</div>
         <div id="kpiRevProjects" class="text-xs text-[var(--muted-foreground)]">0 in revision</div>
       </div>
 
-      <!-- Sky Blue: Client Portal Links -->
-      <div class="bg-[var(--card)] border-t-4 border-t-sky-500 border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
+      <!-- Client End Links -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
         <div class="flex items-center justify-between text-xs">
-          <span class="font-semibold text-sky-600 dark:text-sky-400">Client End Links</span>
-          <span class="text-xs font-bold text-sky-500">LIVE</span>
+          <span class="font-semibold text-[var(--muted-foreground)]">Client End Links</span>
+          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">LIVE</span>
         </div>
-        <div id="kpiShareReady" class="text-2xl font-bold tabular-nums text-sky-500">4</div>
+        <div id="kpiShareReady" class="text-2xl font-bold tabular-nums text-[var(--foreground)]">4</div>
         <div class="text-xs text-[var(--muted-foreground)] truncate">Click "Share Client" below</div>
       </div>
 
-      <!-- Emerald: Active Studio Timers -->
-      <div class="col-span-2 lg:col-span-1 bg-[var(--card)] border-t-4 border-t-emerald-500 border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
+      <!-- Total Time Counter (ONLY Time Counter in Orange) -->
+      <div class="col-span-2 lg:col-span-1 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1 shadow-sm min-w-0">
         <div class="flex items-center justify-between text-xs">
-          <span class="font-semibold text-emerald-600 dark:text-emerald-400">Total Timer</span>
-          <span id="activeTimersBadge" class="text-xs font-semibold text-emerald-500">0 running</span>
+          <span class="font-semibold text-[var(--muted-foreground)]">Total Timer</span>
+          <span id="activeTimersBadge" class="text-xs font-semibold text-[var(--muted-foreground)]">0 running</span>
         </div>
-        <div id="kpiTotalTime" class="text-xl font-mono font-bold tabular-nums text-emerald-500">00:00:00</div>
-        <div id="kpiTotalSec" class="text-xs font-mono text-[var(--muted-foreground)] tabular-nums">0 sec logged</div>
+        <div id="kpiTotalTime" class="text-xl font-mono font-bold tabular-nums text-orange-500">00:00:00</div>
+        <div id="kpiTotalSec" class="text-xs font-mono text-orange-500/90 tabular-nums">0 sec logged</div>
       </div>
     </section>
 
-    <!-- 4. FIVERR-STYLE ORDER MANAGEMENT LIST VIEW (FULL WIDTH — NO ADD-ON ON HOME PAGE) -->
+    <!-- 4. FIVERR-STYLE ORDER MANAGEMENT LIST VIEW -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm">
       <div class="hidden lg:grid lg:grid-cols-[minmax(200px,2.4fr)_minmax(115px,1.3fr)_minmax(200px,2.2fr)_minmax(145px,1.5fr)_minmax(215px,2.1fr)] gap-3 px-4 py-2.5 bg-[var(--content)] border-b border-[var(--border)] text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
         <div>Order &amp; Client</div>
@@ -627,19 +657,81 @@
       </div>
     </section>
 
-    <!-- 5. STUDIO SENT WORK UPDATES & CLIENT VIDEO MARKERS PANEL (INDIGO THEME) -->
-    <section class="bg-[var(--card)] border-2 border-indigo-500/40 rounded-2xl p-4 space-y-3 shadow-sm">
+    <!-- 4B. NEW CLIENT MESSAGE INBOX (CONNECTED TO CLIENT ORDER PAGE — PULSING GREEN DOT ON NEW BRIEF) -->
+    <section id="crmQuotationsSection" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 pb-2.5 border-b border-[var(--border)]">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="inboxSectionGreenDot" class="hidden inbox-green-dot shrink-0" title="Unread client briefs waiting"></span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-green text-white">💬 CLIENT MESSAGE INBOX</span>
+          <h2 class="text-sm font-bold">Incoming Client Briefs &amp; New Orders</h2>
+          <span id="crmQuotesCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">0 unread</span>
+          <span id="crmSyncStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">● Connected to Order Page</span>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="inboxCopyClientOrderLinkBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer whitespace-nowrap shadow-sm">
+            🔗 Copy Client Link
+          </button>
+          <button id="openServicesFromInboxBtn" type="button" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500 cursor-pointer">
+            👁 Preview
+          </button>
+          <button id="markAllBriefsReadBtn" type="button" class="hidden text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 cursor-pointer">
+            ✓ Mark All Read
+          </button>
+          <button id="toggleImportBriefBtn" type="button" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500 cursor-pointer" title="Paste a client's WhatsApp Brief Link or Code if sent from another phone">
+            📥 Import Brief
+          </button>
+          <button id="toggleCloudSyncBtn" type="button" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500 cursor-pointer" title="Optional free live cloud database URL for automatic phone-to-laptop sync">
+            ☁️ Cloud Sync
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Quick Import Box (for remote clients sending brief link/code via WhatsApp) -->
+      <div id="importBriefDrawer" class="hidden bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+        <div class="text-xs font-bold">📥 Receive Brief From Another Phone / Device</div>
+        <p class="text-[11px] text-[var(--muted-foreground)]">When a client submits on their phone, clicking the <strong>CRM Receive Link</strong> in their WhatsApp message imports it automatically — or paste that link / brief code below:</p>
+        <div class="flex flex-wrap gap-2">
+          <input id="importBriefInput" type="text" placeholder="Paste client's ?import_brief=... link or brief code here..." class="flex-1 min-w-[200px] text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-1.5" />
+          <button id="importBriefSubmitBtn" type="button" class="text-xs font-bold px-3.5 py-1.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer">
+            Import to Inbox
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Live Cloud Auto-Sync Drawer (Free Firebase Realtime Database URL) -->
+      <div id="cloudSyncDrawer" class="hidden bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold">☁️ Live Cross-Device Auto-Sync (Optional · Free Firebase RTDB)</div>
+          <span id="cloudSyncStateLabel" class="text-[11px] font-semibold text-[var(--muted-foreground)]">Local + WhatsApp Link Mode</span>
+        </div>
+        <p class="text-[11px] text-[var(--muted-foreground)]">Paste a free Firebase Realtime Database URL (e.g. <code>https://your-studio-default-rtdb.firebaseio.com</code>) to automatically push remote client briefs from their phone straight into this CRM inbox with a pulsing green dot — no clicking needed. Your <strong>Copy Client Link</strong> button will include it automatically.</p>
+        <div class="flex flex-wrap gap-2">
+          <input id="cloudSyncUrlInput" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="flex-1 min-w-[220px] text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-1.5 font-mono" />
+          <button id="saveCloudSyncBtn" type="button" class="text-xs font-bold px-3.5 py-1.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer">
+            Save &amp; Connect
+          </button>
+          <button id="clearCloudSyncBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] cursor-pointer">
+            Disconnect
+          </button>
+        </div>
+      </div>
+
+      <div id="crmQuotationsList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- 5. STUDIO SENT WORK UPDATES & CLIENT VIDEO MARKERS PANEL -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-indigo text-white">🎬 PROJECT UPDATES &amp; VIDEO MARKERS</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-indigo text-white">🎬 PROJECT UPDATES &amp; MARKERS</span>
           <h2 class="text-sm font-bold">Sent Work Videos &amp; Client Timestamp Markers</h2>
-          <span id="studioMarkersCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/35">0 markers</span>
+          <span id="studioMarkersCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">0 markers</span>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <select id="studioUpdatesFilterOrder" class="text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-2.5 py-1">
             <option value="all">All Orders</option>
           </select>
-          <button id="openStudioUpdateBtn2" type="button" class="text-xs font-bold px-3 py-1 rounded-lg grad-indigo text-white hover:opacity-90 cursor-pointer">
+          <button id="openStudioUpdateBtn2" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer">
             📤 Send Update to Order
           </button>
         </div>
@@ -649,19 +741,19 @@
       </div>
     </section>
 
-    <!-- 6. STUDIO CLIENT MEDIA INBOX (RECEIVED IMAGES, AUDIO & VIDEOS — SKY BLUE THEME) -->
-    <section class="bg-[var(--card)] border-2 border-sky-500/40 rounded-2xl p-4 space-y-3 shadow-sm">
+    <!-- 6. STUDIO CLIENT MEDIA INBOX (RECEIVED IMAGES, AUDIO & VIDEOS) -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-blue text-white">📥 CLIENT MEDIA INBOX</span>
-          <h2 class="text-sm font-bold">Received Images, Audio &amp; Videos from Clients</h2>
-          <span id="studioMediaCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/35">0 files</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-blue text-white">📥 CLIENT ORDER MEDIA</span>
+          <h2 class="text-sm font-bold">Received Images, Audio &amp; Videos from Active Clients</h2>
+          <span id="studioMediaCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">0 files</span>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <select id="studioMediaFilterOrder" class="text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-2.5 py-1">
             <option value="all">All Projects</option>
           </select>
-          <button id="refreshMediaInboxBtn" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400 hover:bg-sky-500/20 cursor-pointer">
+          <button id="refreshMediaInboxBtn" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500 cursor-pointer">
             ↻ Refresh
           </button>
         </div>
@@ -671,48 +763,33 @@
       </div>
     </section>
 
-    <!-- 7. CLIENT REVISIONS TRACKER PANEL (PURPLE THEME) -->
-    <section class="bg-[var(--card)] border-2 border-purple-500/35 rounded-2xl p-4 space-y-3 shadow-sm">
+    <!-- 7. CLIENT REVISIONS TRACKER PANEL -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-purple text-white">CLIENT REVISIONS</span>
           <h2 class="text-sm font-bold">Revision Queue &amp; Client Feedback</h2>
         </div>
-        <span class="text-xs text-purple-500 font-semibold">Click "+ Rev" on any order to log a revision request</span>
+        <span class="text-xs text-[var(--muted-foreground)] font-medium">Click "+ Rev" on any order to log a revision request</span>
       </div>
       <div id="revisionsFeed" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
       </div>
     </section>
 
-    <!-- 7B. NEW CLIENT QUOTATIONS & BOOKING REQUESTS INBOX (AMBER/ORANGE THEME) -->
-    <section id="crmQuotationsSection" class="bg-[var(--card)] border-2 border-amber-500/40 rounded-2xl p-4 space-y-3 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-orange text-white">📩 NEW CLIENT QUOTATIONS</span>
-          <h2 class="text-sm font-bold">Incoming Video &amp; Service Booking Requests</h2>
-          <span id="crmQuotesCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35">0 pending</span>
-        </div>
-        <button id="openServicesFromInboxBtn" type="button" class="text-xs font-bold px-3 py-1 rounded-lg border border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 cursor-pointer">
-          🎬 Open New Order &amp; Services Page
-        </button>
-      </div>
-      <div id="crmQuotationsList" class="space-y-3"></div>
-    </section>
-
     <!-- 7C. ORDER PAGE BILLBOARD ADS MANAGER (CRM → ORDER PAGE TOP VIDEO/BANNER ADS · SAVED PERMANENTLY) -->
-    <section id="crmBillboardSection" class="bg-[var(--card)] border-2 border-rose-500/40 rounded-2xl p-4 space-y-3.5 shadow-sm">
+    <section id="crmBillboardSection" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-rose text-white">📺 ORDER PAGE BILLBOARD ADS</span>
-          <h2 class="text-sm font-bold">Upload Work Showcase Video / Banner Ads (Always Running on Order Page Top)</h2>
-          <span id="crmBillboardCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/35">0 live ads</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-orange text-white">📺 ORDER PAGE BILLBOARD ADS</span>
+          <h2 class="text-sm font-bold">Upload Work Showcase Video / Banner Ads (Always Running on Client Order Page)</h2>
+          <span id="crmBillboardCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">0 live ads</span>
         </div>
-        <button id="previewBillboardOrderBtn" type="button" class="text-xs font-bold px-3 py-1 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer shadow-sm">
+        <button id="previewBillboardOrderBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-orange-500/45 bg-orange-500/10 text-orange-600 dark:text-orange-400 hover:bg-orange-500/20 cursor-pointer">
           👁 Preview Live Billboard
         </button>
       </div>
 
-      <form id="crmBillboardForm" class="bg-[var(--content)] border border-rose-500/30 rounded-xl p-3.5 space-y-3">
+      <form id="crmBillboardForm" class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
           <input id="bbAdTitle" type="text" required placeholder="Ad Headline (e.g. 4K Real Estate & Wedding Showreel 2026)" class="sm:col-span-5 text-xs bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2" />
           <input id="bbAdTagline" type="text" placeholder="Short subtitle / offer (e.g. Book Your Shoot Today — Dhaka & Outside Dhaka)" class="sm:col-span-4 text-xs bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2" />
@@ -726,14 +803,14 @@
 
         <input id="bbAdFileInput" type="file" accept="video/*,image/*" class="hidden" />
         <div id="bbAdDropzone" class="dropzone-box rounded-xl bg-[var(--card)] px-3 py-3.5 text-center space-y-1 cursor-pointer">
-          <div class="text-xs font-bold text-rose-500">🎬 Drag &amp; Drop Video Ad (MP4/MOV) or Banner Image Here (or Click to Browse)</div>
-          <div id="bbAdFileLabel" class="text-[11px] text-[var(--muted-foreground)]">Saved permanently to your Order Page Top Billboard — plays automatically for every client!</div>
+          <div class="text-xs font-bold text-orange-600 dark:text-orange-400">🎬 Drag &amp; Drop Video Ad (MP4/MOV) or Banner Image Here (or Click to Browse)</div>
+          <div id="bbAdFileLabel" class="text-[11px] text-[var(--muted-foreground)]">Saved permanently to your Client Order Page Top Billboard — plays on Mobile &amp; Web!</div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <input id="bbAdUrlInput" type="url" placeholder="Or paste direct MP4 video / image banner URL (optional)..." class="flex-1 min-w-[200px] text-xs bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2" />
-          <button type="submit" class="text-xs font-extrabold px-4 py-2 rounded-xl grad-rose text-white hover:opacity-90 cursor-pointer shadow-sm whitespace-nowrap">
-            📺 Save &amp; Publish to Order Page Billboard
+          <input id="bbAdUrlInput" type="url" placeholder="Or paste direct MP4 / YouTube / Vimeo / Banner Image URL (optional)..." class="flex-1 min-w-[200px] text-xs bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2" />
+          <button type="submit" class="text-xs font-extrabold px-4 py-2 rounded-xl grad-orange text-white hover:opacity-90 cursor-pointer shadow-sm whitespace-nowrap">
+            📺 Save &amp; Publish Ad
           </button>
         </div>
       </form>
@@ -741,18 +818,18 @@
       <div id="crmBillboardList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
 
-    <!-- 8. NOTION CRM SYNC & EXPORT PANEL (TEAL THEME) -->
-    <section class="bg-[var(--card)] border-2 border-teal-500/35 rounded-2xl p-4 space-y-3 shadow-sm">
+    <!-- 8. NOTION CRM SYNC & EXPORT PANEL -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-teal text-white">NOTION CRM SYNC</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold grad-teal text-white">NOTION SYNC</span>
           <h2 class="text-sm font-bold">Export Orders, Timers, Revisions &amp; Progress Bars to Notion</h2>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
-          <button id="copyNotionBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-teal text-white hover:opacity-90 cursor-pointer">
+          <button id="copyNotionBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer">
             Copy Notion Dashboard
           </button>
-          <button id="exportCsvBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-teal-500/45 bg-teal-500/10 text-teal-600 dark:text-teal-400 hover:bg-teal-500/20 cursor-pointer">
+          <button id="exportCsvBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500 cursor-pointer">
             Download Notion CSV
           </button>
           <button id="copyFormulaBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
@@ -765,7 +842,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span id="toastMsg" class="font-semibold text-teal-600 dark:text-teal-400">Ready — click "📤 Send Work Update" to send progress videos to a client's Project Window!</span>
+        <span id="toastMsg" class="font-semibold text-orange-600 dark:text-orange-400">Ready — share "🔗 Copy Client Order Link" with new clients to receive briefs live in your Message Inbox!</span>
         <button id="resetDemoBtn" type="button" class="underline text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Reset Default Orders</button>
       </div>
 
@@ -861,53 +938,28 @@
     </div><!-- /#gramophonePage -->
 
     <!-- ==================== PAGE 3: NEW CLIENT ORDER, BILLBOARD ADS, SERVICES & CREATIVE CREW ==================== -->
-    <div id="servicesStorePage" class="hidden space-y-5">
+    <div id="servicesStorePage" class="hidden w-full min-w-0 space-y-4 sm:space-y-5">
       <!-- Standalone Client Mode Top Banner (shown when ?page=services is opened directly) -->
-      <div id="servicesStandaloneBar" class="hidden bg-[var(--card)] border-2 border-orange-500/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-        <div class="flex items-center gap-3">
-          <div class="bg-white rounded-xl px-3 py-1.5 border border-orange-500/25 shadow-sm">
-            <img id="servicesLogoImg" alt="SPINE Creative Studio Logo" class="h-8 sm:h-9 w-auto object-contain" />
+      <div id="servicesStandaloneBar" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="bg-white rounded-xl px-2.5 py-1.5 border border-[var(--border)] shadow-sm shrink-0">
+            <img id="servicesLogoImg" alt="SPINE Creative Studio Logo" class="h-7 sm:h-9 w-auto object-contain" />
           </div>
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-orange-500">SPINE Creative Studio · Official Production Booking</span>
-            <h1 class="text-base sm:text-lg font-extrabold leading-tight">Order a New Video, Shoot, Camera Rental or Hire Crew</h1>
+          <div class="min-w-0">
+            <span class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-orange-500 truncate">SPINE Creative Studio · Official Client Order Page</span>
+            <h1 class="text-sm sm:text-lg font-extrabold leading-tight">Order a New Video, Shoot, Camera Rental or Hire Crew</h1>
           </div>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
-          <a href="https://wa.me/8801741955718?text=Hello%20Manon%20Khan%2C%20I%20would%20like%20to%20discuss%20a%20creative%20project%20with%20SPINE%20Creative%20Studio." target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3.5 py-2 rounded-xl grad-green text-white hover:opacity-90 shadow-sm">
-            💬 WhatsApp Manon Khan (+08801741955718)
+          <a href="https://wa.me/8801741955718?text=Hello%20Manon%20Khan%2C%20I%20would%20like%20to%20discuss%20a%20creative%20project%20with%20SPINE%20Creative%20Studio." target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3 py-2 rounded-xl grad-green text-white hover:opacity-90 shadow-sm">
+            💬 WhatsApp (+08801741955718)
           </a>
         </div>
       </div>
 
-      <!-- TOP LIVE MEDIA BILLBOARD ADS SCREEN (SAVED VIDEO & BANNER ADS PUBLISHED FROM CRM) -->
-      <section id="orderPageBillboardScreen" class="relative overflow-hidden rounded-2xl border-2 border-orange-500/60 bg-stone-950 text-white shadow-xl">
+      <!-- TOP LIVE MEDIA BILLBOARD ADS SCREEN (SAVED VIDEO & BANNER ADS PUBLISHED FROM CRM — MOBILE + WEB) -->
+      <section id="orderPageBillboardScreen" class="block w-full min-w-0 relative overflow-hidden rounded-2xl border border-orange-500/50 bg-stone-950 text-white shadow-lg">
         <!-- Populated dynamically from saved CRM Billboard Ads (with sleek default showcase reel) -->
-      </section>
-
-      <!-- Studio Contact & Order Guide Ribbon -->
-      <section class="bg-[var(--card)] border border-orange-500/35 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-        <div class="space-y-0.5 min-w-0 flex-1">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold grad-orange text-white">SPINE CREATIVE STUDIO</span>
-            <span class="text-xs font-semibold text-orange-500">Drag Services or Creative Crew into the 3D Cart → Instant Invoice</span>
-          </div>
-          <p class="text-xs text-[var(--muted-foreground)]">
-            Drop your desired production services and crew into the 3D Cart on the right, pick your shooting date, time, venue (Dhaka / Outside Dhaka), and submit for manual review.
-          </p>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap shrink-0">
-          <div class="text-right hidden sm:block leading-tight">
-            <div class="text-xs font-extrabold">Manon Khan — Creative Head</div>
-            <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400">WhatsApp: +08801741955718</div>
-          </div>
-          <a href="https://wa.me/8801741955718?text=Hello%20Manon%20Khan%2C%20I%20am%20interested%20in%20SPINE%20Creative%20Studio%20services." target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3.5 py-2 rounded-xl grad-green text-white hover:opacity-90 shadow-sm whitespace-nowrap">
-            💬 WhatsApp
-          </a>
-          <button id="servicesCopyLinkBtn2" type="button" class="text-xs font-bold px-3 py-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 cursor-pointer whitespace-nowrap">
-            🔗 Share Order Page
-          </button>
-        </div>
       </section>
 
       <!-- Main 12-Col Storefront + Persistent 3D Cart & Invoice -->
@@ -917,7 +969,7 @@
         <div class="lg:col-span-7 space-y-5 min-w-0">
 
           <!-- 1. All Creative Services -->
-          <section class="bg-[var(--card)] border-2 border-orange-500/35 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-orange-500">Step 1 · Drag &amp; Drop Services</span>
@@ -932,13 +984,13 @@
           </section>
 
           <!-- 2. HIRE CREATIVE WORKING CREW (12 SPECIALIZED ROLES — DRAG TO CART OR CLICK + HIRE) -->
-          <section class="bg-[var(--card)] border-2 border-purple-500/35 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-purple-500">👥 Hire Creative Working Crew</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-orange-500">👥 Hire Creative Working Crew</span>
                 <h3 class="text-base font-extrabold">Book Dedicated Production Crew (Drag to 3D Cart or + Hire)</h3>
               </div>
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30">12 Specialist Roles</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">12 Specialist Roles</span>
             </div>
 
             <div id="hireCrewGrid" class="meta3d-stage grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -947,12 +999,12 @@
           </section>
 
           <!-- 2B. INTERNATIONAL REMOTE EDITING SERVICE ($5 – $20 / HOUR · WORLDWIDE) -->
-          <section class="bg-[var(--card)] border-2 border-sky-500/45 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
             <div class="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
               <div class="space-y-0.5">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold grad-blue text-white">🌍 INTERNATIONAL EDITING SERVICE</span>
-                  <span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/35">$5 – $20 / Hour</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/30">$5 – $20 / Hour</span>
                 </div>
                 <h3 class="text-base font-extrabold mt-1">Remote Video Editing — From Anywhere in the World</h3>
                 <p class="text-xs text-[var(--muted-foreground)]">
@@ -967,22 +1019,22 @@
             </div>
 
             <!-- Custom Hourly Rate ($5-$20/hr) & Hours Quick Builder -->
-            <div class="bg-[var(--content)] border border-sky-500/35 rounded-xl p-3.5 space-y-2.5">
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span class="font-extrabold text-sky-600 dark:text-sky-400">⚡ Custom International Hourly Editing Calculator</span>
+                <span class="font-extrabold">⚡ Custom International Hourly Editing Calculator</span>
                 <span id="intlCustomTotalPill" class="font-mono font-extrabold text-sm text-orange-500 tabular-nums">$100 (10 hrs × $10/hr)</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
                 <label class="sm:col-span-5 block space-y-1">
-                  <span class="text-[11px] font-semibold flex justify-between"><span>Hourly Tier ($5 – $20)</span><span id="intlRateLabel" class="font-mono font-bold text-sky-600 dark:text-sky-400">$10 / hr</span></span>
-                  <input id="intlRateRange" type="range" min="5" max="20" step="1" value="10" class="w-full accent-sky-500 cursor-pointer" />
+                  <span class="text-[11px] font-semibold flex justify-between"><span>Hourly Tier ($5 – $20)</span><span id="intlRateLabel" class="font-mono font-bold text-orange-500">$10 / hr</span></span>
+                  <input id="intlRateRange" type="range" min="5" max="20" step="1" value="10" class="w-full accent-orange-500 cursor-pointer" />
                 </label>
                 <label class="sm:col-span-3 block space-y-1">
                   <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">Est. Hours</span>
                   <input id="intlHoursInput" type="number" min="1" max="200" value="10" class="w-full text-xs font-bold tabular-nums bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
                 </label>
                 <div class="sm:col-span-4 pt-3.5 sm:pt-4">
-                  <button id="intlAddCustomBtn" type="button" class="w-full text-xs font-extrabold px-3 py-2 rounded-xl grad-blue text-white hover:opacity-90 cursor-pointer shadow-sm whitespace-nowrap">
+                  <button id="intlAddCustomBtn" type="button" class="w-full text-xs font-extrabold px-3 py-2 rounded-xl grad-orange text-white hover:opacity-90 cursor-pointer shadow-sm whitespace-nowrap">
                     + Drop to 3D Cart
                   </button>
                 </div>
@@ -991,10 +1043,10 @@
           </section>
 
           <!-- 3. SPINE Creative Studio Work Showcase (Draggable Production Reels / Packages) -->
-          <section class="bg-[var(--card)] border-2 border-indigo-500/35 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">SPINE Work Showcase</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-orange-500">SPINE Work Showcase</span>
                 <h3 class="text-base font-extrabold">Drag Directly From Our Studio Showcase to Cart</h3>
               </div>
               <span class="text-xs text-[var(--muted-foreground)]">Pick a production package &amp; drop in 3D Cart</span>
@@ -1006,11 +1058,11 @@
           </section>
 
           <!-- 4. Clean & Clear Shooting / Event / Remote Editing Details & Quotation Submission Form -->
-          <section class="bg-[var(--card)] border-2 border-emerald-500/35 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
             <div class="pb-2 border-b border-[var(--border)]">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Step 2 · Schedule &amp; Booking Details</span>
-              <h3 class="text-base font-extrabold">Complete Project Details &amp; Submit Quotation</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Enter your shooting/delivery date, time, venue (or Remote Worldwide for international editing), and submit. Manon Khan will confirm after manual review soon.</p>
+              <span class="text-xs font-bold uppercase tracking-wider text-orange-500">Step 2 · Schedule &amp; Project Brief</span>
+              <h3 class="text-base font-extrabold">Complete Project Brief &amp; Send Directly to Studio CRM</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Enter your shooting/delivery date, time, venue (or Remote Worldwide for international editing), and submit. Your brief goes straight into Manon Khan's Studio CRM Message Inbox.</p>
             </div>
 
             <form id="quotationBookingForm" class="space-y-3.5">
@@ -1589,7 +1641,47 @@
       const UPDATES_STORE_NAME = 'studio_updates_v1';
       const MARKERS_STORE_NAME = 'video_markers_v1';
       const BILLBOARD_STORE_NAME = 'billboard_ads_v1';
+      const BILLBOARD_LS_KEY = 'spine_crm_billboard_ls_v1';
       let billboardAdsEntries = [];
+
+      function readBillboardBackupLS() {
+        try {
+          const raw = localStorage.getItem(BILLBOARD_LS_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) { return []; }
+      }
+
+      function writeBillboardBackupLS(list) {
+        try {
+          const compact = (list || []).map(a => ({
+            id: a.id,
+            title: a.title,
+            tagline: a.tagline || '',
+            badge: a.badge || 'NOW SHOWING',
+            kind: a.kind || 'video',
+            name: a.name || '',
+            externalUrl: a.externalUrl || '',
+            dataUrl: a.dataUrl || '',
+            active: a.active !== false,
+            createdAt: a.createdAt || Date.now()
+          }));
+          localStorage.setItem(BILLBOARD_LS_KEY, JSON.stringify(compact));
+        } catch (e) { /* quota fallback: keep IndexedDB primary */ }
+      }
+
+      function blobToSmallDataUrl(blob, maxBytes) {
+        return new Promise((resolve) => {
+          if (!blob || blob.size > (maxBytes || 1200000)) return resolve('');
+          try {
+            const reader = new FileReader();
+            reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+            reader.onerror = () => resolve('');
+            reader.readAsDataURL(blob);
+          } catch (e) { resolve(''); }
+        });
+      }
 
       let mediaChannel = null;
       try {
@@ -1623,11 +1715,14 @@
       }
 
       async function saveBillboardAdToDB(ad) {
+        const fallbackDataUrl = ad.dataUrl || (ad.blob && ad.kind === 'image' ? await blobToSmallDataUrl(ad.blob, 1200000) : '');
         const hydrated = {
           ...ad,
-          url: ad.url || (ad.blob ? URL.createObjectURL(ad.blob) : (ad.externalUrl || ''))
+          dataUrl: fallbackDataUrl,
+          url: ad.url || (ad.blob ? URL.createObjectURL(ad.blob) : (ad.externalUrl || fallbackDataUrl || ''))
         };
         billboardAdsEntries = [hydrated, ...billboardAdsEntries.filter(a => a.id !== hydrated.id)];
+        writeBillboardBackupLS(billboardAdsEntries);
         try {
           const db = await openMediaDB();
           const tx = db.transaction(BILLBOARD_STORE_NAME, 'readwrite');
@@ -1639,6 +1734,7 @@
             kind: ad.kind || 'video',
             name: ad.name || '',
             externalUrl: ad.externalUrl || '',
+            dataUrl: fallbackDataUrl,
             blob: ad.blob || null,
             active: ad.active !== false,
             createdAt: ad.createdAt || Date.now()
@@ -1651,6 +1747,7 @@
 
       async function deleteBillboardAdFromDB(adId) {
         billboardAdsEntries = billboardAdsEntries.filter(a => a.id !== adId);
+        writeBillboardBackupLS(billboardAdsEntries);
         try {
           const db = await openMediaDB();
           const tx = db.transaction(BILLBOARD_STORE_NAME, 'readwrite');
@@ -1836,18 +1933,35 @@
             };
           });
 
-          bbRecs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           const prevBB = new Map(billboardAdsEntries.map(a => [a.id, a]));
-          billboardAdsEntries = bbRecs.map(rec => {
+          const mergedBBMap = new Map();
+          readBillboardBackupLS().forEach(rec => {
+            if (!rec || !rec.id) return;
             const prev = prevBB.get(rec.id);
-            return {
-              ...rec,
-              url: (prev && prev.url) || (rec.blob ? URL.createObjectURL(rec.blob) : (rec.externalUrl || ''))
-            };
+            const resolvedUrl = (prev && prev.url) || rec.externalUrl || rec.dataUrl || '';
+            if (resolvedUrl) mergedBBMap.set(rec.id, { ...rec, url: resolvedUrl });
           });
+          bbRecs.forEach(rec => {
+            if (!rec || !rec.id) return;
+            const prev = prevBB.get(rec.id);
+            mergedBBMap.set(rec.id, {
+              ...rec,
+              url: (prev && prev.url) || (rec.blob ? URL.createObjectURL(rec.blob) : (rec.externalUrl || rec.dataUrl || ''))
+            });
+          });
+          billboardAdsEntries = Array.from(mergedBBMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
           idbMarkers = markerRecs || [];
-        } catch (e) { /* fallback to localStorage / in-memory */ }
+        } catch (e) {
+          // Fallback to localStorage backup when IndexedDB is unavailable (e.g. restricted mobile WebView)
+          const lsBB = readBillboardBackupLS().map(rec => ({
+            ...rec,
+            url: rec.externalUrl || rec.dataUrl || ''
+          })).filter(rec => rec.url);
+          if (lsBB.length > 0 && billboardAdsEntries.length === 0) {
+            billboardAdsEntries = lsBB.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          }
+        }
 
         // Merge IndexedDB markers with localStorage backup so markers never disappear
         const mergedMap = new Map();
@@ -2339,7 +2453,12 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             if (Array.isArray(parsed.orders)) {
-              state.orders = parsed.orders.map(o => ({ ...o, timerRunning: false }));
+              state.orders = parsed.orders.map(o => ({
+                ...o,
+                loggedSeconds: Math.max(0, Math.floor(Number(o.loggedSeconds) || 0)),
+                timerRunning: !!o.timerRunning && !!o.timerStartedAt,
+                timerStartedAt: o.timerRunning && o.timerStartedAt ? Number(o.timerStartedAt) : null
+              }));
             }
             if (typeof parsed.use24h === 'boolean') state.use24h = parsed.use24h;
             if (!urlTheme && typeof parsed.darkMode === 'boolean') state.darkMode = parsed.darkMode;
@@ -2380,6 +2499,15 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      function getOrderElapsedSeconds(order) {
+        const base = Math.max(0, Math.floor(Number(order && order.loggedSeconds) || 0));
+        if (order && order.timerRunning && order.timerStartedAt) {
+          const delta = Math.max(0, Math.floor((Date.now() - Number(order.timerStartedAt)) / 1000));
+          return base + delta;
+        }
+        return base;
       }
 
       function formatDuration(sec) {
@@ -2983,7 +3111,7 @@
         }
       }
 
-      // 1-second master tick
+      // 1-second master tick (100% silent — uses wall-clock timestamps for exact second counting, zero localStorage spam)
       function tickEverySecond() {
         const now = new Date();
         const h = now.getHours();
@@ -2996,48 +3124,54 @@
           return;
         }
 
-        if (state.use24h) {
-          document.getElementById('digitalHM').textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-          document.getElementById('digitalPeriod').textContent = '24H';
-        } else {
-          const period = h >= 12 ? 'PM' : 'AM';
-          const h12 = h % 12 || 12;
-          document.getElementById('digitalHM').textContent = `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-          document.getElementById('digitalPeriod').textContent = period;
-        }
-        document.getElementById('digitalSecBadge').textContent = `${String(s).padStart(2, '0')}s`;
-        document.getElementById('digitalDate').textContent = now.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-
-        document.getElementById('secondHand').setAttribute('transform', `rotate(${s * 6})`);
-        document.getElementById('minuteHand').setAttribute('transform', `rotate(${m * 6 + s * 0.1})`);
-        document.getElementById('hourHand').setAttribute('transform', `rotate(${(h % 12) * 30 + m * 0.5})`);
-
-        let anyRunning = false;
-        state.orders.forEach(order => {
-          if (order.timerRunning) {
-            order.loggedSeconds = (order.loggedSeconds || 0) + 1;
-            anyRunning = true;
-            const timerEl = document.getElementById(`timer-val-${order.id}`);
-            const secEl = document.getElementById(`timer-sec-${order.id}`);
-            if (timerEl) timerEl.textContent = formatDuration(order.loggedSeconds);
-            if (secEl) secEl.textContent = `${order.loggedSeconds}s`;
+        const hmEl = document.getElementById('digitalHM');
+        const perEl = document.getElementById('digitalPeriod');
+        const secBadgeEl = document.getElementById('digitalSecBadge');
+        const dateEl = document.getElementById('digitalDate');
+        if (hmEl && perEl) {
+          if (state.use24h) {
+            hmEl.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+            perEl.textContent = '24H';
+          } else {
+            const period = h >= 12 ? 'PM' : 'AM';
+            const h12 = h % 12 || 12;
+            hmEl.textContent = `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+            perEl.textContent = period;
           }
+        }
+        if (secBadgeEl) secBadgeEl.textContent = `${String(s).padStart(2, '0')}s`;
+        if (dateEl) dateEl.textContent = now.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+
+        const sHand = document.getElementById('secondHand');
+        const mHand = document.getElementById('minuteHand');
+        const hHand = document.getElementById('hourHand');
+        if (sHand) sHand.setAttribute('transform', `rotate(${s * 6})`);
+        if (mHand) mHand.setAttribute('transform', `rotate(${m * 6 + s * 0.1})`);
+        if (hHand) hHand.setAttribute('transform', `rotate(${(h % 12) * 30 + m * 0.5})`);
+
+        state.orders.forEach(order => {
+          const secs = getOrderElapsedSeconds(order);
+          const timerEl = document.getElementById(`timer-val-${order.id}`);
+          const secEl = document.getElementById(`timer-sec-${order.id}`);
+          if (timerEl) timerEl.textContent = formatDuration(secs);
+          if (secEl) secEl.textContent = `${secs}s`;
+
           const cdEl = document.getElementById(`cd-val-${order.id}`);
           if (cdEl) cdEl.textContent = getDeliveryCountdown(order.dueDate).text;
         });
 
-        if (anyRunning) {
-          updateTimeKPIs();
-          saveState();
-        }
+        updateTimeKPIs();
       }
 
       function updateTimeKPIs() {
-        const totalSec = state.orders.reduce((sum, o) => sum + (o.loggedSeconds || 0), 0);
+        const totalSec = state.orders.reduce((sum, o) => sum + getOrderElapsedSeconds(o), 0);
         const runningCount = state.orders.filter(o => o.timerRunning).length;
-        document.getElementById('kpiTotalTime').textContent = formatDuration(totalSec);
-        document.getElementById('kpiTotalSec').textContent = `${totalSec.toLocaleString()} sec logged`;
-        document.getElementById('activeTimersBadge').textContent = runningCount > 0 ? `${runningCount} running` : '0 running';
+        const tEl = document.getElementById('kpiTotalTime');
+        const sEl = document.getElementById('kpiTotalSec');
+        const bEl = document.getElementById('activeTimersBadge');
+        if (tEl) tEl.textContent = formatDuration(totalSec);
+        if (sEl) sEl.textContent = `${totalSec.toLocaleString()} sec logged`;
+        if (bEl) bEl.textContent = runningCount > 0 ? `${runningCount} running` : '0 running';
       }
 
       function renderKPIsAndTabs() {
@@ -3072,19 +3206,12 @@
 
         updateTimeKPIs();
 
-        const tabActiveStyle = {
-          'In Progress': 'grad-orange text-white border-orange-500',
-          'In Revision': 'grad-purple text-white border-purple-500',
-          'Urgent': 'grad-rose text-white border-rose-500',
-          'Delivered': 'grad-green text-white border-emerald-500',
-          'all': 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]'
-        };
         document.querySelectorAll('.tab-btn').forEach(btn => {
           const f = btn.dataset.filter;
           if (f === state.filter) {
-            btn.className = `tab-btn text-xs font-bold px-3 py-1.5 rounded-lg border cursor-pointer ${tabActiveStyle[f]}`;
+            btn.className = 'tab-btn text-xs font-bold px-3 py-1.5 rounded-lg border cursor-pointer grad-green text-white border-emerald-600 shadow-sm';
           } else {
-            btn.className = 'tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500/60 cursor-pointer';
+            btn.className = 'tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer';
           }
         });
       }
@@ -3117,44 +3244,39 @@
         container.innerHTML = filtered.map(order => {
           const p = getProgress(order);
           const cd = getDeliveryCountdown(order.dueDate);
+          const elapsedSec = getOrderElapsedSeconds(order);
           const openRevs = (order.revisions || []).filter(r => !r.resolved).length;
           const isUrgent = order.priority === 'Urgent' && order.status !== 'Delivered';
 
-          let leftAccent = 'border-l-4 border-l-orange-500';
-          let barClass = 'bar-orange';
-          if (order.status === 'Delivered') { leftAccent = 'border-l-4 border-l-emerald-500'; barClass = 'bar-green'; }
-          else if (order.status === 'In Revision') { leftAccent = 'border-l-4 border-l-purple-500'; barClass = 'bar-purple'; }
-          else if (isUrgent) { leftAccent = 'border-l-4 border-l-rose-500'; barClass = 'bar-rose'; }
+          // Clean Green Order Accent + Neutral Calm Text (ONLY Time Counter in Orange)
+          const leftAccent = 'border-l-4 border-l-emerald-500';
+          const barClass = 'bar-green';
+          const avatarGrad = 'grad-green';
 
           const initials = order.client.split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
-          const avatarGrad = order.status === 'Delivered' ? 'grad-green'
-            : order.status === 'In Revision' ? 'grad-purple'
-            : isUrgent ? 'grad-rose' : 'grad-orange';
 
           const paymentPill = order.paymentStatus === 'Full Paid'
-            ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/35">Full Paid</span>`
+            ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">Full Paid</span>`
             : `<span class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">Active</span>`;
 
           const statusSelectColor = order.status === 'Delivered'
-            ? 'border-emerald-500/60 text-emerald-600 dark:text-emerald-400'
-            : order.status === 'In Revision'
-              ? 'border-purple-500/60 text-purple-600 dark:text-purple-400'
-              : 'border-orange-500/60 text-orange-600 dark:text-orange-400';
+            ? 'border-emerald-500/50 text-emerald-700 dark:text-emerald-300'
+            : 'border-[var(--border)] text-[var(--foreground)]';
 
           const checklistHtml = (order.checklist || []).map((item, idx) => `
             <label class="flex items-start gap-2 text-xs cursor-pointer py-0.5">
-              <input type="checkbox" data-action="toggle-check" data-id="${escapeHtml(order.id)}" data-idx="${idx}" ${item.done ? 'checked' : ''} class="mt-0.5 accent-orange-500 cursor-pointer" />
+              <input type="checkbox" data-action="toggle-check" data-id="${escapeHtml(order.id)}" data-idx="${idx}" ${item.done ? 'checked' : ''} class="mt-0.5 accent-emerald-600 cursor-pointer" />
               <span class="${item.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${escapeHtml(item.text)}</span>
             </label>
           `).join('');
 
           const revsHtml = (order.revisions || []).length > 0
             ? (order.revisions || []).map((r, rIdx) => `
-                <div class="flex items-start justify-between gap-2 text-xs bg-purple-500/10 border border-purple-500/25 rounded-lg px-2.5 py-1.5">
+                <div class="flex items-start justify-between gap-2 text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5">
                   <label class="flex items-start gap-2 cursor-pointer">
-                    <input type="checkbox" data-action="toggle-rev" data-id="${escapeHtml(order.id)}" data-ridx="${rIdx}" ${r.resolved ? 'checked' : ''} class="mt-0.5 accent-purple-600 cursor-pointer" />
-                    <span class="${r.resolved ? 'line-through text-[var(--muted-foreground)]' : ''}">
-                      <strong class="text-purple-600 dark:text-purple-400">Rev #${rIdx + 1}:</strong> ${escapeHtml(r.text)}
+                    <input type="checkbox" data-action="toggle-rev" data-id="${escapeHtml(order.id)}" data-ridx="${rIdx}" ${r.resolved ? 'checked' : ''} class="mt-0.5 accent-emerald-600 cursor-pointer" />
+                    <span class="${r.resolved ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">
+                      <strong>Rev #${rIdx + 1}:</strong> ${escapeHtml(r.text)}
                     </span>
                   </label>
                   <span class="text-xs text-[var(--muted-foreground)] shrink-0">${escapeHtml(r.date || '')}</span>
@@ -3166,53 +3288,53 @@
             <div class="${leftAccent} p-3.5 sm:p-4 hover:bg-[var(--content)]/45 transition-colors">
               <div class="grid grid-cols-1 lg:grid-cols-[minmax(200px,2.4fr)_minmax(115px,1.3fr)_minmax(200px,2.2fr)_minmax(145px,1.5fr)_minmax(215px,2.1fr)] gap-3 items-center">
 
-                <!-- Col 1: Order # + Client + Title -->
+                <!-- Col 1: Green Order # + Clean Neutral Client & Title -->
                 <div class="flex items-start gap-2.5 min-w-0">
                   <div class="w-9 h-9 rounded-xl ${avatarGrad} text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
                     ${escapeHtml(initials)}
                   </div>
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="text-xs font-mono font-bold text-[var(--muted-foreground)]">#${escapeHtml(order.orderNo)}</span>
-                      <span class="text-xs font-bold text-orange-600 dark:text-orange-400">${escapeHtml(order.client)}</span>
+                      <span class="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">#${escapeHtml(order.orderNo)}</span>
+                      <span class="text-xs font-bold text-[var(--foreground)]">${escapeHtml(order.client)}</span>
                       ${paymentPill}
-                      ${isUrgent ? `<span class="text-xs font-bold px-1.5 py-0.2 rounded grad-rose text-white">URGENT</span>` : ''}
-                      ${order.expressDelivery ? `<span class="text-xs font-bold px-1.5 py-0.2 rounded bg-amber-500 text-white">⚡ 1-Day (+15%)</span>` : ''}
+                      ${isUrgent ? `<span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">URGENT</span>` : ''}
+                      ${order.expressDelivery ? `<span class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">⚡ 1-Day (+15%)</span>` : ''}
                     </div>
-                    <div class="text-sm font-bold leading-snug mt-0.5">${escapeHtml(order.title)}</div>
-                    <button type="button" data-action="toggle-expand" data-id="${escapeHtml(order.id)}" class="text-xs text-orange-500 font-semibold hover:underline cursor-pointer mt-1">
-                      ${order.expanded ? '▾ Hide Tasks & Revisions' : `▸ Show Tasks (${p.done}/${p.total}) & Revisions (${openRevs})`}
+                    <div class="text-sm font-bold text-[var(--foreground)] leading-snug mt-0.5">${escapeHtml(order.title)}</div>
+                    <button type="button" data-action="toggle-expand" data-id="${escapeHtml(order.id)}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium hover:underline cursor-pointer mt-1">
+                      ${order.expanded ? '▾ Hide Tasks & Revisions' : `▸ Tasks (${p.done}/${p.total}) & Revisions (${openRevs})`}
                     </button>
                   </div>
                 </div>
 
-                <!-- Col 2: Animated Shining Progress Bar -->
+                <!-- Col 2: Clean Green Progress Bar -->
                 <div class="space-y-1.5 min-w-0">
                   <div class="flex items-center justify-between text-xs">
                     <span class="text-[var(--muted-foreground)]">${p.done}/${p.total} tasks</span>
-                    <span class="font-bold tabular-nums text-orange-500">${p.pct}%</span>
+                    <span class="font-bold tabular-nums text-[var(--foreground)]">${p.pct}%</span>
                   </div>
-                  <div class="w-full h-3 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+                  <div class="w-full h-2.5 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
                     <div class="h-full rounded-full ${barClass} progress-fill-shine transition-all duration-500" style="width: ${Math.max(p.pct, 8)}%;"></div>
                   </div>
                 </div>
 
-                <!-- Col 3: PER-PROJECT CLOCK TIMER + DELIVERY COUNTDOWN -->
-                <div class="bg-[var(--content)] border ${order.timerRunning ? 'border-orange-500' : 'border-[var(--border)]'} rounded-xl p-2.5 space-y-1.5 min-w-0">
+                <!-- Col 3: PROJECT CLOCK TIMER (ONLY TIME COUNTER IN ORANGE, 100% SILENT) + DEADLINE -->
+                <div class="bg-[var(--content)] border ${order.timerRunning ? 'border-orange-500/70' : 'border-[var(--border)]'} rounded-xl p-2.5 space-y-1.5 min-w-0">
                   <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
                       <div class="flex items-center gap-1.5">
-                        ${order.timerRunning ? `<span class="w-2 h-2 rounded-full bg-orange-500 pulse-dot"></span>` : ''}
-                        <span id="timer-val-${escapeHtml(order.id)}" class="font-mono text-sm font-bold tabular-nums ${order.timerRunning ? 'text-orange-500' : 'text-[var(--foreground)]'}">${formatDuration(order.loggedSeconds)}</span>
-                        <span id="timer-sec-${escapeHtml(order.id)}" class="font-mono text-xs text-orange-500 font-semibold tabular-nums">${order.loggedSeconds || 0}s</span>
+                        ${order.timerRunning ? `<span class="w-2 h-2 rounded-full bg-orange-500 pulse-dot shrink-0"></span>` : ''}
+                        <span id="timer-val-${escapeHtml(order.id)}" class="font-mono text-sm font-bold tabular-nums text-orange-500">${formatDuration(elapsedSec)}</span>
+                        <span id="timer-sec-${escapeHtml(order.id)}" class="font-mono text-xs text-orange-500 font-semibold tabular-nums">${elapsedSec}s</span>
                       </div>
                       <div class="text-xs text-[var(--muted-foreground)] flex items-center gap-1 mt-0.5">
                         <span>Due:</span>
-                        <span id="cd-val-${escapeHtml(order.id)}" class="font-mono font-semibold ${cd.urgent ? 'text-rose-500' : 'text-[var(--foreground)]'} tabular-nums">${escapeHtml(cd.text)}</span>
+                        <span id="cd-val-${escapeHtml(order.id)}" class="font-mono font-medium text-[var(--foreground)] tabular-nums">${escapeHtml(cd.text)}</span>
                       </div>
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
-                      <button type="button" data-action="toggle-timer" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2.5 py-1 rounded-lg ${order.timerRunning ? 'bg-rose-500 text-white' : 'grad-orange text-white'} cursor-pointer">
+                      <button type="button" data-action="toggle-timer" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2.5 py-1 rounded-lg ${order.timerRunning ? 'bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-orange-500'} cursor-pointer">
                         ${order.timerRunning ? 'Pause' : 'Start'}
                       </button>
                       <button type="button" data-action="reset-timer" data-id="${escapeHtml(order.id)}" title="Reset project timer" class="text-xs px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
@@ -3222,49 +3344,49 @@
                   </div>
                 </div>
 
-                <!-- Col 4: Status Selector + Client Revision Controls -->
+                <!-- Col 4: Status Selector + Clean Neutral Revision Controls -->
                 <div class="flex flex-wrap lg:flex-col items-start gap-1.5 min-w-0">
-                  <select data-action="change-status" data-id="${escapeHtml(order.id)}" class="w-full max-w-[155px] text-xs font-bold rounded-lg px-2 py-1 border bg-[var(--content)] cursor-pointer ${statusSelectColor}">
+                  <select data-action="change-status" data-id="${escapeHtml(order.id)}" class="w-full max-w-[155px] text-xs font-semibold rounded-lg px-2 py-1 border bg-[var(--content)] cursor-pointer ${statusSelectColor}">
                     <option value="In Progress" ${order.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
                     <option value="In Revision" ${order.status === 'In Revision' ? 'selected' : ''}>In Revision</option>
                     <option value="Delivered" ${order.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
                   </select>
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${openRevs > 0 ? 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/35' : 'bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]'}">
+                    <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">
                       ${openRevs} Rev${openRevs === 1 ? '' : 's'}
                     </span>
-                    <button type="button" data-action="open-rev" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2 py-0.5 rounded-lg grad-purple text-white hover:opacity-90 cursor-pointer">
+                    <button type="button" data-action="open-rev" data-id="${escapeHtml(order.id)}" class="text-xs font-semibold px-2 py-0.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer">
                       + Rev
                     </button>
                     ${(() => {
                       const mCount = videoMarkerEntries.filter(m => m.orderNo === order.orderNo).length;
                       return mCount > 0
-                        ? `<button type="button" data-action="view-video-markers" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2 py-0.5 rounded-full grad-rose text-white hover:opacity-90 cursor-pointer shadow-sm" title="Jump to video with client marker pins">📍 ${mCount} Pin${mCount === 1 ? '' : 's'}</button>`
+                        ? `<button type="button" data-action="view-video-markers" data-id="${escapeHtml(order.id)}" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer" title="Jump to video with client marker pins">📍 ${mCount} Pin${mCount === 1 ? '' : 's'}</button>`
                         : '';
                     })()}
                   </div>
                 </div>
 
-                <!-- Col 5: Client Portal Share Link + Send Work Update (ALL IN ONE LINE — NO OVERLAP) -->
+                <!-- Col 5: Client Portal Share Link + Send Work Update (ALL IN ONE LINE — CLEAN GREEN & NEUTRAL) -->
                 <div class="flex flex-col lg:items-end justify-center gap-1.5 min-w-0">
                   <div class="flex items-center lg:justify-end gap-1.5 flex-nowrap whitespace-nowrap">
-                    <button type="button" data-action="send-update" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2.5 py-1.5 rounded-lg grad-indigo text-white hover:opacity-90 cursor-pointer shadow-sm whitespace-nowrap shrink-0" title="Send work progress & video to this client">
+                    <button type="button" data-action="send-update" data-id="${escapeHtml(order.id)}" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer whitespace-nowrap shrink-0" title="Send work progress & video to this client">
                       📤 Update
                     </button>
-                    <button type="button" data-action="share-client" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2.5 py-1.5 rounded-lg grad-blue text-white hover:opacity-90 cursor-pointer shadow-sm whitespace-nowrap shrink-0">
+                    <button type="button" data-action="share-client" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2.5 py-1.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer shadow-sm whitespace-nowrap shrink-0">
                       Share Client
                     </button>
                   </div>
                   <div class="flex items-center lg:justify-end gap-2 text-xs flex-nowrap whitespace-nowrap">
-                    <input type="date" value="${escapeHtml(order.dueDate || '')}" data-action="change-date" data-id="${escapeHtml(order.id)}" class="text-xs bg-[var(--content)] border border-[var(--border)] rounded px-1.5 py-0.5 w-28" />
-                    <button type="button" data-action="edit-order" data-id="${escapeHtml(order.id)}" class="font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">Edit</button>
-                    <button type="button" data-action="delete-order" data-id="${escapeHtml(order.id)}" class="font-semibold text-rose-500 hover:opacity-80 cursor-pointer shrink-0">Del</button>
+                    <input type="date" value="${escapeHtml(order.dueDate || '')}" data-action="change-date" data-id="${escapeHtml(order.id)}" class="text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded px-1.5 py-0.5 w-28" />
+                    <button type="button" data-action="edit-order" data-id="${escapeHtml(order.id)}" class="font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">Edit</button>
+                    <button type="button" data-action="delete-order" data-id="${escapeHtml(order.id)}" class="font-medium text-[var(--muted-foreground)] hover:text-rose-500 cursor-pointer shrink-0">Del</button>
                   </div>
                 </div>
 
               </div>
 
-              <!-- Expandable List Drawer -->
+              <!-- Expandable List Drawer (Clean Neutral Styling) -->
               ${order.expanded ? (() => {
                 const orderMediaEntries = receivedMediaEntries.filter(e => e.orderNo === order.orderNo);
                 const orderMediaFiles = orderMediaEntries.flatMap(e => (e.files || []));
@@ -3272,24 +3394,24 @@
                 return `
                 <div class="mt-3 pt-3 border-t border-[var(--border)] space-y-3">
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div class="bg-[var(--content)] border border-orange-500/25 rounded-xl p-3 space-y-1.5">
-                      <div class="text-xs font-bold uppercase tracking-wider text-orange-500">Order Deliverables Checklist</div>
+                    <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 space-y-1.5">
+                      <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Order Deliverables Checklist</div>
                       ${checklistHtml}
                       ${order.notes ? `<p class="text-xs text-[var(--muted-foreground)] pt-1.5 mt-1.5 border-t border-[var(--border)]">${escapeHtml(order.notes)}</p>` : ''}
                     </div>
-                    <div class="bg-[var(--content)] border border-purple-500/25 rounded-xl p-3 space-y-2">
+                    <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 space-y-2">
                       <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-purple-500">Client Revision History</span>
-                        <button type="button" data-action="open-rev" data-id="${escapeHtml(order.id)}" class="text-xs font-semibold text-purple-500 underline cursor-pointer">+ Add Revision</button>
+                        <span class="text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">Client Revision History</span>
+                        <button type="button" data-action="open-rev" data-id="${escapeHtml(order.id)}" class="text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">+ Add Revision</button>
                       </div>
                       <div class="space-y-1.5">${revsHtml}</div>
                     </div>
                   </div>
                   ${orderVideoMarkers.length > 0 ? `
-                    <div class="bg-[var(--content)] border border-indigo-500/35 rounded-xl p-3 space-y-2">
+                    <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 space-y-2">
                       <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">🎬 Client Video Feedback Markers (${orderVideoMarkers.length})</span>
-                        <button type="button" data-action="view-video-markers" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2.5 py-1 rounded-lg grad-indigo text-white hover:opacity-90 cursor-pointer">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">🎬 Client Video Feedback Markers (${orderVideoMarkers.length})</span>
+                        <button type="button" data-action="view-video-markers" data-id="${escapeHtml(order.id)}" class="text-xs font-bold px-2.5 py-1 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer">
                           View Pins on Video ↓
                         </button>
                       </div>
@@ -3771,15 +3893,26 @@
         if (!order) return;
 
         if (action === 'toggle-timer') {
-          order.timerRunning = !order.timerRunning;
+          if (order.timerRunning) {
+            order.loggedSeconds = getOrderElapsedSeconds(order);
+            order.timerRunning = false;
+            order.timerStartedAt = null;
+          } else {
+            order.loggedSeconds = Math.max(0, Math.floor(Number(order.loggedSeconds) || 0));
+            order.timerRunning = true;
+            order.timerStartedAt = Date.now();
+          }
           saveState();
-          renderAll();
+          renderOrdersList();
+          updateTimeKPIs();
           showToast(order.timerRunning ? `Timer running on ${order.client}` : `Paused timer on ${order.client}`);
         } else if (action === 'reset-timer') {
           order.timerRunning = false;
+          order.timerStartedAt = null;
           order.loggedSeconds = 0;
           saveState();
-          renderAll();
+          renderOrdersList();
+          updateTimeKPIs();
           showToast(`Reset timer for ${order.client}`);
         } else if (action === 'toggle-expand') {
           order.expanded = !order.expanded;
@@ -4042,11 +4175,40 @@
 
       // ==================== STUDIO PAGE NAVIGATION (CRM · CALM GRAMOPHONE · SERVICES & 3D ORDER) ====================
       let activeStudioPage = 'crm';
+      const CLOUD_SYNC_LS_KEY = 'spine_crm_cloud_sync_url_v1';
+
+      function getCloudSyncBaseUrl() {
+        try {
+          const urlParam = new URLSearchParams(window.location.search).get('sync');
+          if (urlParam && /^https:\/\/.+/i.test(urlParam.trim())) {
+            const cleaned = urlParam.trim().replace(/\/+$/, '');
+            localStorage.setItem(CLOUD_SYNC_LS_KEY, cleaned);
+            return cleaned;
+          }
+          const saved = (localStorage.getItem(CLOUD_SYNC_LS_KEY) || '').trim().replace(/\/+$/, '');
+          return /^https:\/\/.+/i.test(saved) ? saved : '';
+        } catch (e) { return ''; }
+      }
 
       function getServicesShareUrl() {
         const base = (state.shareBaseUrl || DEFAULT_HOST_URL).trim();
         const sep = base.includes('?') ? '&' : '?';
-        return `${base}${sep}page=services`;
+        const cloudUrl = getCloudSyncBaseUrl();
+        return cloudUrl
+          ? `${base}${sep}page=services&sync=${encodeURIComponent(cloudUrl)}`
+          : `${base}${sep}page=services`;
+      }
+
+      function getCrmBaseUrl() {
+        return (state.shareBaseUrl || DEFAULT_HOST_URL).trim();
+      }
+
+      function openCrmMessageInbox() {
+        switchStudioPage('crm', false);
+        setTimeout(() => {
+          const el = document.getElementById('crmQuotationsSection');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
       }
 
       function switchStudioPage(pageName, standaloneClientServices) {
@@ -4066,6 +4228,7 @@
           if (topHeader) topHeader.classList.add('hidden');
           if (navBar) navBar.classList.add('hidden');
           if (standaloneBar) standaloneBar.classList.remove('hidden');
+          document.title = 'SPINE Creative Studio — Order & Booking';
           const sLogo = document.getElementById('servicesLogoImg');
           const mLogo = document.getElementById('spineLogoImg');
           if (sLogo && mLogo) sLogo.src = mLogo.src;
@@ -4075,27 +4238,27 @@
           if (standaloneBar) standaloneBar.classList.add('hidden');
         }
 
-        const activeStyles = {
-          crm: 'page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl grad-orange text-white cursor-pointer flex items-center gap-1.5 shadow-sm',
-          music: 'page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl grad-orange text-white cursor-pointer flex items-center gap-1.5 shadow-sm',
-          services: 'page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl grad-indigo text-white cursor-pointer flex items-center gap-1.5 shadow-sm'
-        };
-        const idleStyles = {
-          crm: 'page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-orange-500/40 bg-orange-500/10 text-orange-600 dark:text-orange-400 hover:bg-orange-500/20 cursor-pointer flex items-center gap-1.5',
-          music: 'page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 cursor-pointer flex items-center gap-1.5',
-          services: 'page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 cursor-pointer flex items-center gap-1.5'
-        };
+        const activeBtnClass = 'page-nav-btn text-xs font-bold px-3.5 py-2 rounded-xl grad-orange text-white cursor-pointer flex items-center gap-1.5 shadow-sm';
+        const idleBtnClass = 'page-nav-btn text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-orange-500/50 cursor-pointer flex items-center gap-1.5';
 
         document.querySelectorAll('.page-nav-btn').forEach(btn => {
           const p = btn.dataset.page;
-          btn.className = p === pageName ? activeStyles[p] : idleStyles[p];
+          btn.className = p === pageName ? activeBtnClass : idleBtnClass;
         });
+        if (pageName === 'services' && typeof renderOrderPageBillboard === 'function') {
+          renderOrderPageBillboard();
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       document.querySelectorAll('.page-nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchStudioPage(btn.dataset.page, false));
       });
+
+      const navInboxBtnEl = document.getElementById('navInboxBtn');
+      if (navInboxBtnEl) navInboxBtnEl.addEventListener('click', openCrmMessageInbox);
+      const jumpInboxBannerBtnEl = document.getElementById('jumpToInboxBannerBtn');
+      if (jumpInboxBannerBtnEl) jumpInboxBannerBtnEl.addEventListener('click', openCrmMessageInbox);
 
       const openSrvFromInbox = document.getElementById('openServicesFromInboxBtn');
       if (openSrvFromInbox) openSrvFromInbox.addEventListener('click', () => switchStudioPage('services', false));
@@ -4104,15 +4267,15 @@
         const url = getServicesShareUrl();
         try {
           await navigator.clipboard.writeText(url);
-          showToast('Copied New Client Services & 3D Cart Page Link! Share with new clients.');
+          showToast('Copied Client-Only Order Page Link! Share this with clients — briefs arrive in your CRM Inbox.');
         } catch (err) {
-          showToast('Services Link: ' + url);
+          showToast('Client Order Link: ' + url);
         }
       }
       const copySrvBtn1 = document.getElementById('copyServicesLinkBtn');
-      const copySrvBtn2 = document.getElementById('servicesCopyLinkBtn2');
       if (copySrvBtn1) copySrvBtn1.addEventListener('click', copyServicesShareLink);
-      if (copySrvBtn2) copySrvBtn2.addEventListener('click', copyServicesShareLink);
+      const inboxCopyLinkBtn = document.getElementById('inboxCopyClientOrderLinkBtn');
+      if (inboxCopyLinkBtn) inboxCopyLinkBtn.addEventListener('click', copyServicesShareLink);
 
       // ==================== CALM GRAMOPHONE PLAYER (MEDITATION · RELAXATION · BANGLA INSTRUMENTAL) ====================
       const GRAMO_TRACKS = [
@@ -4578,32 +4741,34 @@
       const OUTSIDE_DHAKA_FEE = 8500;
       const CREATIVE_HEAD_WA = '8801741955718'; // +08801741955718
 
+      const CLEAN_CARD_STYLE = 'from-[var(--content)] to-[var(--card)] border-[var(--border)] hover:border-orange-500/55';
+
       const STUDIO_SERVICES = [
-        { id: 'srv-doc',          icon: '🎬', name: 'Documentary',           unit: 'Project', price: 45000, tag: 'Story & Cinema',  grad: 'from-orange-500/15 to-amber-500/10 border-orange-500/40' },
-        { id: 'srv-video',        icon: '🎥', name: 'Video',                 unit: 'Project', price: 25000, tag: 'Full Edit & Cut', grad: 'from-rose-500/15 to-orange-500/10 border-rose-500/40' },
-        { id: 'srv-shooting',     icon: '📹', name: 'Shooting',              unit: 'Day',     price: 20000, tag: 'Cinema Crew',     grad: 'from-indigo-500/15 to-blue-500/10 border-indigo-500/40' },
-        { id: 'srv-camera',       icon: '📷', name: 'Camera Rental',         unit: 'Day',     price: 12000, tag: 'FX6 / Lenses',    grad: 'from-sky-500/15 to-cyan-500/10 border-sky-500/40' },
-        { id: 'srv-realestate',   icon: '🏢', name: 'Real Estate PR Video',  unit: 'Project', price: 35000, tag: 'Drone + Tour',    grad: 'from-emerald-500/15 to-teal-500/10 border-emerald-500/40' },
-        { id: 'srv-presentation', icon: '📊', name: 'Presentation Video',    unit: 'Video',   price: 22000, tag: 'Corporate Pitch', grad: 'from-purple-500/15 to-indigo-500/10 border-purple-500/40' },
-        { id: 'srv-testimonial',  icon: '🗣️', name: 'Client Testimonial',    unit: 'Video',   price: 18000, tag: 'Trust & PR',      grad: 'from-amber-500/15 to-orange-500/10 border-amber-500/40' },
-        { id: 'srv-event',        icon: '✨', name: 'Event Coverage',        unit: 'Day',     price: 30000, tag: 'Multi-Cam Live',  grad: 'from-pink-500/15 to-rose-500/10 border-pink-500/40' },
-        { id: 'srv-wedding',      icon: '💍', name: 'Wedding Film & Album',  unit: 'Package', price: 40000, tag: 'Signature Print', grad: 'from-teal-500/15 to-emerald-500/10 border-teal-500/40' }
+        { id: 'srv-doc',          icon: '🎬', name: 'Documentary',           unit: 'Project', price: 45000, tag: 'Story & Cinema',  grad: CLEAN_CARD_STYLE },
+        { id: 'srv-video',        icon: '🎥', name: 'Video',                 unit: 'Project', price: 25000, tag: 'Full Edit & Cut', grad: CLEAN_CARD_STYLE },
+        { id: 'srv-shooting',     icon: '📹', name: 'Shooting',              unit: 'Day',     price: 20000, tag: 'Cinema Crew',     grad: CLEAN_CARD_STYLE },
+        { id: 'srv-camera',       icon: '📷', name: 'Camera Rental',         unit: 'Day',     price: 12000, tag: 'FX6 / Lenses',    grad: CLEAN_CARD_STYLE },
+        { id: 'srv-realestate',   icon: '🏢', name: 'Real Estate PR Video',  unit: 'Project', price: 35000, tag: 'Drone + Tour',    grad: CLEAN_CARD_STYLE },
+        { id: 'srv-presentation', icon: '📊', name: 'Presentation Video',    unit: 'Video',   price: 22000, tag: 'Corporate Pitch', grad: CLEAN_CARD_STYLE },
+        { id: 'srv-testimonial',  icon: '🗣️', name: 'Client Testimonial',    unit: 'Video',   price: 18000, tag: 'Trust & PR',      grad: CLEAN_CARD_STYLE },
+        { id: 'srv-event',        icon: '✨', name: 'Event Coverage',        unit: 'Day',     price: 30000, tag: 'Multi-Cam Live',  grad: CLEAN_CARD_STYLE },
+        { id: 'srv-wedding',      icon: '💍', name: 'Wedding Film & Album',  unit: 'Package', price: 40000, tag: 'Signature Print', grad: CLEAN_CARD_STYLE }
       ];
 
       // 12 Specialized Creative Working Crew Roles (Draggable & Click-to-Hire into 3D Cart)
       const CREATIVE_CREW_LIST = [
-        { id: 'crew-art-dir',    icon: '🎨', name: 'Art Director',       unit: 'Day',     price: 15000, tag: 'Visual Direction',  grad: 'from-purple-500/15 to-fuchsia-500/10 border-purple-500/40' },
-        { id: 'crew-cine',       icon: '🎬', name: 'Cine Crew',          unit: 'Day',     price: 18000, tag: 'DOP & Cinema Ops',  grad: 'from-indigo-500/15 to-sky-500/10 border-indigo-500/40' },
-        { id: 'crew-photo',      icon: '📸', name: 'Photographer',       unit: 'Day',     price: 12000, tag: 'Stills & Portraits', grad: 'from-sky-500/15 to-teal-500/10 border-sky-500/40' },
-        { id: 'crew-planner',    icon: '📋', name: 'Project Planner',    unit: 'Project', price: 14000, tag: 'Shoot & Schedule',  grad: 'from-emerald-500/15 to-teal-500/10 border-emerald-500/40' },
-        { id: 'crew-script',     icon: '✍️', name: 'Script Writer',      unit: 'Script',  price: 10000, tag: 'Story & Screenplay', grad: 'from-amber-500/15 to-orange-500/10 border-amber-500/40' },
-        { id: 'crew-copy',       icon: '📝', name: 'Copy Writer',        unit: 'Project', price: 8000,  tag: 'Ad & Brand Copy',   grad: 'from-orange-500/15 to-rose-500/10 border-orange-500/40' },
-        { id: 'crew-artist',     icon: '🖌️', name: 'Artist',             unit: 'Project', price: 11000, tag: 'Concept & Set Art', grad: 'from-pink-500/15 to-purple-500/10 border-pink-500/40' },
-        { id: 'crew-cartoonist', icon: '🎭', name: 'Cartoonist',         unit: 'Project', price: 10000, tag: 'Illustration & 2D', grad: 'from-rose-500/15 to-amber-500/10 border-rose-500/40' },
-        { id: 'crew-vfx',        icon: '✨', name: 'VFX Expert',         unit: 'Project', price: 22000, tag: 'CGI & Compositing', grad: 'from-violet-500/15 to-indigo-500/10 border-violet-500/40' },
-        { id: 'crew-shooting',   icon: '📹', name: 'Shooting Crew',      unit: 'Day',     price: 16000, tag: 'Field Prod Team',   grad: 'from-blue-500/15 to-cyan-500/10 border-blue-500/40' },
-        { id: 'crew-light',      icon: '💡', name: 'Light Crew',         unit: 'Day',     price: 11000, tag: 'Gaffer & Rigging',  grad: 'from-yellow-500/15 to-amber-500/10 border-yellow-500/40' },
-        { id: 'crew-ad',         icon: '📣', name: 'Assistant Director', unit: 'Day',     price: 12000, tag: 'On-Set AD Control', grad: 'from-teal-500/15 to-emerald-500/10 border-teal-500/40' }
+        { id: 'crew-art-dir',    icon: '🎨', name: 'Art Director',       unit: 'Day',     price: 15000, tag: 'Visual Direction',  grad: CLEAN_CARD_STYLE },
+        { id: 'crew-cine',       icon: '🎬', name: 'Cine Crew',          unit: 'Day',     price: 18000, tag: 'DOP & Cinema Ops',  grad: CLEAN_CARD_STYLE },
+        { id: 'crew-photo',      icon: '📸', name: 'Photographer',       unit: 'Day',     price: 12000, tag: 'Stills & Portraits', grad: CLEAN_CARD_STYLE },
+        { id: 'crew-planner',    icon: '📋', name: 'Project Planner',    unit: 'Project', price: 14000, tag: 'Shoot & Schedule',  grad: CLEAN_CARD_STYLE },
+        { id: 'crew-script',     icon: '✍️', name: 'Script Writer',      unit: 'Script',  price: 10000, tag: 'Story & Screenplay', grad: CLEAN_CARD_STYLE },
+        { id: 'crew-copy',       icon: '📝', name: 'Copy Writer',        unit: 'Project', price: 8000,  tag: 'Ad & Brand Copy',   grad: CLEAN_CARD_STYLE },
+        { id: 'crew-artist',     icon: '🖌️', name: 'Artist',             unit: 'Project', price: 11000, tag: 'Concept & Set Art', grad: CLEAN_CARD_STYLE },
+        { id: 'crew-cartoonist', icon: '🎭', name: 'Cartoonist',         unit: 'Project', price: 10000, tag: 'Illustration & 2D', grad: CLEAN_CARD_STYLE },
+        { id: 'crew-vfx',        icon: '✨', name: 'VFX Expert',         unit: 'Project', price: 22000, tag: 'CGI & Compositing', grad: CLEAN_CARD_STYLE },
+        { id: 'crew-shooting',   icon: '📹', name: 'Shooting Crew',      unit: 'Day',     price: 16000, tag: 'Field Prod Team',   grad: CLEAN_CARD_STYLE },
+        { id: 'crew-light',      icon: '💡', name: 'Light Crew',         unit: 'Day',     price: 11000, tag: 'Gaffer & Rigging',  grad: CLEAN_CARD_STYLE },
+        { id: 'crew-ad',         icon: '📣', name: 'Assistant Director', unit: 'Day',     price: 12000, tag: 'On-Set AD Control', grad: CLEAN_CARD_STYLE }
       ];
 
       const STUDIO_MEDIA_SHOWCASE = [
@@ -4614,7 +4779,7 @@
           category: 'Documentary + Interview + Color Grade',
           unit: 'Package',
           price: 55000,
-          accent: 'from-orange-600 via-amber-600 to-stone-900',
+          accent: 'from-stone-900 via-stone-800 to-orange-950',
           desc: 'Director + 4K cinema camera + lavalier audio + cinematic sound design.'
         },
         {
@@ -4624,7 +4789,7 @@
           category: 'Real Estate PR Video · Interior & Land',
           unit: 'Package',
           price: 42000,
-          accent: 'from-emerald-600 via-teal-700 to-stone-900',
+          accent: 'from-stone-900 via-slate-800 to-stone-950',
           desc: '4K gimbal interior walkthrough + aerial drone sweep + motion graphics callouts.'
         },
         {
@@ -4634,7 +4799,7 @@
           category: 'Camera Rental · Full Studio Kit',
           unit: 'Day',
           price: 16500,
-          accent: 'from-sky-600 via-indigo-700 to-stone-900',
+          accent: 'from-stone-900 via-stone-800 to-orange-950',
           desc: '4K Cinema body, G-Master lens kit, RS gimbal, Aputure lighting & wireless mic.'
         },
         {
@@ -4644,17 +4809,17 @@
           category: 'Presentation Video + Client Testimonial',
           unit: 'Package',
           price: 48000,
-          accent: 'from-purple-600 via-indigo-700 to-stone-900',
+          accent: 'from-stone-900 via-slate-800 to-stone-950',
           desc: 'Executive studio lighting setup, teleprompter, 1 company pitch & 3 client reviews.'
         }
       ];
 
       // International Remote Video Editing Services ($5 - $20 / Hour · Worldwide Clients)
       const INTERNATIONAL_EDITING_SERVICES = [
-        { id: 'intl-edit-5',  icon: '✂️', name: 'Intl. Basic Cut & Social Reels',      unit: 'hr', price: 5,  currency: '$', tag: 'Reels / Shorts / Captions',   grad: 'from-sky-500/15 to-cyan-500/10 border-sky-500/40' },
-        { id: 'intl-edit-10', icon: '🎬', name: 'Intl. YouTube & Podcast Video Edit',  unit: 'hr', price: 10, currency: '$', tag: 'Pacing · B-Roll · Sound Mix', grad: 'from-blue-500/15 to-indigo-500/10 border-blue-500/40' },
-        { id: 'intl-edit-15', icon: '🎨', name: 'Intl. Pro Color Grade & Commercial',  unit: 'hr', price: 15, currency: '$', tag: 'DaVinci Cinema · Brand Ad',   grad: 'from-indigo-500/15 to-purple-500/10 border-indigo-500/40' },
-        { id: 'intl-edit-20', icon: '✨', name: 'Intl. Documentary / VFX / Cinema Cut', unit: 'hr', price: 20, currency: '$', tag: 'VFX · Motion · Priority',    grad: 'from-emerald-500/15 to-sky-500/10 border-emerald-500/40' }
+        { id: 'intl-edit-5',  icon: '✂️', name: 'Intl. Basic Cut & Social Reels',      unit: 'hr', price: 5,  currency: '$', tag: 'Reels / Shorts / Captions',   grad: CLEAN_CARD_STYLE },
+        { id: 'intl-edit-10', icon: '🎬', name: 'Intl. YouTube & Podcast Video Edit',  unit: 'hr', price: 10, currency: '$', tag: 'Pacing · B-Roll · Sound Mix', grad: CLEAN_CARD_STYLE },
+        { id: 'intl-edit-15', icon: '🎨', name: 'Intl. Pro Color Grade & Commercial',  unit: 'hr', price: 15, currency: '$', tag: 'DaVinci Cinema · Brand Ad',   grad: CLEAN_CARD_STYLE },
+        { id: 'intl-edit-20', icon: '✨', name: 'Intl. Documentary / VFX / Cinema Cut', unit: 'hr', price: 20, currency: '$', tag: 'VFX · Motion · Priority',    grad: CLEAN_CARD_STYLE }
       ];
 
       const ALL_CATALOG_ITEMS = [...STUDIO_SERVICES, ...CREATIVE_CREW_LIST, ...INTERNATIONAL_EDITING_SERVICES, ...STUDIO_MEDIA_SHOWCASE];
@@ -5103,9 +5268,205 @@
         });
       }
 
+      // ==================== CLIENT ORDER PAGE <-> CRM MESSAGE INBOX BRIDGE (LOCAL + CROSS-DEVICE + CLOUD) ====================
+      function encodeBriefToken(qObj) {
+        try {
+          const compact = {
+            id: qObj.id,
+            q: qObj.quoteId,
+            n: qObj.clientName,
+            p: qObj.phone,
+            c: qObj.company || '',
+            sd: qObj.shootDate || '',
+            st: qObj.shootTime || '',
+            ed: qObj.eventDate || '',
+            v: qObj.venue || '',
+            z: qObj.locationZone || 'Dhaka',
+            nt: (qObj.notes || '').slice(0, 450),
+            it: (qObj.items || []).map(x => ({
+              id: x.id, ic: x.icon || '🎬', nm: x.name, un: x.unit || '', pr: x.price || 0, cu: x.currency || '', qt: x.qty || 1
+            })),
+            gt: qObj.grandTotal || 0,
+            gl: qObj.grandTotalLabel || '',
+            at: qObj.submittedAt || '',
+            ts: qObj.createdAt || Date.now()
+          };
+          const json = JSON.stringify(compact);
+          const bytes = new TextEncoder().encode(json);
+          let bin = '';
+          bytes.forEach(b => { bin += String.fromCharCode(b); });
+          return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        } catch (e) { return ''; }
+      }
+
+      function decodeBriefToken(rawInput) {
+        try {
+          let token = String(rawInput || '').trim();
+          if (!token) return null;
+          const match = token.match(/[?&]import_brief=([A-Za-z0-9_-]+)/);
+          if (match && match[1]) token = match[1];
+          token = token.replace(/-/g, '+').replace(/_/g, '/');
+          while (token.length % 4 !== 0) token += '=';
+          const bin = atob(token);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const obj = JSON.parse(new TextDecoder().decode(bytes));
+          if (!obj || (!obj.n && !obj.q)) return null;
+          return {
+            id: obj.id || ('qt-' + Date.now()),
+            quoteId: obj.q || ('SPN-QT-' + String(Math.floor(1000 + Math.random() * 9000))),
+            clientName: obj.n || 'New Client',
+            phone: obj.p || '—',
+            company: obj.c || '',
+            shootDate: obj.sd || '',
+            shootTime: obj.st || '',
+            eventDate: obj.ed || '',
+            venue: obj.v || '',
+            locationZone: obj.z || 'Dhaka',
+            notes: obj.nt || '',
+            items: Array.isArray(obj.it) ? obj.it.map(x => ({
+              id: x.id || 'item', icon: x.ic || '🎬', name: x.nm || 'Service', unit: x.un || '', price: Number(x.pr) || 0, currency: x.cu || '', qty: Number(x.qt) || 1
+            })) : [],
+            grandTotal: Number(obj.gt) || 0,
+            grandTotalLabel: obj.gl || '',
+            status: 'Pending Manual Review',
+            unread: true,
+            submittedAt: obj.at || new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+            createdAt: obj.ts || Date.now()
+          };
+        } catch (e) { return null; }
+      }
+
+      function buildCrmReceiveBriefUrl(qObj) {
+        const token = encodeBriefToken(qObj);
+        if (!token) return getCrmBaseUrl();
+        const base = getCrmBaseUrl();
+        const sep = base.includes('?') ? '&' : '?';
+        return `${base}${sep}import_brief=${token}`;
+      }
+
+      async function pushBriefToCloud(qObj) {
+        const dbUrl = getCloudSyncBaseUrl();
+        if (!dbUrl) return false;
+        try {
+          const resp = await fetch(`${dbUrl}/spine_briefs/${encodeURIComponent(qObj.id)}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(qObj)
+          });
+          return resp.ok;
+        } catch (e) { return false; }
+      }
+
+      async function pushBillboardToCloud(ad) {
+        const dbUrl = getCloudSyncBaseUrl();
+        if (!dbUrl || !ad.externalUrl) return false;
+        try {
+          await fetch(`${dbUrl}/spine_billboards/${encodeURIComponent(ad.id)}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              id: ad.id, title: ad.title, tagline: ad.tagline || '', badge: ad.badge || 'NOW SHOWING',
+              kind: ad.kind || 'video', externalUrl: ad.externalUrl, active: ad.active !== false, createdAt: ad.createdAt || Date.now()
+            })
+          });
+          return true;
+        } catch (e) { return false; }
+      }
+
+      async function pullBriefsFromCloud(silent) {
+        const dbUrl = getCloudSyncBaseUrl();
+        if (!dbUrl) return;
+        try {
+          const resp = await fetch(`${dbUrl}/spine_briefs.json`);
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (!data || typeof data !== 'object') return;
+          loadQuotationsLS();
+          const existingIds = new Set(quotationEntries.map(x => x.id));
+          let addedCount = 0;
+          Object.values(data).forEach(item => {
+            if (item && item.id && !existingIds.has(item.id)) {
+              quotationEntries.unshift({ ...item, unread: item.unread !== false });
+              existingIds.add(item.id);
+              addedCount++;
+            }
+          });
+          if (addedCount > 0) {
+            quotationEntries.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            saveQuotationsLS();
+            renderCrmQuotations();
+            if (!silent) {
+              playFiverrPopSound();
+              showToast(`🟢 ${addedCount} new client brief${addedCount > 1 ? 's' : ''} arrived in your CRM Message Inbox!`);
+            }
+          }
+        } catch (e) { /* offline / CORS ignore */ }
+      }
+
+      async function pullBillboardsFromCloud() {
+        const dbUrl = getCloudSyncBaseUrl();
+        if (!dbUrl) return;
+        try {
+          const resp = await fetch(`${dbUrl}/spine_billboards.json`);
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (!data || typeof data !== 'object') return;
+          const existingIds = new Set(billboardAdsEntries.map(a => a.id));
+          let changed = false;
+          Object.values(data).forEach(ad => {
+            if (ad && ad.id && ad.externalUrl && !existingIds.has(ad.id)) {
+              billboardAdsEntries.unshift({ ...ad, url: ad.externalUrl });
+              changed = true;
+            }
+          });
+          if (changed) {
+            writeBillboardBackupLS(billboardAdsEntries);
+            renderOrderPageBillboard();
+            renderCrmBillboardManager();
+          }
+        } catch (e) {}
+      }
+
+      function importClientBriefIntoCrm(rawTokenOrUrl, notifyUser) {
+        const decoded = decodeBriefToken(rawTokenOrUrl);
+        if (!decoded) {
+          if (notifyUser) showToast('Could not read brief link/code. Please paste the full ?import_brief=... link.');
+          return false;
+        }
+        loadQuotationsLS();
+        const exists = quotationEntries.find(x => x.id === decoded.id || x.quoteId === decoded.quoteId);
+        if (!exists) {
+          quotationEntries.unshift({ ...decoded, unread: true });
+          saveQuotationsLS();
+        }
+        renderCrmQuotations();
+        if (notifyUser) {
+          playFiverrPopSound();
+          openCrmMessageInbox();
+          showToast(`🟢 New brief from ${decoded.clientName} (#${decoded.quoteId}) added to your Message Inbox!`);
+        }
+        return true;
+      }
+
+      function updateCloudSyncUI() {
+        const dbUrl = getCloudSyncBaseUrl();
+        const statusBadge = document.getElementById('crmSyncStatusBadge');
+        const stateLbl = document.getElementById('cloudSyncStateLabel');
+        const urlIn = document.getElementById('cloudSyncUrlInput');
+        if (urlIn && !urlIn.value && dbUrl) urlIn.value = dbUrl;
+        if (dbUrl) {
+          if (statusBadge) statusBadge.textContent = '● Cloud Live Sync ON';
+          if (stateLbl) stateLbl.textContent = 'Connected: ' + dbUrl.replace(/^https:\/\//, '');
+        } else {
+          if (statusBadge) statusBadge.textContent = '● Connected to Order Page';
+          if (stateLbl) stateLbl.textContent = 'Local + WhatsApp 1-Click CRM Link Active';
+        }
+      }
+
       const quoteForm = document.getElementById('quotationBookingForm');
       if (quoteForm) {
-        quoteForm.addEventListener('submit', (e) => {
+        quoteForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           if (cart3dItems.length === 0) {
             showToast('Please drag & drop at least one service into the 3D Cart first!');
@@ -5134,6 +5495,7 @@
             grandTotal: totals.bdtTotal || totals.usdSubtotal,
             grandTotalLabel: totals.grandLabel,
             status: 'Pending Manual Review',
+            unread: true,
             submittedAt: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
             createdAt: Date.now()
           };
@@ -5143,23 +5505,28 @@
           renderCrmQuotations();
           playFiverrPopSound();
 
-          const waText = buildCartSummaryText(quoteObj);
+          // Push automatically to Cloud Sync if configured
+          const pushedCloud = await pushBriefToCloud(quoteObj);
+
+          // Embed 1-click CRM Receive Link inside WhatsApp message so remote clients' briefs drop right into CRM
+          const crmReceiveUrl = buildCrmReceiveBriefUrl(quoteObj);
+          const waText = buildCartSummaryText(quoteObj) + `\n\nStudio CRM Direct Inbox Link:\n${crmReceiveUrl}`;
           const waHref = `https://wa.me/${CREATIVE_HEAD_WA}?text=${encodeURIComponent(waText)}`;
           const successBox = document.getElementById('quotationSuccessBox');
           if (successBox) {
             successBox.classList.remove('hidden');
             successBox.innerHTML = `
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full grad-green text-white">✅ QUOTATION SUBMITTED</span>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full grad-green text-white">✅ BRIEF SENT TO SPINE STUDIO</span>
                 <span class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300">Invoice #${escapeHtml(quoteObj.quoteId)}</span>
               </div>
-              <div class="text-sm font-extrabold">Thank you, ${escapeHtml(quoteObj.clientName)}! Your quotation message has been sent to SPINE Studio CRM.</div>
+              <div class="text-sm font-extrabold">Thank you, ${escapeHtml(quoteObj.clientName)}! Your project brief has been received${pushedCloud ? ' & synced live to Studio CRM' : ''}.</div>
               <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                <strong>Manon Khan (Creative Head)</strong> will review your booking (<strong>${escapeHtml(quoteObj.shootDate)} at ${escapeHtml(quoteObj.shootTime)}</strong> · ${escapeHtml(quoteObj.venue)}, <strong>${escapeHtml(quoteObj.locationZone)}</strong>) and confirm manually soon. Estimated Invoice Total: <strong class="text-orange-500">${escapeHtml(quoteObj.grandTotalLabel)}</strong>.
+                <strong>Manon Khan (Creative Head)</strong> will review your brief (<strong>${escapeHtml(quoteObj.shootDate)} at ${escapeHtml(quoteObj.shootTime)}</strong> · ${escapeHtml(quoteObj.venue)}, <strong>${escapeHtml(quoteObj.locationZone)}</strong>) and confirm manually soon. Estimated Total: <strong class="text-orange-500">${escapeHtml(quoteObj.grandTotalLabel)}</strong>.
               </p>
               <div class="flex flex-wrap items-center gap-2 pt-1">
                 <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-4 py-2 rounded-xl grad-green text-white hover:opacity-90 shadow-sm">
-                  💬 Confirm Fast on WhatsApp — Manon Khan (+08801741955718)
+                  💬 Send Instant Confirmation on WhatsApp (+08801741955718)
                 </a>
                 <button type="button" id="printSubmittedQuoteBtn" class="text-xs font-bold px-3.5 py-2 rounded-xl border border-orange-500/45 bg-orange-500/10 text-orange-600 dark:text-orange-400 cursor-pointer">
                   🖨️ Print Invoice #${escapeHtml(quoteObj.quoteId)}
@@ -5176,33 +5543,79 @@
           cart3dItems = [];
           quoteForm.reset();
           render3DCartAndInvoice();
-          showToast(`New client quotation #${quoteObj.quoteId} received in Studio CRM!`);
+          showToast(`🟢 New client brief #${quoteObj.quoteId} delivered to Studio CRM Message Inbox!`);
         });
       }
 
       function renderCrmQuotations() {
         loadQuotationsLS();
+        updateCloudSyncUI();
         const listEl = document.getElementById('crmQuotationsList');
         const badgeEl = document.getElementById('crmQuotesCountBadge');
         const navBadge = document.getElementById('navQuotesBadge');
+        const navDot = document.getElementById('navInboxGreenDot');
+        const navInboxBtn = document.getElementById('navInboxBtn');
+        const secDot = document.getElementById('inboxSectionGreenDot');
+        const unreadBanner = document.getElementById('crmUnreadBriefBanner');
+        const unreadBannerText = document.getElementById('crmUnreadBriefText');
+        const markAllBtn = document.getElementById('markAllBriefsReadBtn');
+
+        const unreadItems = quotationEntries.filter(q => q.unread !== false && q.status !== 'Confirmed');
+        const unreadCount = unreadItems.length;
         const pendingCount = quotationEntries.filter(q => q.status !== 'Confirmed').length;
 
-        if (badgeEl) badgeEl.textContent = `${pendingCount} pending · ${quotationEntries.length} total`;
+        if (badgeEl) {
+          badgeEl.textContent = unreadCount > 0
+            ? `${unreadCount} unread · ${quotationEntries.length} total`
+            : `${pendingCount} pending · ${quotationEntries.length} total`;
+          badgeEl.className = unreadCount > 0
+            ? 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40'
+            : 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]';
+        }
+
+        // Toggle Pulsing Green Dot across CRM Nav, Inbox Header, Alert Bar & Tab Title
+        if (navDot) navDot.classList.toggle('hidden', unreadCount === 0);
+        if (secDot) secDot.classList.toggle('hidden', unreadCount === 0);
+        if (markAllBtn) markAllBtn.classList.toggle('hidden', unreadCount === 0);
+
         if (navBadge) {
-          if (pendingCount > 0) {
-            navBadge.textContent = String(pendingCount);
+          if (unreadCount > 0) {
+            navBadge.textContent = String(unreadCount);
             navBadge.classList.remove('hidden');
           } else {
             navBadge.classList.add('hidden');
           }
         }
+        if (navInboxBtn) {
+          navInboxBtn.className = unreadCount > 0
+            ? 'relative text-xs font-bold px-3.5 py-2 rounded-xl border border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 cursor-pointer flex items-center gap-2 transition-colors shadow-sm'
+            : 'relative text-xs font-bold px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-emerald-500/60 cursor-pointer flex items-center gap-2 transition-colors';
+        }
+        if (unreadBanner) {
+          if (unreadCount > 0) {
+            unreadBanner.classList.remove('hidden');
+            const latest = unreadItems[0];
+            if (unreadBannerText) {
+              unreadBannerText.textContent = unreadCount === 1
+                ? `New client brief from ${latest.clientName} (${latest.grandTotalLabel || formatMoney(latest.grandTotal || 0)}) — waiting in Message Inbox`
+                : `${unreadCount} new client briefs waiting in your Message Inbox (latest: ${latest.clientName})`;
+            }
+          } else {
+            unreadBanner.classList.add('hidden');
+          }
+        }
+        if (!activeClientPortalOrder && activeStudioPage !== 'services') {
+          document.title = unreadCount > 0
+            ? `(${unreadCount}) New Brief · SPINE Studio CRM`
+            : 'SPINE Creative Studio — Order Management CRM';
+        }
 
         if (!listEl) return;
         if (quotationEntries.length === 0) {
           listEl.innerHTML = `
-            <div class="bg-[var(--content)] border border-dashed border-amber-500/35 rounded-xl p-4 text-center space-y-1">
-              <div class="text-xs font-bold text-amber-600 dark:text-amber-400">No new client quotations yet</div>
-              <p class="text-xs text-[var(--muted-foreground)]">When a new client drops services, crew, or International ($5-$20/hr) editing into the <strong>3D Cart</strong> and submits their booking, their quotation &amp; invoice will appear right here for your manual review!</p>
+            <div class="bg-[var(--content)] border border-dashed border-[var(--border)] rounded-xl p-5 text-center space-y-1.5">
+              <div class="text-xs font-bold">No client briefs in your Message Inbox yet</div>
+              <p class="text-xs text-[var(--muted-foreground)] max-w-xl mx-auto">Click <strong>"🔗 Copy Client Link"</strong> above and send it to clients. Whenever a client drops their services, crew, or international editing brief and submits, a <strong>pulsing green dot</strong> will light up right here!</p>
             </div>
           `;
           return;
@@ -5210,21 +5623,23 @@
 
         listEl.innerHTML = quotationEntries.map(q => {
           const isConfirmed = q.status === 'Confirmed';
+          const isUnread = q.unread !== false && !isConfirmed;
           const qTotalDisplay = q.grandTotalLabel || formatMoney(q.grandTotal || 0);
           const itemsTags = (q.items || []).map(it =>
-            `<span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-[var(--card)] border ${it.currency === '$' ? 'border-sky-500/40 text-sky-600 dark:text-sky-400' : 'border-orange-500/30'}">${it.icon || '🎬'} ${escapeHtml(it.name)} ×${it.qty}${it.unit === 'hr' ? 'h' : ''}</span>`
+            `<span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">${it.icon || '🎬'} ${escapeHtml(it.name)} ×${it.qty}${it.unit === 'hr' ? 'h' : ''}</span>`
           ).join('');
           const cleanClientWa = String(q.phone || '').replace(/[^\d]/g, '');
-          const replyMsg = encodeURIComponent(`Hello ${q.clientName}, this is Manon Khan (Creative Head, SPINE Creative Studio). We reviewed your quotation #${q.quoteId} (${qTotalDisplay}) for ${q.shootDate} (${q.venue}). Let's confirm your booking!`);
+          const replyMsg = encodeURIComponent(`Hello ${q.clientName}, this is Manon Khan (Creative Head, SPINE Creative Studio). We reviewed your brief #${q.quoteId} (${qTotalDisplay}) for ${q.shootDate} (${q.venue}). Let's confirm your booking!`);
           return `
-            <div class="bg-[var(--content)] border ${isConfirmed ? 'border-emerald-500/40' : 'border-amber-500/45'} rounded-xl p-3.5 space-y-2.5">
+            <div class="bg-[var(--content)] border ${isUnread ? 'border-emerald-500/60 shadow-sm' : 'border-[var(--border)]'} rounded-xl p-3.5 space-y-2.5 transition-colors">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-mono font-bold px-2 py-0.5 rounded bg-orange-500/15 text-orange-600 dark:text-orange-400">#${escapeHtml(q.quoteId)}</span>
+                  ${isUnread ? `<span class="inbox-green-dot shrink-0" title="Unread new brief"></span><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold grad-green text-white">NEW BRIEF</span>` : ''}
+                  <span class="font-mono font-bold px-2 py-0.5 rounded bg-orange-500/10 text-orange-600 dark:text-orange-400">#${escapeHtml(q.quoteId)}</span>
                   <span class="font-extrabold text-sm">${escapeHtml(q.clientName)}</span>
                   ${q.company ? `<span class="text-[var(--muted-foreground)]">(${escapeHtml(q.company)})</span>` : ''}
-                  <span class="font-mono font-semibold text-sky-600 dark:text-sky-400">📞 ${escapeHtml(q.phone)}</span>
-                  <span class="px-2 py-0.5 rounded-full font-bold ${isConfirmed ? 'grad-green text-white' : 'bg-amber-500 text-white'}">${escapeHtml(q.status)}</span>
+                  <span class="font-mono font-semibold text-[var(--muted-foreground)]">📞 ${escapeHtml(q.phone)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isConfirmed ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'}">${escapeHtml(q.status)}</span>
                 </div>
                 <div class="flex items-center gap-2">
                   <span class="font-mono font-extrabold text-orange-500 text-sm">${escapeHtml(qTotalDisplay)}</span>
@@ -5235,22 +5650,27 @@
               <div class="flex flex-wrap gap-1.5">${itemsTags}</div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5">
-                <div><span class="text-[var(--muted-foreground)]">📅 Shooting:</span> <strong>${escapeHtml(q.shootDate || 'TBD')} · ${escapeHtml(q.shootTime || '')}</strong></div>
-                <div><span class="text-[var(--muted-foreground)]">🎉 Event Date:</span> <strong>${escapeHtml(q.eventDate || 'Same / N/A')}</strong></div>
-                <div><span class="text-[var(--muted-foreground)]">📍 Venue:</span> <strong>${escapeHtml(q.venue || 'TBD')} (${escapeHtml(q.locationZone || 'Dhaka')})</strong></div>
+                <div><span class="text-[var(--muted-foreground)]">📅 Date:</span> <strong>${escapeHtml(q.shootDate || 'TBD')} · ${escapeHtml(q.shootTime || '')}</strong></div>
+                <div><span class="text-[var(--muted-foreground)]">🎉 Event / Deadline:</span> <strong>${escapeHtml(q.eventDate || 'Same / N/A')}</strong></div>
+                <div><span class="text-[var(--muted-foreground)]">📍 Location:</span> <strong>${escapeHtml(q.venue || 'TBD')} (${escapeHtml(q.locationZone || 'Dhaka')})</strong></div>
               </div>
 
-              ${q.notes ? `<p class="text-xs text-[var(--muted-foreground)] italic">"${escapeHtml(q.notes)}"</p>` : ''}
+              ${q.notes ? `<p class="text-xs text-[var(--foreground)] bg-[var(--card)] border-l-2 border-emerald-500 rounded-r-lg px-3 py-2 leading-relaxed">"${escapeHtml(q.notes)}"</p>` : ''}
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <div class="flex items-center gap-2 flex-wrap">
                   ${!isConfirmed ? `
-                    <button type="button" data-confirm-quote="${escapeHtml(q.id)}" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-green text-white hover:opacity-90 cursor-pointer shadow-sm">
-                      ✅ Confirm Manual Review &amp; Add to Active Orders
+                    <button type="button" data-confirm-quote="${escapeHtml(q.id)}" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer shadow-sm">
+                      ✅ Confirm &amp; Create Active Order
                     </button>
-                  ` : `<span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">✓ Confirmed &amp; added to Studio CRM</span>`}
+                  ` : `<span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">✓ Confirmed &amp; Active in CRM</span>`}
+                  ${isUnread ? `
+                    <button type="button" data-read-quote="${escapeHtml(q.id)}" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 cursor-pointer">
+                      ✓ Mark Read
+                    </button>
+                  ` : ''}
                   ${cleanClientWa ? `
-                    <a href="https://wa.me/${cleanClientWa}?text=${replyMsg}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20">
+                    <a href="https://wa.me/${cleanClientWa}?text=${replyMsg}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3 py-1.5 rounded-lg grad-green text-white hover:opacity-90">
                       💬 WhatsApp Client
                     </a>
                   ` : ''}
@@ -5258,21 +5678,93 @@
                     🖨️ Invoice
                   </button>
                 </div>
-                <button type="button" data-del-quote="${escapeHtml(q.id)}" class="text-xs font-bold text-rose-500 hover:underline cursor-pointer">Delete</button>
+                <button type="button" data-del-quote="${escapeHtml(q.id)}" class="text-xs font-semibold text-rose-500 hover:underline cursor-pointer">Delete</button>
               </div>
             </div>
           `;
         }).join('');
       }
 
+      // Inbox Toolbar Controls: Mark All Read, Manual Brief Import Drawer, Cloud Sync Drawer
+      const markAllBtnEl = document.getElementById('markAllBriefsReadBtn');
+      if (markAllBtnEl) {
+        markAllBtnEl.addEventListener('click', () => {
+          quotationEntries.forEach(q => { q.unread = false; });
+          saveQuotationsLS();
+          renderCrmQuotations();
+          showToast('All client briefs marked as read.');
+        });
+      }
+
+      const togImportBtn = document.getElementById('toggleImportBriefBtn');
+      const importDrawer = document.getElementById('importBriefDrawer');
+      if (togImportBtn && importDrawer) {
+        togImportBtn.addEventListener('click', () => importDrawer.classList.toggle('hidden'));
+      }
+      const importSubmitBtn = document.getElementById('importBriefSubmitBtn');
+      if (importSubmitBtn) {
+        importSubmitBtn.addEventListener('click', () => {
+          const inp = document.getElementById('importBriefInput');
+          if (inp && importClientBriefIntoCrm(inp.value, true)) {
+            inp.value = '';
+            if (importDrawer) importDrawer.classList.add('hidden');
+          }
+        });
+      }
+
+      const togCloudBtn = document.getElementById('toggleCloudSyncBtn');
+      const cloudDrawer = document.getElementById('cloudSyncDrawer');
+      if (togCloudBtn && cloudDrawer) {
+        togCloudBtn.addEventListener('click', () => {
+          cloudDrawer.classList.toggle('hidden');
+          updateCloudSyncUI();
+        });
+      }
+      const saveCloudBtn = document.getElementById('saveCloudSyncBtn');
+      if (saveCloudBtn) {
+        saveCloudBtn.addEventListener('click', () => {
+          const val = (document.getElementById('cloudSyncUrlInput').value || '').trim().replace(/\/+$/, '');
+          if (!/^https:\/\/.+/i.test(val)) {
+            showToast('Please enter a valid https:// Firebase Realtime Database URL.');
+            return;
+          }
+          try { localStorage.setItem(CLOUD_SYNC_LS_KEY, val); } catch (e) {}
+          updateCloudSyncUI();
+          pullBriefsFromCloud(false);
+          showToast('Cloud Auto-Sync connected! Now click "Copy Client Link" to share the cloud-connected Order Page.');
+        });
+      }
+      const clearCloudBtn = document.getElementById('clearCloudSyncBtn');
+      if (clearCloudBtn) {
+        clearCloudBtn.addEventListener('click', () => {
+          try { localStorage.removeItem(CLOUD_SYNC_LS_KEY); } catch (e) {}
+          const inp = document.getElementById('cloudSyncUrlInput');
+          if (inp) inp.value = '';
+          updateCloudSyncUI();
+          showToast('Disconnected Cloud Auto-Sync (Local + WhatsApp CRM link remains active).');
+        });
+      }
+
       const crmQuotesListEl = document.getElementById('crmQuotationsList');
       if (crmQuotesListEl) {
         crmQuotesListEl.addEventListener('click', (e) => {
+          const readBtn = e.target.closest('[data-read-quote]');
+          if (readBtn) {
+            const q = quotationEntries.find(x => x.id === readBtn.dataset.readQuote);
+            if (q) {
+              q.unread = false;
+              saveQuotationsLS();
+              renderCrmQuotations();
+            }
+            return;
+          }
+
           const confirmBtn = e.target.closest('[data-confirm-quote]');
           if (confirmBtn) {
             const q = quotationEntries.find(x => x.id === confirmBtn.dataset.confirmQuote);
             if (!q) return;
             q.status = 'Confirmed';
+            q.unread = false;
             saveQuotationsLS();
 
             // Convert into a live CRM Order!
@@ -5315,7 +5807,7 @@
             quotationEntries = quotationEntries.filter(x => x.id !== delBtn.dataset.delQuote);
             saveQuotationsLS();
             renderCrmQuotations();
-            showToast('Deleted quotation entry.');
+            showToast('Deleted brief from Message Inbox.');
           }
         });
       }
@@ -5369,6 +5861,20 @@
         }).join('');
       }
 
+      function getBillboardEmbedUrl(rawUrl) {
+        const u = String(rawUrl || '').trim();
+        if (!u) return '';
+        const ytMatch = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);
+        if (ytMatch && ytMatch[1]) {
+          return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&mute=1&loop=1&playlist=${ytMatch[1]}&playsinline=1&rel=0`;
+        }
+        const vimeoMatch = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+        if (vimeoMatch && vimeoMatch[1]) {
+          return `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1&muted=1&loop=1&playsinline=1`;
+        }
+        return '';
+      }
+
       function renderOrderPageBillboard() {
         const screenEl = document.getElementById('orderPageBillboardScreen');
         if (!screenEl) return;
@@ -5376,30 +5882,30 @@
 
         const activeAds = billboardAdsEntries.filter(a => a.active !== false && a.url);
         if (activeAds.length === 0) {
-          // Sleek default Cinema Billboard when no custom video/image ad is uploaded yet
+          // Sleek Mobile + Web Cinema Billboard when no custom video/image ad is uploaded yet
           screenEl.innerHTML = `
-            <div class="relative bg-gradient-to-br from-stone-950 via-orange-950/90 to-indigo-950 p-5 sm:p-7">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/15">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold grad-rose text-white">
+            <div class="w-full bg-gradient-to-br from-stone-950 via-orange-950/90 to-indigo-950 p-3.5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-white/15">
+                <div class="flex items-center gap-2 flex-wrap min-w-0">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold grad-rose text-white shrink-0">
                     <span class="w-2 h-2 rounded-full bg-white pulse-dot"></span>
-                    LIVE WORK SHOWCASE BILLBOARD
+                    LIVE SHOWCASE BILLBOARD
                   </span>
-                  <span class="text-xs font-semibold text-orange-200">SPINE Creative Studio · Cinema · Documentary · Commercials</span>
+                  <span class="text-[11px] sm:text-xs font-semibold text-orange-200">SPINE Creative Studio · Cinema · Documentary · Commercials</span>
                 </div>
-                <span class="text-[11px] font-mono text-orange-300/90">Upload video/banner ads in CRM → Runs here always</span>
+                <span class="text-[10px] sm:text-[11px] font-mono text-orange-300/90">CRM Video/Banner Ads run here (Mobile &amp; Web)</span>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-                <div class="md:col-span-8 space-y-2">
-                  <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">Cinematic Video Production, Documentary, Real Estate PR &amp; Full Creative Crew</h2>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4 items-center">
+                <div class="md:col-span-8 space-y-1.5 sm:space-y-2 min-w-0">
+                  <h2 class="text-base sm:text-xl md:text-2xl font-extrabold tracking-tight leading-snug">Cinematic Video Production, Documentary, Real Estate PR &amp; Full Creative Crew</h2>
                   <p class="text-xs sm:text-sm text-orange-100/85 leading-relaxed">
-                    From 4K corporate documentaries and drone real estate films to dedicated Art Directors, Cine Crews &amp; VFX Experts — drop what you need into the 3D Cart below for an instant quotation invoice.
+                    From 4K corporate documentaries and drone real estate films to dedicated Art Directors, Cine Crews &amp; VFX Experts — drop what you need into the 3D Cart below for an instant invoice.
                   </p>
                 </div>
-                <div class="md:col-span-4 flex flex-col gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-xl p-3.5">
-                  <div class="text-xs font-extrabold text-orange-300 uppercase">SPINE Showreel Highlights</div>
-                  <div class="text-xs text-white/90">🎬 4K Documentary · 🏢 Real Estate Drone · 📷 Cinema Camera Rental · 👥 12 Creative Crew Roles</div>
-                  <button type="button" data-bb-quick-drop="show-doc-4k" class="text-xs font-extrabold px-3 py-2 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer shadow-sm mt-1">
+                <div class="md:col-span-4 flex flex-col gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-xl p-3 sm:p-3.5">
+                  <div class="text-[11px] sm:text-xs font-extrabold text-orange-300 uppercase">SPINE Showreel Highlights</div>
+                  <div class="text-xs text-white/90 leading-snug">🎬 4K Documentary · 🏢 Real Estate Drone · 📷 Cinema Camera Rental · 👥 12 Creative Crew Roles</div>
+                  <button type="button" data-bb-quick-drop="show-doc-4k" class="w-full text-xs font-extrabold px-3 py-2 rounded-lg grad-orange text-white hover:opacity-90 cursor-pointer shadow-sm mt-0.5">
                     + Drop Featured 4K Reel Pack to Cart
                   </button>
                 </div>
@@ -5411,50 +5917,77 @@
 
         if (bbCurrentIndex >= activeAds.length) bbCurrentIndex = 0;
         const ad = activeAds[bbCurrentIndex];
+        const embedUrl = getBillboardEmbedUrl(ad.externalUrl || ad.url);
+        const isVideoLike = ad.kind === 'video' && !embedUrl;
 
         screenEl.innerHTML = `
-          <div class="relative w-full bg-black">
-            <!-- Top Billboard Live Strip -->
-            <div class="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold grad-rose text-white shadow">
+          <div class="w-full bg-stone-950 flex flex-col">
+            <!-- Dedicated Top Billboard Bar (Never overlaps ad media on Mobile or Web) -->
+            <div class="px-3 py-2 sm:px-4 sm:py-2.5 bg-stone-950 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap min-w-0">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold grad-rose text-white shadow shrink-0">
                   <span class="w-2 h-2 rounded-full bg-white pulse-dot"></span>
                   ${escapeHtml(ad.badge || 'NOW SHOWING')}
                 </span>
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-black/70 text-orange-300 border border-orange-500/40">
-                  SPINE Studio Billboard (${bbCurrentIndex + 1}/${activeAds.length})
+                <span class="text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-white/10 text-orange-300 border border-orange-500/35 whitespace-nowrap">
+                  SPINE Ad ${bbCurrentIndex + 1}/${activeAds.length}
                 </span>
               </div>
-              <div class="flex items-center gap-1.5 pointer-events-auto">
-                ${ad.kind === 'video' ? `
-                  <button type="button" id="bbMuteToggleBtn" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-black/75 text-white border border-white/25 hover:bg-orange-600 cursor-pointer">
-                    ${bbMuted ? '🔇 Unmute Ad' : '🔊 Sound ON'}
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${isVideoLike ? `
+                  <button type="button" id="bbMuteToggleBtn" class="text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-lg bg-white/10 text-white border border-white/20 hover:bg-orange-600 cursor-pointer whitespace-nowrap">
+                    ${bbMuted ? '🔇 Unmute' : '🔊 Sound ON'}
                   </button>
                 ` : ''}
                 ${activeAds.length > 1 ? `
-                  <button type="button" id="bbPrevSlideBtn" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-black/75 text-white border border-white/25 hover:bg-orange-600 cursor-pointer">◀</button>
-                  <button type="button" id="bbNextSlideBtn" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-black/75 text-white border border-white/25 hover:bg-orange-600 cursor-pointer">▶</button>
+                  <button type="button" id="bbPrevSlideBtn" aria-label="Previous Ad" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/10 text-white border border-white/20 hover:bg-orange-600 cursor-pointer">◀</button>
+                  <button type="button" id="bbNextSlideBtn" aria-label="Next Ad" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/10 text-white border border-white/20 hover:bg-orange-600 cursor-pointer">▶</button>
                 ` : ''}
               </div>
             </div>
 
-            <!-- Main Media Ad Stage (Video Auto-Play Loop OR Full Banner Image) -->
-            ${ad.kind === 'video' ? `
-              <video id="bbActiveVideo" src="${ad.url}" autoplay ${bbMuted ? 'muted' : ''} loop playsinline class="w-full h-[240px] sm:h-[320px] md:h-[360px] object-cover block bg-black"></video>
-            ` : `
-              <img src="${ad.url}" alt="${escapeHtml(ad.title)}" class="w-full h-[240px] sm:h-[320px] md:h-[360px] object-cover block bg-black" />
-            `}
+            <!-- Responsive 16:9 Media Stage (Crisp on Mobile Phones AND Desktop Web) -->
+            <div class="relative w-full aspect-video max-h-[260px] sm:max-h-[360px] md:max-h-[420px] bg-black overflow-hidden flex items-center justify-center">
+              ${embedUrl ? `
+                <iframe
+                  src="${escapeHtml(embedUrl)}"
+                  title="${escapeHtml(ad.title)}"
+                  class="w-full h-full border-0 block"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              ` : isVideoLike ? `
+                <video
+                  id="bbActiveVideo"
+                  src="${ad.url}"
+                  autoplay
+                  ${bbMuted ? 'muted' : ''}
+                  loop
+                  playsinline
+                  webkit-playsinline="true"
+                  preload="auto"
+                  controls
+                  class="w-full h-full object-contain sm:object-cover block bg-black"
+                ></video>
+              ` : `
+                <img
+                  src="${ad.url}"
+                  alt="${escapeHtml(ad.title)}"
+                  class="w-full h-full object-contain sm:object-cover block bg-black"
+                />
+              `}
+            </div>
 
-            <!-- Bottom Billboard Headline Overlay -->
-            <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-4 sm:p-5 flex flex-wrap items-end justify-between gap-3">
-              <div class="space-y-1 max-w-2xl">
-                <h2 class="text-base sm:text-xl font-extrabold text-white leading-tight">${escapeHtml(ad.title)}</h2>
-                ${ad.tagline ? `<p class="text-xs sm:text-sm text-orange-100/90">${escapeHtml(ad.tagline)}</p>` : ''}
+            <!-- Dedicated Bottom Billboard Caption & Dots Strip (Zero overlap on Mobile or Web) -->
+            <div class="px-3.5 py-2.5 sm:px-5 sm:py-3.5 bg-gradient-to-r from-stone-950 via-stone-900 to-stone-950 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="space-y-0.5 min-w-0 flex-1">
+                <h2 class="text-sm sm:text-lg font-extrabold text-white leading-snug">${escapeHtml(ad.title)}</h2>
+                ${ad.tagline ? `<p class="text-xs sm:text-sm text-orange-100/85 leading-snug">${escapeHtml(ad.tagline)}</p>` : ''}
               </div>
               ${activeAds.length > 1 ? `
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 shrink-0">
                   ${activeAds.map((_, i) => `
-                    <button type="button" data-bb-dot="${i}" class="h-2 rounded-full transition-all cursor-pointer ${i === bbCurrentIndex ? 'w-6 bg-orange-500' : 'w-2 bg-white/45 hover:bg-white'}"></button>
+                    <button type="button" data-bb-dot="${i}" aria-label="Go to ad ${i + 1}" class="h-2 rounded-full transition-all cursor-pointer ${i === bbCurrentIndex ? 'w-6 bg-orange-500' : 'w-2 bg-white/45 hover:bg-white'}"></button>
                   `).join('')}
                 </div>
               ` : ''}
@@ -5462,13 +5995,30 @@
           </div>
         `;
 
+        const activeVid = document.getElementById('bbActiveVideo');
+        if (activeVid) {
+          activeVid.muted = bbMuted;
+          const playPromise = activeVid.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              // Ensure muted autoplay works on strict mobile Safari / Chrome policies
+              activeVid.muted = true;
+              bbMuted = true;
+              activeVid.play().catch(() => {});
+            });
+          }
+        }
+
         const muteBtn = document.getElementById('bbMuteToggleBtn');
         if (muteBtn) {
           muteBtn.addEventListener('click', () => {
             bbMuted = !bbMuted;
             const v = document.getElementById('bbActiveVideo');
-            if (v) v.muted = bbMuted;
-            muteBtn.textContent = bbMuted ? '🔇 Unmute Ad' : '🔊 Sound ON';
+            if (v) {
+              v.muted = bbMuted;
+              if (v.paused) v.play().catch(() => {});
+            }
+            muteBtn.textContent = bbMuted ? '🔇 Unmute' : '🔊 Sound ON';
           });
         }
         const prevBtn = document.getElementById('bbPrevSlideBtn');
@@ -5481,7 +6031,7 @@
         });
 
         // Auto-rotate banner image ads every 7 seconds when multiple ads are live
-        if (activeAds.length > 1 && ad.kind !== 'video') {
+        if (activeAds.length > 1 && !isVideoLike && !embedUrl) {
           bbRotateTimer = setInterval(() => {
             bbCurrentIndex = (bbCurrentIndex + 1) % activeAds.length;
             renderOrderPageBillboard();
@@ -5538,7 +6088,7 @@
 
           const inferredKind = bbStagedFile
             ? bbStagedFile.kind
-            : (/\.(mp4|mov|webm|m4v)(\?|$)/i.test(extUrl) ? 'video' : 'image');
+            : (getBillboardEmbedUrl(extUrl) || /\.(mp4|mov|webm|m4v)(\?|$)/i.test(extUrl) ? 'video' : 'image');
 
           const adEntry = {
             id: 'bb-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
@@ -5554,13 +6104,14 @@
           };
 
           await saveBillboardAdToDB(adEntry);
+          if (adEntry.externalUrl) pushBillboardToCloud(adEntry);
           bbStagedFile = null;
           bbCurrentIndex = 0;
           bbFormEl.reset();
-          if (bbFileLbl) bbFileLbl.textContent = 'Saved permanently to your Order Page Top Billboard — plays automatically for every client!';
+          if (bbFileLbl) bbFileLbl.textContent = 'Saved permanently to your Client Order Page Top Billboard — plays on Mobile & Web!';
           renderCrmBillboardManager();
           renderOrderPageBillboard();
-          showToast(`Published "${title}" to Order Page Top Billboard (saved permanently)!`);
+          showToast(`Published "${title}" to Client Order Page Billboard!`);
         });
       }
 
@@ -5623,27 +6174,35 @@
         lastKnownCounts = { media: curMedia, markers: curMarkers, quotes: curQuotes };
       }
 
-      async function handleCrossTabSync(notifyToast) {
+      async function handleCrossTabSync(allowSound) {
         await loadAllMediaFromDB();
         loadQuotationsLS();
         if (activeClientPortalOrder) {
           openClientPortalView(activeClientPortalOrder, isPreviewingClientFromStudio);
         } else {
+          const hadNewIncoming =
+            receivedMediaEntries.length > lastKnownCounts.media ||
+            videoMarkerEntries.length > lastKnownCounts.markers ||
+            quotationEntries.length > lastKnownCounts.quotes;
           renderAll();
-          if (notifyToast) {
+          if (allowSound && hadNewIncoming) {
             playFiverrPopSound();
-            showToast('🔔 New message / update received!');
+            showToast('🟢 New message / client brief received in CRM!');
           }
           syncNotificationCounts(false);
         }
       }
 
       if (mediaChannel) {
-        mediaChannel.onmessage = () => handleCrossTabSync(true);
+        mediaChannel.onmessage = (ev) => {
+          const kind = ev && ev.data && ev.data.type;
+          const isIncomingClientMsg = kind === 'QUOTATION' || kind === 'MEDIA' || kind === 'MARKER';
+          handleCrossTabSync(isIncomingClientMsg);
+        };
       }
 
       window.addEventListener('storage', (e) => {
-        if (e.key === MARKERS_LS_KEY || e.key === SYNC_PING_LS_KEY || e.key === STORAGE_KEY || e.key === QUOTATIONS_LS_KEY) {
+        if (e.key === MARKERS_LS_KEY || e.key === SYNC_PING_LS_KEY || e.key === STORAGE_KEY || e.key === QUOTATIONS_LS_KEY || e.key === BILLBOARD_LS_KEY) {
           if (e.key === STORAGE_KEY) {
             try {
               const raw = localStorage.getItem(STORAGE_KEY);
@@ -5653,33 +6212,59 @@
               }
             } catch (err) {}
           }
-          handleCrossTabSync(true);
+          const isIncomingClientEvent = (e.key === QUOTATIONS_LS_KEY || e.key === MARKERS_LS_KEY);
+          handleCrossTabSync(isIncomingClientEvent);
         }
       });
 
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden && !activeClientPortalOrder) {
           handleCrossTabSync(false);
+          if (activeStudioPage !== 'services') pullBriefsFromCloud(false);
         }
       });
 
       loadState();
-      // Support direct shareable ?page=services or ?page=music URLs!
+      // Read optional ?sync=... cloud relay parameter early (so client Order Page saves it)
+      getCloudSyncBaseUrl();
+
+      // Support direct shareable ?page=services (Clients Only), ?page=music, and ?import_brief= (1-Click CRM Receive)
       const startupParams = new URLSearchParams(window.location.search);
       const startupPage = startupParams.get('page');
+      const importBriefParam = startupParams.get('import_brief');
       if (!activeClientPortalOrder) {
-        if (startupPage === 'services') switchStudioPage('services', true);
-        else if (startupPage === 'music') switchStudioPage('music', false);
+        if (startupPage === 'services') {
+          switchStudioPage('services', true);
+        } else if (startupPage === 'music') {
+          switchStudioPage('music', false);
+        }
       }
 
       loadAllMediaFromDB().then(() => {
         loadQuotationsLS();
+        if (importBriefParam && !activeClientPortalOrder) {
+          importClientBriefIntoCrm(importBriefParam, true);
+          try {
+            const cleanUrl = window.location.pathname;
+            window.history.replaceState({}, document.title, cleanUrl);
+          } catch (e) {}
+        }
         syncNotificationCounts(false);
         if (!activeClientPortalOrder) renderAll();
+        // Pull latest cloud billboards (on Client Order Page) or cloud briefs (on CRM)
+        pullBillboardsFromCloud();
+        if (!activeClientPortalOrder && startupPage !== 'services') {
+          pullBriefsFromCloud(false);
+        }
       });
       if (!activeClientPortalOrder) renderAll();
       tickEverySecond();
-      setInterval(tickEverySecond, 1000);
+      setInterval(tickEverySecond, 500);
+      setInterval(() => {
+        if (!document.hidden && !activeClientPortalOrder && activeStudioPage !== 'services') {
+          pullBriefsFromCloud(false);
+        }
+      }, 8000);
     })();
   </script>
 </body>
